@@ -1,0 +1,222 @@
+zip_code,present_in_nyc_open_data,present_in_census_relationship,county_fips_codes,county_names,nyc_counties,non_nyc_counties,total_land_area,nyc_land_area,non_nyc_land_area,nyc_coverage_pct,has_nyc_land_overlap,has_nyc_water_overlap,crosses_nyc_boundary,passes_90_pct_threshold,passes_95_pct_threshold,passes_100_pct_threshold,geographically_eligible,validation_status,nyc_water_area,non_nyc_water_area,total_water_area,land_reconciliation_error_m2,water_reconciliation_error_m2
+07305,True,True,34017,Hudson County,,34017: Hudson County,14763290,0,14763290,0.0000000000,False,False,False,False,False,False,False,no_nyc_overlap,0,13239409,13239409,0,0
+10001,True,True,36061,New York County,36061: New York County,,1615692,1615692,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10002,True,True,36061,New York County,36061: New York County,,2129728,2129728,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10003,True,True,36061,New York County,36061: New York County,,1480445,1480445,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10004,True,True,36061,New York County,36061: New York County,,1179938,1179938,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10005,True,True,36061,New York County,36061: New York County,,188727,188727,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10006,True,True,36061,New York County,36061: New York County,,250630,250630,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10007,True,True,36061,New York County,36061: New York County,,414129,414129,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10009,True,True,36061,New York County,36061: New York County,,1597304,1597304,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10010,True,True,36061,New York County,36061: New York County,,955081,955081,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10011,True,True,36061,New York County,36061: New York County,,1677161,1677161,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10012,True,True,36061,New York County,36061: New York County,,839030,839030,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10013,True,True,36061,New York County,36061: New York County,,1409917,1409917,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10014,True,True,36061,New York County,36061: New York County,,1255850,1255850,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10016,True,True,36061,New York County,36061: New York County,,1423936,1423936,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10017,True,True,36061,New York County,36061: New York County,,771547,771547,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10018,True,True,36061,New York County,36061: New York County,,891039,891039,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10019,True,True,36061,New York County,36061: New York County,,1706504,1706504,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,17866,0,17866,0,0
+10020,True,True,36061,New York County,36061: New York County,,46754,46754,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10021,True,True,36061,New York County,36061: New York County,,923484,923484,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10022,True,True,36061,New York County,36061: New York County,,1148424,1148424,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10023,True,True,36061,New York County,36061: New York County,,2510429,2510429,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,95089,0,95089,0,0
+10024,True,True,36061,New York County,36061: New York County,,2292582,2292582,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,404929,0,404929,0,0
+10025,True,True,36061,New York County,36061: New York County,,2302133,2302133,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10026,True,True,36061,New York County,36061: New York County,,992725,992725,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10027,True,True,36061,New York County,36061: New York County,,2440914,2440914,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,1032,0,1032,0,0
+10028,True,True,36061,New York County,36061: New York County,,819923,819923,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10029,True,True,36061,New York County,36061: New York County,,2987117,2987117,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,49222,0,49222,0,0
+10030,True,True,36061,New York County,36061: New York County,,718112,718112,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10031,True,True,36061,New York County,36061: New York County,,1733068,1733068,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10032,True,True,36061,New York County,36061: New York County,,1742138,1742138,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10033,True,True,36061,New York County,36061: New York County,,1544802,1544802,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10034,True,True,36061,New York County,36061: New York County,,2648152,2648152,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,11193,0,11193,0,0
+10035,True,True,36061,New York County,36061: New York County,,3638045,3638045,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10036,True,True,36061,New York County,36061: New York County,,1158340,1158340,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10037,True,True,36061,New York County,36061: New York County,,602984,602984,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10038,True,True,36061,New York County,36061: New York County,,747572,747572,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10039,True,True,36061,New York County,36061: New York County,,774862,774862,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10040,True,True,36061,New York County,36061: New York County,,1468523,1468523,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10044,True,True,36061,New York County,36061: New York County,,595879,595879,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10065,True,True,36061,New York County,36061: New York County,,1085419,1085419,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10069,True,True,36061,New York County,36061: New York County,,106197,106197,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10075,True,True,36061,New York County,36061: New York County,,489565,489565,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10103,True,True,36061,New York County,36061: New York County,,24776,24776,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10110,True,True,36061,New York County,36061: New York County,,26711,26711,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10111,True,True,36061,New York County,36061: New York County,,24769,24769,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10112,True,True,36061,New York County,36061: New York County,,24865,24865,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10115,True,True,36061,New York County,36061: New York County,,6618,6618,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10119,True,True,36061,New York County,36061: New York County,,65943,65943,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10128,True,True,36061,New York County,36061: New York County,,1173140,1173140,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10152,True,True,36061,New York County,36061: New York County,,12423,12423,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10153,True,True,36061,New York County,36061: New York County,,12281,12281,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10154,True,True,36061,New York County,36061: New York County,,12382,12382,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10162,True,True,36061,New York County,36061: New York County,,33146,33146,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10165,True,True,36061,New York County,36061: New York County,,13058,13058,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10167,True,True,36061,New York County,36061: New York County,,12396,12396,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10168,True,True,36061,New York County,36061: New York County,,13211,13211,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10169,True,True,36061,New York County,36061: New York County,,5396,5396,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10170,True,True,36061,New York County,36061: New York County,,24921,24921,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10171,True,True,36061,New York County,36061: New York County,,12470,12470,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10172,True,True,36061,New York County,36061: New York County,,12415,12415,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10173,True,True,36061,New York County,36061: New York County,,12297,12297,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10174,True,True,36061,New York County,36061: New York County,,13224,13224,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10177,True,True,36061,New York County,36061: New York County,,5421,5421,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10199,True,True,36061,New York County,36061: New York County,,65414,65414,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10271,True,True,36061,New York County,36061: New York County,,6779,6779,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10278,True,True,36061,New York County,36061: New York County,,35671,35671,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10279,True,True,36061,New York County,36061: New York County,,10805,10805,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10280,True,True,36061,New York County,36061: New York County,,276532,276532,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10282,True,True,36061,New York County,36061: New York County,,177847,177847,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10301,True,True,36085,Richmond County,36085: Richmond County,,9732406,9732406,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,12647,0,12647,0,0
+10302,True,True,36085,Richmond County,36085: Richmond County,,3090433,3090433,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10303,True,True,36085,Richmond County,36085: Richmond County,,8208234,8208234,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,38279,0,38279,0,0
+10304,True,True,36085,Richmond County,36085: Richmond County,,9041054,9041054,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,19194,0,19194,0,0
+10305,True,True,36085,Richmond County,36085: Richmond County,,10411102,10411102,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,42337,0,42337,0,0
+10306,True,True,36085,Richmond County,36085: Richmond County,,18722812,18722812,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,100088,0,100088,0,0
+10307,True,True,36085,Richmond County,36085: Richmond County,,4179217,4179217,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,289,0,289,0,0
+10308,True,True,36085,Richmond County,36085: Richmond County,,5660015,5660015,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,64656,0,64656,0,0
+10309,True,True,36085,Richmond County,36085: Richmond County,,18787995,18787995,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,199296,0,199296,0,0
+10310,True,True,36085,Richmond County,36085: Richmond County,,4668227,4668227,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10311,True,True,36085,Richmond County,36085: Richmond County,,121555,121555,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10312,True,True,36085,Richmond County,36085: Richmond County,,17797576,17797576,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,137541,0,137541,0,0
+10314,True,True,36085,Richmond County,36085: Richmond County,,33661749,33661749,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,1433218,0,1433218,0,0
+10451,True,True,36005,Bronx County,36005: Bronx County,,2735533,2735533,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,9963,0,9963,0,0
+10452,True,True,36005,Bronx County,36005: Bronx County,,2543928,2543928,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10453,True,True,36005,Bronx County,36005: Bronx County,,2334210,2334210,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10454,True,True,36005,Bronx County,36005: Bronx County,,2745548,2745548,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10455,True,True,36005,Bronx County,36005: Bronx County,,1816370,1816370,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10456,True,True,36005,Bronx County,36005: Bronx County,,2787861,2787861,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10457,True,True,36005,Bronx County,36005: Bronx County,,3415414,3415414,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10458,True,True,36005,Bronx County,36005: Bronx County,,3162261,3162261,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10459,True,True,36005,Bronx County,36005: Bronx County,,2154070,2154070,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10460,True,True,36005,Bronx County,36005: Bronx County,,3881496,3881496,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,39710,0,39710,0,0
+10461,True,True,36005,Bronx County,36005: Bronx County,,6185365,6185365,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10462,True,True,36005,Bronx County,36005: Bronx County,,3878508,3878508,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,15746,0,15746,0,0
+10463,True,True,36005; 36061,Bronx County; New York County,36005: Bronx County; 36061: New York County,,7129840,7129840,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,374037,0,374037,0,0
+10464,True,True,36005,Bronx County,36005: Bronx County,,7908514,7908514,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,402,0,402,0,0
+10465,True,True,36005,Bronx County,36005: Bronx County,,10153865,10153865,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,3147,0,3147,0,0
+10466,True,True,36005,Bronx County,36005: Bronx County,,5218976,5218976,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,5140,0,5140,0,0
+10467,True,True,36005,Bronx County,36005: Bronx County,,6036068,6036068,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10468,True,True,36005,Bronx County,36005: Bronx County,,2709578,2709578,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,45100,0,45100,0,0
+10469,True,True,36005,Bronx County,36005: Bronx County,,6282642,6282642,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10470,True,True,36005; 36119,Bronx County; Westchester County,36005: Bronx County,36119: Westchester County,3718691,3647435,71256,98.0838418680,True,True,True,True,True,False,False,crosses_nyc_boundary,3169,0,3169,0,0
+10471,True,True,36005,Bronx County,36005: Bronx County,,4436899,4436899,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10472,True,True,36005,Bronx County,36005: Bronx County,,2790929,2790929,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+10473,True,True,36005,Bronx County,36005: Bronx County,,5537168,5537168,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,30220,0,30220,0,0
+10474,True,True,36005,Bronx County,36005: Bronx County,,3973116,3973116,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,10032,0,10032,0,0
+10475,True,True,36005,Bronx County,36005: Bronx County,,3218509,3218509,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,160996,0,160996,0,0
+10550,True,True,36005; 36119,Bronx County; Westchester County,36005: Bronx County,36119: Westchester County,5149451,1087,5148364,0.0211090464,True,False,True,False,False,False,False,crosses_nyc_boundary,0,26819,26819,0,0
+10704,True,True,36119,Westchester County,,36119: Westchester County,6913768,0,6913768,0.0000000000,False,False,False,False,False,False,False,no_nyc_overlap,0,355475,355475,0,0
+10705,True,True,36119,Westchester County,,36119: Westchester County,5732991,0,5732991,0.0000000000,False,False,False,False,False,False,False,no_nyc_overlap,0,59198,59198,0,0
+10803,True,True,36005; 36119,Bronx County; Westchester County,36005: Bronx County,36119: Westchester County,5729978,48427,5681551,0.8451515870,True,False,True,False,False,False,False,crosses_nyc_boundary,0,113499,113499,0,0
+11001,True,True,36059; 36081,Nassau County; Queens County,36081: Queens County,36059: Nassau County,5711668,663253,5048415,11.6122470704,True,False,True,False,False,False,False,crosses_nyc_boundary,0,34951,34951,0,0
+11004,True,True,36081,Queens County,36081: Queens County,,2463268,2463268,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11005,True,True,36081,Queens County,36081: Queens County,,475148,475148,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11020,True,True,36059,Nassau County,,36059: Nassau County,4999048,0,4999048,0.0000000000,False,False,False,False,False,False,False,no_nyc_overlap,0,128626,128626,0,0
+11021,True,True,36059,Nassau County,,36059: Nassau County,6161441,0,6161441,0.0000000000,False,False,False,False,False,False,False,no_nyc_overlap,0,92751,92751,0,0
+11040,True,True,36059; 36081,Nassau County; Queens County,36081: Queens County,36059: Nassau County,12455623,429369,12026254,3.4471900763,True,False,True,False,False,False,False,crosses_nyc_boundary,0,66036,66036,0,0
+11101,True,True,36081,Queens County,36081: Queens County,,6700694,6700694,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,254099,0,254099,0,0
+11102,True,True,36081,Queens County,36081: Queens County,,1815439,1815439,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,2387,0,2387,0,0
+11103,True,True,36081,Queens County,36081: Queens County,,1792583,1792583,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11104,True,True,36081,Queens County,36081: Queens County,,1132397,1132397,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11105,True,True,36081,Queens County,36081: Queens County,,4231305,4231305,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11106,True,True,36081,Queens County,36081: Queens County,,2219078,2219078,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,14591,0,14591,0,0
+11109,True,True,36081,Queens County,36081: Queens County,,119581,119581,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,6319,0,6319,0,0
+11201,True,True,36047,Kings County,36047: Kings County,,3506670,3506670,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,39281,0,39281,0,0
+11203,True,True,36047,Kings County,36047: Kings County,,5539960,5539960,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11204,True,True,36047,Kings County,36047: Kings County,,4129771,4129771,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11205,True,True,36047,Kings County,36047: Kings County,,3033777,3033777,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,376699,0,376699,0,0
+11206,True,True,36047,Kings County,36047: Kings County,,3628550,3628550,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11207,True,True,36047,Kings County,36047: Kings County,,7044635,7044635,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11208,True,True,36047,Kings County,36047: Kings County,,6931906,6931906,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11209,True,True,36047,Kings County,36047: Kings County,,5473452,5473452,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11210,True,True,36047,Kings County,36047: Kings County,,4270311,4270311,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11211,True,True,36047,Kings County,36047: Kings County,,3768558,3768558,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,106152,0,106152,0,0
+11212,True,True,36047,Kings County,36047: Kings County,,4002499,4002499,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11213,True,True,36047,Kings County,36047: Kings County,,2791686,2791686,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11214,True,True,36047,Kings County,36047: Kings County,,5242819,5242819,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11215,True,True,36047,Kings County,36047: Kings County,,5668437,5668437,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,58928,0,58928,0,0
+11216,True,True,36047,Kings County,36047: Kings County,,2486719,2486719,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11217,True,True,36047,Kings County,36047: Kings County,,1908694,1908694,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,8496,0,8496,0,0
+11218,True,True,36047,Kings County,36047: Kings County,,3527412,3527412,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11219,True,True,36047,Kings County,36047: Kings County,,3865336,3865336,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11220,True,True,36047,Kings County,36047: Kings County,,4475329,4475329,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11221,True,True,36047,Kings County,36047: Kings County,,3576561,3576561,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11222,True,True,36047,Kings County,36047: Kings County,,3942933,3942933,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,206471,0,206471,0,0
+11223,True,True,36047,Kings County,36047: Kings County,,5361174,5361174,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11224,True,True,36047,Kings County,36047: Kings County,,4017284,4017284,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,87258,0,87258,0,0
+11225,True,True,36047,Kings County,36047: Kings County,,2265820,2265820,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11226,True,True,36047,Kings County,36047: Kings County,,3373771,3373771,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11228,True,True,36047,Kings County,36047: Kings County,,3877759,3877759,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11229,True,True,36047,Kings County,36047: Kings County,,5199254,5199254,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,143662,0,143662,0,0
+11230,True,True,36047,Kings County,36047: Kings County,,4773124,4773124,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11231,True,True,36047,Kings County,36047: Kings County,,3690567,3690567,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,66967,0,66967,0,0
+11232,True,True,36047,Kings County,36047: Kings County,,3215315,3215315,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,234,0,234,0,0
+11233,True,True,36047,Kings County,36047: Kings County,,3493736,3493736,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11234,True,True,36047,Kings County,36047: Kings County,,19124670,19124670,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,1485166,0,1485166,0,0
+11235,True,True,36047,Kings County,36047: Kings County,,6363901,6363901,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,1149829,0,1149829,0,0
+11236,True,True,36047,Kings County,36047: Kings County,,9231367,9231367,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,89767,0,89767,0,0
+11237,True,True,36047,Kings County,36047: Kings County,,2580676,2580676,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,46803,0,46803,0,0
+11238,True,True,36047,Kings County,36047: Kings County,,4789042,4789042,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,227326,0,227326,0,0
+11239,True,True,36047,Kings County,36047: Kings County,,4448124,4448124,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,562057,0,562057,0,0
+11249,True,True,36047,Kings County,36047: Kings County,,1851085,1851085,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11354,True,True,36081,Queens County,36081: Queens County,,5572757,5572757,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,59468,0,59468,0,0
+11355,True,True,36081,Queens County,36081: Queens County,,4446032,4446032,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11356,True,True,36081,Queens County,36081: Queens County,,4096028,4096028,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11357,True,True,36081,Queens County,36081: Queens County,,7341415,7341415,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,2281,0,2281,0,0
+11358,True,True,36081,Queens County,36081: Queens County,,5067751,5067751,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11359,True,True,36081,Queens County,36081: Queens County,,648383,648383,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11360,True,True,36081,Queens County,36081: Queens County,,3563186,3563186,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11361,True,True,36081,Queens County,36081: Queens County,,4437987,4437987,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,49214,0,49214,0,0
+11362,True,True,36081,Queens County,36081: Queens County,,5379030,5379030,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,39269,0,39269,0,0
+11363,True,True,36081,Queens County,36081: Queens County,,2239195,2239195,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,34217,0,34217,0,0
+11364,True,True,36081,Queens County,36081: Queens County,,6498280,6498280,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11365,True,True,36081,Queens County,36081: Queens County,,6439314,6439314,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,46201,0,46201,0,0
+11366,True,True,36081,Queens County,36081: Queens County,,3946393,3946393,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11367,True,True,36081,Queens County,36081: Queens County,,4952610,4952610,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11368,True,True,36081,Queens County,36081: Queens County,,6821040,6821040,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,99467,0,99467,0,0
+11369,True,True,36081,Queens County,36081: Queens County,,2807334,2807334,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11370,True,True,36005; 36081,Bronx County; Queens County,36005: Bronx County; 36081: Queens County,,3997507,3997507,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11371,True,True,36081,Queens County,36081: Queens County,,2837110,2837110,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11372,True,True,36081,Queens County,36081: Queens County,,1913029,1913029,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11373,True,True,36081,Queens County,36081: Queens County,,3915486,3915486,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11374,True,True,36081,Queens County,36081: Queens County,,2445084,2445084,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11375,True,True,36081,Queens County,36081: Queens County,,6269573,6269573,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,556542,0,556542,0,0
+11377,True,True,36081,Queens County,36081: Queens County,,6557544,6557544,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11378,True,True,36081,Queens County,36081: Queens County,,6306169,6306169,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,122157,0,122157,0,0
+11379,True,True,36081,Queens County,36081: Queens County,,5738388,5738388,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11385,True,True,36081,Queens County,36081: Queens County,,9363087,9363087,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,82983,0,82983,0,0
+11411,True,True,36081,Queens County,36081: Queens County,,3054399,3054399,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11412,True,True,36081,Queens County,36081: Queens County,,4260491,4260491,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11413,True,True,36081,Queens County,36081: Queens County,,7812635,7812635,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,43490,0,43490,0,0
+11414,True,True,36081,Queens County,36081: Queens County,,5979139,5979139,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,178512,0,178512,0,0
+11415,True,True,36081,Queens County,36081: Queens County,,1450699,1450699,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11416,True,True,36047; 36081,Kings County; Queens County,36047: Kings County; 36081: Queens County,,1708434,1708434,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11417,True,True,36047; 36081,Kings County; Queens County,36047: Kings County; 36081: Queens County,,2883937,2883937,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11418,True,True,36081,Queens County,36081: Queens County,,4298206,4298206,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11419,True,True,36081,Queens County,36081: Queens County,,2917756,2917756,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11420,True,True,36081,Queens County,36081: Queens County,,5459080,5459080,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11421,True,True,36081,Queens County,36081: Queens County,,3327832,3327832,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11422,True,True,36081,Queens County,36081: Queens County,,5436200,5436200,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,137648,0,137648,0,0
+11423,True,True,36081,Queens County,36081: Queens County,,3645124,3645124,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11424,True,True,36081,Queens County,36081: Queens County,,49079,49079,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11426,True,True,36081,Queens County,36081: Queens County,,3555218,3555218,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11427,True,True,36081,Queens County,36081: Queens County,,4062875,4062875,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11428,True,True,36081,Queens County,36081: Queens County,,2154074,2154074,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11429,True,True,36081,Queens County,36081: Queens County,,3420397,3420397,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11430,True,True,36081,Queens County,36081: Queens County,,18446520,18446520,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,904474,0,904474,0,0
+11432,True,True,36081,Queens County,36081: Queens County,,5240658,5240658,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11433,True,True,36081,Queens County,36081: Queens County,,3964952,3964952,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11434,True,True,36081,Queens County,36081: Queens County,,8405426,8405426,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,106288,0,106288,0,0
+11435,True,True,36081,Queens County,36081: Queens County,,3912570,3912570,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11436,True,True,36081,Queens County,36081: Queens County,,2065627,2065627,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11439,True,True,36081,Queens County,36081: Queens County,,385423,385423,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11451,True,True,36081,Queens County,36081: Queens County,,185278,185278,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11580,True,True,36059,Nassau County,,36059: Nassau County,10068249,0,10068249,0.0000000000,False,False,False,False,False,False,False,no_nyc_overlap,0,40010,40010,0,0
+11691,True,True,36081,Queens County,36081: Queens County,,6949954,6949954,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,254400,0,254400,0,0
+11692,True,True,36081,Queens County,36081: Queens County,,2631023,2631023,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,255912,0,255912,0,0
+11693,True,True,36081,Queens County,36081: Queens County,,2560690,2560690,0,100.0000000000,True,True,False,True,True,True,True,nyc_land_contained,3120,0,3120,0,0
+11694,True,True,36081,Queens County,36081: Queens County,,4525516,4525516,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0
+11697,True,True,36081,Queens County,36081: Queens County,,5302645,5302645,0,100.0000000000,True,False,False,True,True,True,True,nyc_land_contained,0,0,0,0,0

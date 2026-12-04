@@ -1,0 +1,299 @@
+field,description,unit,source,formula_or_rule
+zip_code,Geographic validation identifier/context; county lists use semicolon separators.,,data/processed/nyc_zcta_geographic_validation.csv,
+county_fips_codes,Geographic validation identifier/context; county lists use semicolon separators.,,data/processed/nyc_zcta_geographic_validation.csv,
+county_names,Geographic validation identifier/context; county lists use semicolon separators.,,data/processed/nyc_zcta_geographic_validation.csv,
+nyc_counties,Geographic validation identifier/context; county lists use semicolon separators.,,data/processed/nyc_zcta_geographic_validation.csv,
+non_nyc_counties,Geographic validation identifier/context; county lists use semicolon separators.,,data/processed/nyc_zcta_geographic_validation.csv,
+geographically_eligible,Approved 100% NYC land-containment eligibility (1 m² tolerance).,boolean,data/processed/nyc_zcta_geographic_validation.csv,
+B19013_001E,Estimate!!Median household income in the past 12 months (in 2024 inflation-adjusted dollars),2024 USD,https://data.census.gov/table/ACSDT5Y2024.B19013,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B19013_001E_raw,Original downloaded text: Estimate!!Median household income in the past 12 months (in 2024 inflation-adjusted dollars),text,https://data.census.gov/table/ACSDT5Y2024.B19013,
+B19013_001E_status,Parsing status of B19013_001E,category,https://data.census.gov/table/ACSDT5Y2024.B19013,
+B19013_001M,Margin of Error!!Median household income in the past 12 months (in 2024 inflation-adjusted dollars),2024 USD,https://data.census.gov/table/ACSDT5Y2024.B19013,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B19013_001M_raw,Original downloaded text: Margin of Error!!Median household income in the past 12 months (in 2024 inflation-adjusted dollars),text,https://data.census.gov/table/ACSDT5Y2024.B19013,
+B19013_001M_status,Parsing status of B19013_001M,category,https://data.census.gov/table/ACSDT5Y2024.B19013,
+b19013_record_present,Whether this ZCTA has a source-table record.,boolean,B19013,
+B01003_001E,Estimate!!Total,persons,https://data.census.gov/table/ACSDT5Y2024.B01003,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B01003_001E_raw,Original downloaded text: Estimate!!Total,text,https://data.census.gov/table/ACSDT5Y2024.B01003,
+B01003_001E_status,Parsing status of B01003_001E,category,https://data.census.gov/table/ACSDT5Y2024.B01003,
+B01003_001M,Margin of Error!!Total,persons,https://data.census.gov/table/ACSDT5Y2024.B01003,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B01003_001M_raw,Original downloaded text: Margin of Error!!Total,text,https://data.census.gov/table/ACSDT5Y2024.B01003,
+B01003_001M_status,Parsing status of B01003_001M,category,https://data.census.gov/table/ACSDT5Y2024.B01003,
+b01003_record_present,Whether this ZCTA has a source-table record.,boolean,B01003,
+B03002_001E,Estimate!!Total:,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_001E_raw,Original downloaded text: Estimate!!Total:,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_001E_status,Parsing status of B03002_001E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_001M,Margin of Error!!Total:,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_001M_raw,Original downloaded text: Margin of Error!!Total:,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_001M_status,Parsing status of B03002_001M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_002E,Estimate!!Total:!!Not Hispanic or Latino:,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_002E_raw,Original downloaded text: Estimate!!Total:!!Not Hispanic or Latino:,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_002E_status,Parsing status of B03002_002E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_002M,Margin of Error!!Total:!!Not Hispanic or Latino:,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_002M_raw,Original downloaded text: Margin of Error!!Total:!!Not Hispanic or Latino:,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_002M_status,Parsing status of B03002_002M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_003E,Estimate!!Total:!!Not Hispanic or Latino:!!White alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_003E_raw,Original downloaded text: Estimate!!Total:!!Not Hispanic or Latino:!!White alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_003E_status,Parsing status of B03002_003E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_003M,Margin of Error!!Total:!!Not Hispanic or Latino:!!White alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_003M_raw,Original downloaded text: Margin of Error!!Total:!!Not Hispanic or Latino:!!White alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_003M_status,Parsing status of B03002_003M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_004E,Estimate!!Total:!!Not Hispanic or Latino:!!Black or African American alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_004E_raw,Original downloaded text: Estimate!!Total:!!Not Hispanic or Latino:!!Black or African American alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_004E_status,Parsing status of B03002_004E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_004M,Margin of Error!!Total:!!Not Hispanic or Latino:!!Black or African American alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_004M_raw,Original downloaded text: Margin of Error!!Total:!!Not Hispanic or Latino:!!Black or African American alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_004M_status,Parsing status of B03002_004M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_005E,Estimate!!Total:!!Not Hispanic or Latino:!!American Indian and Alaska Native alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_005E_raw,Original downloaded text: Estimate!!Total:!!Not Hispanic or Latino:!!American Indian and Alaska Native alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_005E_status,Parsing status of B03002_005E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_005M,Margin of Error!!Total:!!Not Hispanic or Latino:!!American Indian and Alaska Native alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_005M_raw,Original downloaded text: Margin of Error!!Total:!!Not Hispanic or Latino:!!American Indian and Alaska Native alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_005M_status,Parsing status of B03002_005M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_006E,Estimate!!Total:!!Not Hispanic or Latino:!!Asian alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_006E_raw,Original downloaded text: Estimate!!Total:!!Not Hispanic or Latino:!!Asian alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_006E_status,Parsing status of B03002_006E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_006M,Margin of Error!!Total:!!Not Hispanic or Latino:!!Asian alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_006M_raw,Original downloaded text: Margin of Error!!Total:!!Not Hispanic or Latino:!!Asian alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_006M_status,Parsing status of B03002_006M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_007E,Estimate!!Total:!!Not Hispanic or Latino:!!Native Hawaiian and Other Pacific Islander alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_007E_raw,Original downloaded text: Estimate!!Total:!!Not Hispanic or Latino:!!Native Hawaiian and Other Pacific Islander alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_007E_status,Parsing status of B03002_007E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_007M,Margin of Error!!Total:!!Not Hispanic or Latino:!!Native Hawaiian and Other Pacific Islander alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_007M_raw,Original downloaded text: Margin of Error!!Total:!!Not Hispanic or Latino:!!Native Hawaiian and Other Pacific Islander alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_007M_status,Parsing status of B03002_007M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_008E,Estimate!!Total:!!Not Hispanic or Latino:!!Some other race alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_008E_raw,Original downloaded text: Estimate!!Total:!!Not Hispanic or Latino:!!Some other race alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_008E_status,Parsing status of B03002_008E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_008M,Margin of Error!!Total:!!Not Hispanic or Latino:!!Some other race alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_008M_raw,Original downloaded text: Margin of Error!!Total:!!Not Hispanic or Latino:!!Some other race alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_008M_status,Parsing status of B03002_008M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_009E,Estimate!!Total:!!Not Hispanic or Latino:!!Two or more races:,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_009E_raw,Original downloaded text: Estimate!!Total:!!Not Hispanic or Latino:!!Two or more races:,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_009E_status,Parsing status of B03002_009E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_009M,Margin of Error!!Total:!!Not Hispanic or Latino:!!Two or more races:,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_009M_raw,Original downloaded text: Margin of Error!!Total:!!Not Hispanic or Latino:!!Two or more races:,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_009M_status,Parsing status of B03002_009M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_010E,Estimate!!Total:!!Not Hispanic or Latino:!!Two or more races:!!Two races including Some other race,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_010E_raw,Original downloaded text: Estimate!!Total:!!Not Hispanic or Latino:!!Two or more races:!!Two races including Some other race,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_010E_status,Parsing status of B03002_010E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_010M,Margin of Error!!Total:!!Not Hispanic or Latino:!!Two or more races:!!Two races including Some other race,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_010M_raw,Original downloaded text: Margin of Error!!Total:!!Not Hispanic or Latino:!!Two or more races:!!Two races including Some other race,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_010M_status,Parsing status of B03002_010M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_011E,"Estimate!!Total:!!Not Hispanic or Latino:!!Two or more races:!!Two races excluding Some other race, and three or more races",persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_011E_raw,"Original downloaded text: Estimate!!Total:!!Not Hispanic or Latino:!!Two or more races:!!Two races excluding Some other race, and three or more races",text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_011E_status,Parsing status of B03002_011E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_011M,"Margin of Error!!Total:!!Not Hispanic or Latino:!!Two or more races:!!Two races excluding Some other race, and three or more races",persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_011M_raw,"Original downloaded text: Margin of Error!!Total:!!Not Hispanic or Latino:!!Two or more races:!!Two races excluding Some other race, and three or more races",text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_011M_status,Parsing status of B03002_011M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_012E,Estimate!!Total:!!Hispanic or Latino:,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_012E_raw,Original downloaded text: Estimate!!Total:!!Hispanic or Latino:,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_012E_status,Parsing status of B03002_012E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_012M,Margin of Error!!Total:!!Hispanic or Latino:,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_012M_raw,Original downloaded text: Margin of Error!!Total:!!Hispanic or Latino:,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_012M_status,Parsing status of B03002_012M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_013E,Estimate!!Total:!!Hispanic or Latino:!!White alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_013E_raw,Original downloaded text: Estimate!!Total:!!Hispanic or Latino:!!White alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_013E_status,Parsing status of B03002_013E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_013M,Margin of Error!!Total:!!Hispanic or Latino:!!White alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_013M_raw,Original downloaded text: Margin of Error!!Total:!!Hispanic or Latino:!!White alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_013M_status,Parsing status of B03002_013M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_014E,Estimate!!Total:!!Hispanic or Latino:!!Black or African American alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_014E_raw,Original downloaded text: Estimate!!Total:!!Hispanic or Latino:!!Black or African American alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_014E_status,Parsing status of B03002_014E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_014M,Margin of Error!!Total:!!Hispanic or Latino:!!Black or African American alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_014M_raw,Original downloaded text: Margin of Error!!Total:!!Hispanic or Latino:!!Black or African American alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_014M_status,Parsing status of B03002_014M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_015E,Estimate!!Total:!!Hispanic or Latino:!!American Indian and Alaska Native alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_015E_raw,Original downloaded text: Estimate!!Total:!!Hispanic or Latino:!!American Indian and Alaska Native alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_015E_status,Parsing status of B03002_015E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_015M,Margin of Error!!Total:!!Hispanic or Latino:!!American Indian and Alaska Native alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_015M_raw,Original downloaded text: Margin of Error!!Total:!!Hispanic or Latino:!!American Indian and Alaska Native alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_015M_status,Parsing status of B03002_015M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_016E,Estimate!!Total:!!Hispanic or Latino:!!Asian alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_016E_raw,Original downloaded text: Estimate!!Total:!!Hispanic or Latino:!!Asian alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_016E_status,Parsing status of B03002_016E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_016M,Margin of Error!!Total:!!Hispanic or Latino:!!Asian alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_016M_raw,Original downloaded text: Margin of Error!!Total:!!Hispanic or Latino:!!Asian alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_016M_status,Parsing status of B03002_016M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_017E,Estimate!!Total:!!Hispanic or Latino:!!Native Hawaiian and Other Pacific Islander alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_017E_raw,Original downloaded text: Estimate!!Total:!!Hispanic or Latino:!!Native Hawaiian and Other Pacific Islander alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_017E_status,Parsing status of B03002_017E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_017M,Margin of Error!!Total:!!Hispanic or Latino:!!Native Hawaiian and Other Pacific Islander alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_017M_raw,Original downloaded text: Margin of Error!!Total:!!Hispanic or Latino:!!Native Hawaiian and Other Pacific Islander alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_017M_status,Parsing status of B03002_017M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_018E,Estimate!!Total:!!Hispanic or Latino:!!Some other race alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_018E_raw,Original downloaded text: Estimate!!Total:!!Hispanic or Latino:!!Some other race alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_018E_status,Parsing status of B03002_018E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_018M,Margin of Error!!Total:!!Hispanic or Latino:!!Some other race alone,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_018M_raw,Original downloaded text: Margin of Error!!Total:!!Hispanic or Latino:!!Some other race alone,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_018M_status,Parsing status of B03002_018M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_019E,Estimate!!Total:!!Hispanic or Latino:!!Two or more races:,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_019E_raw,Original downloaded text: Estimate!!Total:!!Hispanic or Latino:!!Two or more races:,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_019E_status,Parsing status of B03002_019E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_019M,Margin of Error!!Total:!!Hispanic or Latino:!!Two or more races:,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_019M_raw,Original downloaded text: Margin of Error!!Total:!!Hispanic or Latino:!!Two or more races:,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_019M_status,Parsing status of B03002_019M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_020E,Estimate!!Total:!!Hispanic or Latino:!!Two or more races:!!Two races including Some other race,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_020E_raw,Original downloaded text: Estimate!!Total:!!Hispanic or Latino:!!Two or more races:!!Two races including Some other race,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_020E_status,Parsing status of B03002_020E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_020M,Margin of Error!!Total:!!Hispanic or Latino:!!Two or more races:!!Two races including Some other race,persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_020M_raw,Original downloaded text: Margin of Error!!Total:!!Hispanic or Latino:!!Two or more races:!!Two races including Some other race,text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_020M_status,Parsing status of B03002_020M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_021E,"Estimate!!Total:!!Hispanic or Latino:!!Two or more races:!!Two races excluding Some other race, and three or more races",persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_021E_raw,"Original downloaded text: Estimate!!Total:!!Hispanic or Latino:!!Two or more races:!!Two races excluding Some other race, and three or more races",text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_021E_status,Parsing status of B03002_021E,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_021M,"Margin of Error!!Total:!!Hispanic or Latino:!!Two or more races:!!Two races excluding Some other race, and three or more races",persons,https://data.census.gov/table/ACSDT5Y2024.B03002,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B03002_021M_raw,"Original downloaded text: Margin of Error!!Total:!!Hispanic or Latino:!!Two or more races:!!Two races excluding Some other race, and three or more races",text,https://data.census.gov/table/ACSDT5Y2024.B03002,
+B03002_021M_status,Parsing status of B03002_021M,category,https://data.census.gov/table/ACSDT5Y2024.B03002,
+b03002_record_present,Whether this ZCTA has a source-table record.,boolean,B03002,
+B17001_001E,Estimate!!Total:,persons,https://data.census.gov/table/ACSDT5Y2024.B17001,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B17001_001E_raw,Original downloaded text: Estimate!!Total:,text,https://data.census.gov/table/ACSDT5Y2024.B17001,
+B17001_001E_status,Parsing status of B17001_001E,category,https://data.census.gov/table/ACSDT5Y2024.B17001,
+B17001_001M,Margin of Error!!Total:,persons,https://data.census.gov/table/ACSDT5Y2024.B17001,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B17001_001M_raw,Original downloaded text: Margin of Error!!Total:,text,https://data.census.gov/table/ACSDT5Y2024.B17001,
+B17001_001M_status,Parsing status of B17001_001M,category,https://data.census.gov/table/ACSDT5Y2024.B17001,
+B17001_002E,Estimate!!Total:!!Income in the past 12 months below poverty level:,persons,https://data.census.gov/table/ACSDT5Y2024.B17001,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B17001_002E_raw,Original downloaded text: Estimate!!Total:!!Income in the past 12 months below poverty level:,text,https://data.census.gov/table/ACSDT5Y2024.B17001,
+B17001_002E_status,Parsing status of B17001_002E,category,https://data.census.gov/table/ACSDT5Y2024.B17001,
+B17001_002M,Margin of Error!!Total:!!Income in the past 12 months below poverty level:,persons,https://data.census.gov/table/ACSDT5Y2024.B17001,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B17001_002M_raw,Original downloaded text: Margin of Error!!Total:!!Income in the past 12 months below poverty level:,text,https://data.census.gov/table/ACSDT5Y2024.B17001,
+B17001_002M_status,Parsing status of B17001_002M,category,https://data.census.gov/table/ACSDT5Y2024.B17001,
+B17001_031E,Estimate!!Total:!!Income in the past 12 months at or above poverty level:,persons,https://data.census.gov/table/ACSDT5Y2024.B17001,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B17001_031E_raw,Original downloaded text: Estimate!!Total:!!Income in the past 12 months at or above poverty level:,text,https://data.census.gov/table/ACSDT5Y2024.B17001,
+B17001_031E_status,Parsing status of B17001_031E,category,https://data.census.gov/table/ACSDT5Y2024.B17001,
+B17001_031M,Margin of Error!!Total:!!Income in the past 12 months at or above poverty level:,persons,https://data.census.gov/table/ACSDT5Y2024.B17001,Numeric only; censored/unavailable estimates are null. Controlled MOE is zero.
+B17001_031M_raw,Original downloaded text: Margin of Error!!Total:!!Income in the past 12 months at or above poverty level:,text,https://data.census.gov/table/ACSDT5Y2024.B17001,
+B17001_031M_status,Parsing status of B17001_031M,category,https://data.census.gov/table/ACSDT5Y2024.B17001,
+b17001_record_present,Whether this ZCTA has a source-table record.,boolean,B17001,
+median_household_income,Estimate!!Median household income in the past 12 months (in 2024 inflation-adjusted dollars),2024 USD,B19013_001E,Alias of B19013_001E
+income_moe,Margin of Error!!Median household income in the past 12 months (in 2024 inflation-adjusted dollars),2024 USD,B19013_001M,Alias of B19013_001M
+population,Estimate!!Total,persons,B01003_001E,Alias of B01003_001E
+population_moe,Margin of Error!!Total,persons,B01003_001M,Alias of B01003_001M
+race_ethnicity_population,Estimate!!Total:,persons,B03002_001E,Alias of B03002_001E
+poverty_universe,Estimate!!Total:,persons,B17001_001E,Alias of B17001_001E
+poverty_universe_moe,Margin of Error!!Total:,persons,B17001_001M,Alias of B17001_001M
+population_below_poverty,Estimate!!Total:!!Income in the past 12 months below poverty level:,persons,B17001_002E,Alias of B17001_002E
+population_below_poverty_moe,Margin of Error!!Total:!!Income in the past 12 months below poverty level:,persons,B17001_002M,Alias of B17001_002M
+income_lower_bound,Lower bound for top-coded income; not an exact estimate.,2024 USD,B19013_001E_raw,Parse numeric boundary only when income status is top_coded.
+white_non_hispanic_pct,Percentage of white non hispanic,percent,B03002_003E / B03002_001E,100 * B03002_003E / B03002_001E; null if denominator missing/zero or numerator missing.
+white_non_hispanic_pct_moe,Approximate 90% margin of error for white_non_hispanic_pct,percentage points,B03002_003M; B03002_001M,Census subset-proportion formula; ratio fallback for negative radicand.
+white_non_hispanic_pct_moe_method,MOE approximation used; unavailable if required data missing.,category,,
+black_non_hispanic_pct,Percentage of black non hispanic,percent,B03002_004E / B03002_001E,100 * B03002_004E / B03002_001E; null if denominator missing/zero or numerator missing.
+black_non_hispanic_pct_moe,Approximate 90% margin of error for black_non_hispanic_pct,percentage points,B03002_004M; B03002_001M,Census subset-proportion formula; ratio fallback for negative radicand.
+black_non_hispanic_pct_moe_method,MOE approximation used; unavailable if required data missing.,category,,
+american_indian_alaska_native_non_hispanic_pct,Percentage of american indian alaska native non hispanic,percent,B03002_005E / B03002_001E,100 * B03002_005E / B03002_001E; null if denominator missing/zero or numerator missing.
+american_indian_alaska_native_non_hispanic_pct_moe,Approximate 90% margin of error for american_indian_alaska_native_non_hispanic_pct,percentage points,B03002_005M; B03002_001M,Census subset-proportion formula; ratio fallback for negative radicand.
+american_indian_alaska_native_non_hispanic_pct_moe_method,MOE approximation used; unavailable if required data missing.,category,,
+asian_non_hispanic_pct,Percentage of asian non hispanic,percent,B03002_006E / B03002_001E,100 * B03002_006E / B03002_001E; null if denominator missing/zero or numerator missing.
+asian_non_hispanic_pct_moe,Approximate 90% margin of error for asian_non_hispanic_pct,percentage points,B03002_006M; B03002_001M,Census subset-proportion formula; ratio fallback for negative radicand.
+asian_non_hispanic_pct_moe_method,MOE approximation used; unavailable if required data missing.,category,,
+native_hawaiian_pacific_islander_non_hispanic_pct,Percentage of native hawaiian pacific islander non hispanic,percent,B03002_007E / B03002_001E,100 * B03002_007E / B03002_001E; null if denominator missing/zero or numerator missing.
+native_hawaiian_pacific_islander_non_hispanic_pct_moe,Approximate 90% margin of error for native_hawaiian_pacific_islander_non_hispanic_pct,percentage points,B03002_007M; B03002_001M,Census subset-proportion formula; ratio fallback for negative radicand.
+native_hawaiian_pacific_islander_non_hispanic_pct_moe_method,MOE approximation used; unavailable if required data missing.,category,,
+other_race_non_hispanic_pct,Percentage of other race non hispanic,percent,B03002_008E / B03002_001E,100 * B03002_008E / B03002_001E; null if denominator missing/zero or numerator missing.
+other_race_non_hispanic_pct_moe,Approximate 90% margin of error for other_race_non_hispanic_pct,percentage points,B03002_008M; B03002_001M,Census subset-proportion formula; ratio fallback for negative radicand.
+other_race_non_hispanic_pct_moe_method,MOE approximation used; unavailable if required data missing.,category,,
+multiracial_non_hispanic_pct,Percentage of multiracial non hispanic,percent,B03002_009E / B03002_001E,100 * B03002_009E / B03002_001E; null if denominator missing/zero or numerator missing.
+multiracial_non_hispanic_pct_moe,Approximate 90% margin of error for multiracial_non_hispanic_pct,percentage points,B03002_009M; B03002_001M,Census subset-proportion formula; ratio fallback for negative radicand.
+multiracial_non_hispanic_pct_moe_method,MOE approximation used; unavailable if required data missing.,category,,
+hispanic_pct,Percentage of hispanic,percent,B03002_012E / B03002_001E,100 * B03002_012E / B03002_001E; null if denominator missing/zero or numerator missing.
+hispanic_pct_moe,Approximate 90% margin of error for hispanic_pct,percentage points,B03002_012M; B03002_001M,Census subset-proportion formula; ratio fallback for negative radicand.
+hispanic_pct_moe_method,MOE approximation used; unavailable if required data missing.,category,,
+poverty_rate,Percentage of population below poverty,percent,B17001_002E / B17001_001E,100 * B17001_002E / B17001_001E; null if denominator missing/zero or numerator missing.
+poverty_rate_moe,Approximate 90% margin of error for poverty_rate,percentage points,B17001_002M; B17001_001M,Census subset-proportion formula; ratio fallback for negative radicand.
+poverty_rate_moe_method,MOE approximation used; unavailable if required data missing.,category,,
+income_missing,Review flag only; no demographic exclusion.,boolean,B19013_001E,"No numeric income estimate, excluding explicitly censored values."
+income_top_coded,Review flag only; no demographic exclusion.,boolean,B19013_001E,Income status is top_coded.
+income_bottom_coded,Review flag only; no demographic exclusion.,boolean,B19013_001E,Income status is bottom_coded.
+income_moe_unavailable,Review flag only; no demographic exclusion.,boolean,B19013_001M,Numeric income MOE unavailable.
+population_missing,Review flag only; no demographic exclusion.,boolean,B01003_001E,Population estimate unavailable.
+population_zero,Review flag only; no demographic exclusion.,boolean,B01003_001E,Population equals zero; null when unknown.
+population_below_1000,Review flag only; no demographic exclusion.,boolean,B01003_001E,"Population < 1000; includes zero, null when unknown."
+population_below_5000,Review flag only; no demographic exclusion.,boolean,B01003_001E,"Population < 5000; includes zero, null when unknown."
+race_denominator_invalid,Review flag only; no demographic exclusion.,boolean,B03002_001E,Race/ethnicity denominator is missing or <= 0.
+poverty_denominator_invalid,Review flag only; no demographic exclusion.,boolean,B17001_001E,Poverty denominator is missing or <= 0.
+any_source_record_missing,Review flag only; no demographic exclusion.,boolean,,At least one source-table record absent.
+income_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,median_household_income; income_moe,Null when estimate is zero/missing or MOE missing.
+income_high_relative_moe,Review flag only; no demographic exclusion.,boolean,median_household_income; income_moe,MOE / |estimate| > 0.30; null when unassessable.
+income_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,median_household_income; income_moe,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+income_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,median_household_income; income_moe,Estimate equals zero with positive MOE; null where needed data absent.
+population_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,population; population_moe,Null when estimate is zero/missing or MOE missing.
+population_high_relative_moe,Review flag only; no demographic exclusion.,boolean,population; population_moe,MOE / |estimate| > 0.30; null when unassessable.
+population_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,population; population_moe,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+population_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,population; population_moe,Estimate equals zero with positive MOE; null where needed data absent.
+poverty_universe_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,poverty_universe; poverty_universe_moe,Null when estimate is zero/missing or MOE missing.
+poverty_universe_high_relative_moe,Review flag only; no demographic exclusion.,boolean,poverty_universe; poverty_universe_moe,MOE / |estimate| > 0.30; null when unassessable.
+poverty_universe_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,poverty_universe; poverty_universe_moe,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+poverty_universe_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,poverty_universe; poverty_universe_moe,Estimate equals zero with positive MOE; null where needed data absent.
+white_non_hispanic_count_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,B03002_003E; B03002_003M,Null when estimate is zero/missing or MOE missing.
+white_non_hispanic_count_high_relative_moe,Review flag only; no demographic exclusion.,boolean,B03002_003E; B03002_003M,MOE / |estimate| > 0.30; null when unassessable.
+white_non_hispanic_count_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,B03002_003E; B03002_003M,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+white_non_hispanic_count_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,B03002_003E; B03002_003M,Estimate equals zero with positive MOE; null where needed data absent.
+black_non_hispanic_count_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,B03002_004E; B03002_004M,Null when estimate is zero/missing or MOE missing.
+black_non_hispanic_count_high_relative_moe,Review flag only; no demographic exclusion.,boolean,B03002_004E; B03002_004M,MOE / |estimate| > 0.30; null when unassessable.
+black_non_hispanic_count_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,B03002_004E; B03002_004M,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+black_non_hispanic_count_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,B03002_004E; B03002_004M,Estimate equals zero with positive MOE; null where needed data absent.
+american_indian_alaska_native_non_hispanic_count_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,B03002_005E; B03002_005M,Null when estimate is zero/missing or MOE missing.
+american_indian_alaska_native_non_hispanic_count_high_relative_moe,Review flag only; no demographic exclusion.,boolean,B03002_005E; B03002_005M,MOE / |estimate| > 0.30; null when unassessable.
+american_indian_alaska_native_non_hispanic_count_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,B03002_005E; B03002_005M,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+american_indian_alaska_native_non_hispanic_count_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,B03002_005E; B03002_005M,Estimate equals zero with positive MOE; null where needed data absent.
+asian_non_hispanic_count_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,B03002_006E; B03002_006M,Null when estimate is zero/missing or MOE missing.
+asian_non_hispanic_count_high_relative_moe,Review flag only; no demographic exclusion.,boolean,B03002_006E; B03002_006M,MOE / |estimate| > 0.30; null when unassessable.
+asian_non_hispanic_count_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,B03002_006E; B03002_006M,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+asian_non_hispanic_count_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,B03002_006E; B03002_006M,Estimate equals zero with positive MOE; null where needed data absent.
+native_hawaiian_pacific_islander_non_hispanic_count_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,B03002_007E; B03002_007M,Null when estimate is zero/missing or MOE missing.
+native_hawaiian_pacific_islander_non_hispanic_count_high_relative_moe,Review flag only; no demographic exclusion.,boolean,B03002_007E; B03002_007M,MOE / |estimate| > 0.30; null when unassessable.
+native_hawaiian_pacific_islander_non_hispanic_count_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,B03002_007E; B03002_007M,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+native_hawaiian_pacific_islander_non_hispanic_count_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,B03002_007E; B03002_007M,Estimate equals zero with positive MOE; null where needed data absent.
+other_race_non_hispanic_count_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,B03002_008E; B03002_008M,Null when estimate is zero/missing or MOE missing.
+other_race_non_hispanic_count_high_relative_moe,Review flag only; no demographic exclusion.,boolean,B03002_008E; B03002_008M,MOE / |estimate| > 0.30; null when unassessable.
+other_race_non_hispanic_count_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,B03002_008E; B03002_008M,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+other_race_non_hispanic_count_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,B03002_008E; B03002_008M,Estimate equals zero with positive MOE; null where needed data absent.
+multiracial_non_hispanic_count_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,B03002_009E; B03002_009M,Null when estimate is zero/missing or MOE missing.
+multiracial_non_hispanic_count_high_relative_moe,Review flag only; no demographic exclusion.,boolean,B03002_009E; B03002_009M,MOE / |estimate| > 0.30; null when unassessable.
+multiracial_non_hispanic_count_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,B03002_009E; B03002_009M,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+multiracial_non_hispanic_count_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,B03002_009E; B03002_009M,Estimate equals zero with positive MOE; null where needed data absent.
+hispanic_count_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,B03002_012E; B03002_012M,Null when estimate is zero/missing or MOE missing.
+hispanic_count_high_relative_moe,Review flag only; no demographic exclusion.,boolean,B03002_012E; B03002_012M,MOE / |estimate| > 0.30; null when unassessable.
+hispanic_count_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,B03002_012E; B03002_012M,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+hispanic_count_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,B03002_012E; B03002_012M,Estimate equals zero with positive MOE; null where needed data absent.
+white_non_hispanic_pct_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,white_non_hispanic_pct; white_non_hispanic_pct_moe,Null when estimate is zero/missing or MOE missing.
+white_non_hispanic_pct_high_relative_moe,Review flag only; no demographic exclusion.,boolean,white_non_hispanic_pct; white_non_hispanic_pct_moe,MOE / |estimate| > 0.30; null when unassessable.
+white_non_hispanic_pct_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,white_non_hispanic_pct; white_non_hispanic_pct_moe,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+white_non_hispanic_pct_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,white_non_hispanic_pct; white_non_hispanic_pct_moe,Estimate equals zero with positive MOE; null where needed data absent.
+black_non_hispanic_pct_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,black_non_hispanic_pct; black_non_hispanic_pct_moe,Null when estimate is zero/missing or MOE missing.
+black_non_hispanic_pct_high_relative_moe,Review flag only; no demographic exclusion.,boolean,black_non_hispanic_pct; black_non_hispanic_pct_moe,MOE / |estimate| > 0.30; null when unassessable.
+black_non_hispanic_pct_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,black_non_hispanic_pct; black_non_hispanic_pct_moe,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+black_non_hispanic_pct_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,black_non_hispanic_pct; black_non_hispanic_pct_moe,Estimate equals zero with positive MOE; null where needed data absent.
+american_indian_alaska_native_non_hispanic_pct_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,american_indian_alaska_native_non_hispanic_pct; american_indian_alaska_native_non_hispanic_pct_moe,Null when estimate is zero/missing or MOE missing.
+american_indian_alaska_native_non_hispanic_pct_high_relative_moe,Review flag only; no demographic exclusion.,boolean,american_indian_alaska_native_non_hispanic_pct; american_indian_alaska_native_non_hispanic_pct_moe,MOE / |estimate| > 0.30; null when unassessable.
+american_indian_alaska_native_non_hispanic_pct_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,american_indian_alaska_native_non_hispanic_pct; american_indian_alaska_native_non_hispanic_pct_moe,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+american_indian_alaska_native_non_hispanic_pct_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,american_indian_alaska_native_non_hispanic_pct; american_indian_alaska_native_non_hispanic_pct_moe,Estimate equals zero with positive MOE; null where needed data absent.
+asian_non_hispanic_pct_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,asian_non_hispanic_pct; asian_non_hispanic_pct_moe,Null when estimate is zero/missing or MOE missing.
+asian_non_hispanic_pct_high_relative_moe,Review flag only; no demographic exclusion.,boolean,asian_non_hispanic_pct; asian_non_hispanic_pct_moe,MOE / |estimate| > 0.30; null when unassessable.
+asian_non_hispanic_pct_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,asian_non_hispanic_pct; asian_non_hispanic_pct_moe,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+asian_non_hispanic_pct_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,asian_non_hispanic_pct; asian_non_hispanic_pct_moe,Estimate equals zero with positive MOE; null where needed data absent.
+native_hawaiian_pacific_islander_non_hispanic_pct_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,native_hawaiian_pacific_islander_non_hispanic_pct; native_hawaiian_pacific_islander_non_hispanic_pct_moe,Null when estimate is zero/missing or MOE missing.
+native_hawaiian_pacific_islander_non_hispanic_pct_high_relative_moe,Review flag only; no demographic exclusion.,boolean,native_hawaiian_pacific_islander_non_hispanic_pct; native_hawaiian_pacific_islander_non_hispanic_pct_moe,MOE / |estimate| > 0.30; null when unassessable.
+native_hawaiian_pacific_islander_non_hispanic_pct_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,native_hawaiian_pacific_islander_non_hispanic_pct; native_hawaiian_pacific_islander_non_hispanic_pct_moe,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+native_hawaiian_pacific_islander_non_hispanic_pct_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,native_hawaiian_pacific_islander_non_hispanic_pct; native_hawaiian_pacific_islander_non_hispanic_pct_moe,Estimate equals zero with positive MOE; null where needed data absent.
+other_race_non_hispanic_pct_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,other_race_non_hispanic_pct; other_race_non_hispanic_pct_moe,Null when estimate is zero/missing or MOE missing.
+other_race_non_hispanic_pct_high_relative_moe,Review flag only; no demographic exclusion.,boolean,other_race_non_hispanic_pct; other_race_non_hispanic_pct_moe,MOE / |estimate| > 0.30; null when unassessable.
+other_race_non_hispanic_pct_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,other_race_non_hispanic_pct; other_race_non_hispanic_pct_moe,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+other_race_non_hispanic_pct_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,other_race_non_hispanic_pct; other_race_non_hispanic_pct_moe,Estimate equals zero with positive MOE; null where needed data absent.
+multiracial_non_hispanic_pct_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,multiracial_non_hispanic_pct; multiracial_non_hispanic_pct_moe,Null when estimate is zero/missing or MOE missing.
+multiracial_non_hispanic_pct_high_relative_moe,Review flag only; no demographic exclusion.,boolean,multiracial_non_hispanic_pct; multiracial_non_hispanic_pct_moe,MOE / |estimate| > 0.30; null when unassessable.
+multiracial_non_hispanic_pct_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,multiracial_non_hispanic_pct; multiracial_non_hispanic_pct_moe,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+multiracial_non_hispanic_pct_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,multiracial_non_hispanic_pct; multiracial_non_hispanic_pct_moe,Estimate equals zero with positive MOE; null where needed data absent.
+hispanic_pct_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,hispanic_pct; hispanic_pct_moe,Null when estimate is zero/missing or MOE missing.
+hispanic_pct_high_relative_moe,Review flag only; no demographic exclusion.,boolean,hispanic_pct; hispanic_pct_moe,MOE / |estimate| > 0.30; null when unassessable.
+hispanic_pct_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,hispanic_pct; hispanic_pct_moe,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+hispanic_pct_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,hispanic_pct; hispanic_pct_moe,Estimate equals zero with positive MOE; null where needed data absent.
+poverty_rate_relative_moe,MOE / absolute estimate; not coefficient of variation.,ratio,poverty_rate; poverty_rate_moe,Null when estimate is zero/missing or MOE missing.
+poverty_rate_high_relative_moe,Review flag only; no demographic exclusion.,boolean,poverty_rate; poverty_rate_moe,MOE / |estimate| > 0.30; null when unassessable.
+poverty_rate_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,poverty_rate; poverty_rate_moe,Relative MOE cannot be assessed (zero/missing estimate or missing MOE).
+poverty_rate_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,poverty_rate; poverty_rate_moe,Estimate equals zero with positive MOE; null where needed data absent.
+any_high_relative_moe,Review flag only; no demographic exclusion.,boolean,,At least one evaluated metric has relative MOE > 0.30; inspect metric flags.
+any_uncertainty_unassessable,Review flag only; no demographic exclusion.,boolean,,At least one metric has undefined relative MOE.
+any_zero_estimate_positive_moe,Review flag only; no demographic exclusion.,boolean,,At least one metric is zero with positive MOE.
+high_relative_moe_fields,Semicolon-separated metrics with positive uncertainty-review flags.,text,,

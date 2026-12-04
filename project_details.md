@@ -3,8 +3,14 @@
 **Course:** Responsible AI and the Law, New York University  
 **Instructor:** Professor Emily Black  
 **Team:** Viral Dalal, Sharvin Gavad, Vedant Pradhan, Karthik Ganeshan  
-**Status:** Proposal submitted; demographic data collected; experiment not yet run  
-**Handover date:** December 2, 2026
+**Status:** Proposal submitted; geographic rule adopted; demographic preprocessing and EDA complete; demographic eligibility, ZIP pairing, and experiments pending<br>
+**Last updated:** December 4, 2026
+
+### Current handoff for teammates
+
+Three executed notebooks now cover geographic validation, ACS preprocessing, and EDA. Start with [README.md](README.md), then [the EDA findings](results/eda/eda_findings.md). All six source datasets, processed outputs, data dictionaries, audits, and figures are in this repository. The original [scoping document](project_scoping.pdf) and [submitted proposal](project_proposal.pdf) are also available.
+
+**Adopted:** 100% NYC land containment with 1 m² numerical tolerance, retaining 210 of the 221 original candidates. **Not adopted:** demographic eligibility thresholds, income group definitions, or matching rules. The geographic validation retains all 221 rows, and the demographic dataset retains all 210 geographically eligible rows. No demographic exclusions, ZIP pairs, synthetic service scenarios, or pricing outputs have been created. Recommendations below require team review before implementation.
 
 > **Start here:** We are testing whether an AI model recommends different prices for the same service simply because a customer's ZIP code changes, and whether asking the model to explain its price reveals or changes those differences.
 
@@ -32,7 +38,7 @@ The project connects to proxy discrimination, algorithmic pricing, explainabilit
 
 ## 3. What was in the submitted proposal?
 
-**Source note:** This section reconstructs the submitted proposal from our earlier project discussion. The original two-page `RAI_Proposal.pdf` could not be retrieved for this handover. The team should cross-check the original before treating this as a complete or verbatim account, especially its references, wording and experiment counts.
+**Source note:** The original two-page submitted proposal is now available as [project_proposal.pdf](project_proposal.pdf) and has been read alongside the earlier [scoping document](project_scoping.pdf). The table below summarizes submitted commitments; later pilot suggestions and EDA recommendations are identified separately. The proposal treats the eight ZIP pairs as the main units of analysis, proposes two reviewers for unclear breakdown charges, and acknowledges that explanations do not establish internal reasoning. Its original November collection schedule has passed without experimental collection; agree on an updated schedule before the pilot.
 
 The proposal focused on whether LLM-generated service quotes exhibit ZIP-code-associated disparities, comparing quotes requested with and without an itemized cost breakdown. The initial design was to vary the customer's billing ZIP while holding the actual service location fixed, so a change in billing information would not itself alter travel or job costs.
 
@@ -58,7 +64,7 @@ The original count must be recalculated after the pilot because the professor re
 
 ### Related research and positioning
 
-Earlier literature discussion included RupeeBias (demographic effects in service pricing), research on name-associated bias, When AI Sets Wages, ZIP-code effects in triage, explanation faithfulness, and deployment-sensitive discrimination testing. The existence of related work means we should not claim that nobody has previously studied LLM pricing disparities. Our specific focus is the comparison of billing versus service location and the behavior of itemized explanations in this controlled NYC service-quote setting. Retrieve the proposal bibliography and verify paper titles, authors, findings and citations before drafting the final literature review.
+The submitted bibliography includes RupeeBias (demographic effects in service pricing), name-associated bias, When AI Sets Wages, ZIP-code effects in triage, and deployment-sensitive discrimination testing. The existence of related work means we should not claim that nobody has previously studied LLM pricing disparities. Our specific focus is the comparison of billing versus service location and the behavior of itemized explanations in this controlled NYC service-quote setting. The bibliography is available in `project_proposal.pdf`; verify individual titles, authors, findings, and citations before the final literature review. Reading the PDF does not constitute a full bibliography audit.
 
 ## 4. Professor Black's final feedback
 
@@ -84,13 +90,14 @@ The professor did not require us to find discrimination or mandate that we inclu
 
 ## 5. What data have we collected?
 
-We manually downloaded five public government datasets on December 1, 2026. Four come from the U.S. Census Bureau's **2024 American Community Survey (ACS) five-year estimates**, covering 2020–2024. The ACS is a survey that estimates characteristics of people and households. The fifth dataset is a geographic reference file from NYC Open Data.
+The repository contains six public government datasets. Five initial downloads were collected on December 1, 2026: four U.S. Census Bureau **2024 American Community Survey (ACS) five-year tables**, covering 2020–2024, and a geographic reference file from NYC Open Data. The supplied 2020 Census ZCTA-to-county relationship file was subsequently added unchanged to `data/raw/` for geographic validation. The ACS is a survey that estimates characteristics of people and households.
 
-All four Census downloads used the geography filter **All 5-digit ZIP Code Tabulation Areas**, with **2024 ACS 5-Year Estimates Detailed Tables** selected. They cover nationwide ZCTAs, not just NYC. We will filter them locally using the geographic reference file. ZCTAs are Census geographic approximations of postal ZIP codes; they are not identical to USPS delivery areas.
+All four Census downloads used the geography filter **All 5-digit ZIP Code Tabulation Areas**, with **2024 ACS 5-Year Estimates Detailed Tables** selected. They cover nationwide ZCTAs, not just NYC, and have now been joined locally to the adopted geographic pool. ZCTAs are Census geographic approximations of postal ZIP codes; they are not identical to USPS delivery areas.
 
 | Dataset | Official source | Purpose |
 |---|---|---|
 | NYC ZIP Code Tabulation Areas | [NYC Open Data](https://data.cityofnewyork.us/City-Government/ZIP-Code-Tabulation-Areas/35j5-n34v) | Identify candidate NYC geographies. |
+| 2020 ZCTA-to-County Relationship File | [Census relationship files](https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html) | Validate NYC land containment and borough overlaps. |
 | B19013 — Median household income | [Census table](https://data.census.gov/table/ACSDT5Y2024.B19013) | Primary economic variable for selecting contrasting neighborhoods. |
 | B01003 — Total population | [Census table](https://data.census.gov/table/ACSDT5Y2024.B01003) | Filter sparsely populated areas and contextualize estimates. |
 | B03002 — Hispanic or Latino origin by race | [Census table](https://data.census.gov/table/ACSDT5Y2024.B03002) | Describe racial and ethnic composition for supporting analysis. |
@@ -101,12 +108,41 @@ All four Census downloads used the geography filter **All 5-digit ZIP Code Tabul
 | Original downloaded filename | Data records |
 |---|---:|
 | `ZIP_Code_Tabulation_Areas.csv` | 221 |
+| `tab20_zcta520_county20_natl.txt` | 47,863 relationship records; 33,791 distinct ZCTAs |
 | `ACSDT5Y2024.B19013_2026-12-01T160031.zip` | 33,772 |
 | `ACSDT5Y2024.B01003_2026-12-01T160422.zip` | 33,772 |
 | `ACSDT5Y2024.B03002_2026-12-01T160551.zip` | 33,772 |
 | `ACSDT5Y2024.B17001_2026-12-01T160647.zip` | 33,772 |
 
-The ACS counts exclude the extra descriptive header row. The geographic file's 221 rows are candidate records, not a verified count of eligible NYC residential ZCTAs. Check geography membership, duplicates and missing data during cleaning. Earlier discussion flagged a possible out-of-city entry (07305); verify it rather than silently dropping or including it.
+The ACS counts exclude the extra descriptive header row. The geographic file's 221 rows are candidate records, not a count of eligible NYC residential ZCTAs. Geographic validation is now complete; see the adopted decision below. Demographic quality and residential suitability still require later review.
+
+### Adopted geographic eligibility decision — December 2, 2026
+
+The user approved **100% NYC land-area containment, allowing a 1 m² numerical tolerance**, as the geographic study boundary. This is a conservative, clearly defined rule that excludes only one additional ZCTA compared with the 95% threshold: `10470`, whose land is approximately 98.08% within NYC.
+
+The unchanged Census crosswalk is stored at `data/raw/tab20_zcta520_county20_natl.txt`, copied from the user-supplied `validation_file.txt`. Its SHA-256 is `3ed41278d637dc249e0323306f68be8a6c234e3090f4de88ef328dee71aeaaaf`. The pipe-separated file contains 47,863 records covering 33,791 distinct ZCTAs, plus 903 county-area records without ZCTA identifiers. Those 903 records are counted explicitly and excluded from ZCTA aggregation. No additional data were downloaded.
+
+`notebooks/01_geographic_validation.ipynb` uses repository-relative inputs and runs from the repository root or `notebooks/`. It sums land intersections across NYC county FIPS `36005`, `36047`, `36061`, `36081`, and `36085`, uses the published ZCTA land denominator once, and checks area reconciliation. The finalized `geographically_eligible` flag requires a matched Census record, positive total land area and NYC overlap, and no more than 1 m² of land outside NYC. Undefined/unmatched cases are ineligible pending review and retain diagnostic statuses. Calculations use unrounded areas.
+
+Current results: all 221 original candidates match the crosswalk; 215 have positive NYC land overlap; 210 have full containment. The 50%, 75%, 90%, and 95% thresholds each yield 211 candidates. There are no missing NYC land-overlap ZCTAs in the Open Data list, water-only NYC candidates, invalid identifiers, duplicate ZCTA–county pairs, or land/water reconciliation discrepancies.
+
+The validation output, `data/processed/nyc_zcta_geographic_validation.csv`, retains **all 221 original candidates: 210 geographically eligible and 11 ineligible**. The ineligible ZCTAs are `07305`, `10470`, `10550`, `10704`, `10705`, `10803`, `11001`, `11020`, `11021`, `11040`, and `11580`. The threshold summary, exclusion lists, audit JSON, and coverage plot retain the supporting evidence. Raw-input hashes are checked before and after execution.
+
+Limitations: geographic eligibility does not establish residential or demographic suitability. Land-area shares are not population shares and cannot be used to apportion whole-ZCTA ACS estimates. Census ZCTAs approximate USPS ZIP delivery areas. The conservative boundary intentionally excludes some predominantly NYC areas, including `10470`; it does not declare their postal ZIPs invalid. ZCTAs can span multiple boroughs while remaining entirely within NYC, so future borough matching needs a documented rule. The 1 m² allowance is numerical only, not a substantive boundary exception.
+
+**Geographic-stage handoff:** demographic preprocessing was subsequently authorized and completed as documented below. Demographic eligibility criteria and experimental ZIP-pair selection remain pending. No pricing experiments have been run.
+
+### Demographic preprocessing completed — December 2, 2026
+
+`notebooks/02_demographic_preprocessing.ipynb` reads the four original 2020–2024 ACS archives in memory, validates and removes their descriptive header rows, preserves string geographic identifiers, and left-joins selected fields one-to-one to the 210 geographically eligible ZCTAs. All four source tables match all 210 ZCTAs. No demographic exclusions have been applied; the original 221-row geographic validation file remains unchanged.
+
+`data/processed/nyc_zcta_demographics.csv` contains income and population estimates with 90% margins of error; all B03002 source estimate/MOE pairs; eight mutually exclusive racial/ethnic composition percentages; and poverty counts, the correct poverty-universe denominator, and the poverty rate. Derived rate MOEs use the Census subset-proportion approximation, with the documented ratio fallback when its radicand is negative. Raw selected source values and parsing statuses are retained. Missing or zero rate denominators yield missing rates rather than zero.
+
+Top-coded income remains censored: `median_household_income` is null when the source is `250,000+`, `income_top_coded` is true, and `income_lower_bound` is 250000. It is not treated as an exact $250,000 observation. Unavailable income and MOE symbols remain distinguishable through raw values and statuses. The output includes a data dictionary, flag-summary CSV, and preprocessing audit JSON in `data/processed/`.
+
+For inspection only, the notebook records population-below-1,000 and population-below-5,000 flags and a relative-MOE-above-30% screen. These are **provisional review screens, not Census reliability standards or adopted demographic eligibility rules**. Relative MOE is MOE divided by absolute estimate, not coefficient of variation. Zero estimates with positive MOEs and undefined uncertainty are separately flagged; small demographic categories can make aggregate uncertainty flags common. Always inspect the metric-specific flags before judging a ZCTA's suitability.
+
+All raw inputs and the geographic validation input are protected by before/after SHA-256 checks. Run the notebook from the repository root or `notebooks/`; no external file paths, downloads, or pricing API calls are required. Review cleaned data next, then agree on demographic eligibility rules before selecting experimental ZIP pairs.
 
 ### What are we actually going to do with each variable?
 
@@ -139,19 +175,19 @@ If we fix every charge and profit margin, the quote becomes a simple arithmetic 
 
 We will generate our own dataset by sending standardized prompts to selected models and saving their responses. No actual customer records or existing LLM pricing dataset are required. The output dataset is the main empirical evidence for our research. It has not been collected yet.
 
-## 7. Data preprocessing — the first technical step
+## 7. Completed demographic preprocessing
 
-Keep raw downloads unchanged in `data/raw/`. Use a reproducible Python script or notebook rather than manually editing files in Excel.
+The implemented pipeline is in [notebook 02](notebooks/02_demographic_preprocessing.ipynb). The steps below now describe completed work. Raw downloads remain unchanged in `data/raw/`.
 
-1. Extract each ACS ZIP archive and identify its data and metadata CSV files.
+1. Read each ACS ZIP archive's data and metadata CSV members in memory without changing or extracting raw files.
 2. Read ZIP identifiers as strings so leading zeros are preserved; remove the extra descriptive header row.
 3. Convert estimate and margin-of-error columns to appropriate numeric types; identify missing, suppressed and top-coded values rather than treating them as real numbers.
-4. Validate the NYC geographic candidate list, including out-of-city or nonresidential entries and duplicate IDs.
+4. Use the geographic validation and adopted rule from notebook 01. Geographic containment is validated; residential suitability is not inferred from geography alone.
 5. Join the four ACS tables to the validated ZCTA list using the five-digit identifier; check uniqueness, unmatched rows and row counts after every merge.
 6. Compute demographic percentages with the correct denominators and document how missing or zero denominators are handled.
 7. Export `data/processed/nyc_zcta_demographics.csv` and a small data dictionary, together with a cleaning log.
 
-Proposed field mapping (verify against the downloaded metadata before implementing):
+Implemented core field mapping (checked against downloaded metadata; the full data dictionary includes additional categories, MOEs, source text, and flags):
 
 | Output field | ACS variable / formula |
 |---|---|
@@ -166,11 +202,34 @@ Proposed field mapping (verify against the downloaded metadata before implementi
 | `hispanic_pct` | 100 × B03002_012E / B03002_001E |
 | `poverty_rate` | 100 × B17001_002E / B17001_001E |
 
-The poverty denominator is the population for whom poverty status is determined, not necessarily the total population. The displayed race/ethnicity fields are not exhaustive; retain other categories and original estimates/margins of error as appropriate. Do not assume an estimate is precise just because a value is present.
+The poverty denominator is the population for whom poverty status is determined, not necessarily the total population. The displayed race/ethnicity fields are not exhaustive; the output retains all B03002 estimate/MOE pairs and eight mutually exclusive composition percentages. Do not assume an estimate is precise just because a value is present.
 
-## 8. Exploratory analysis and ZIP-code selection
+## 8. Completed EDA and pending ZIP-code selection
 
-Before running models, inspect population and income distributions, missing values, margins of error, income top-coding, and relationships among the demographic variables. A map or borough assignment may be helpful if we want geographically comparable pairs; the downloaded NYC file does not itself contain a borough column, so a separate validated geographic mapping may be needed.
+The completed [EDA notebook](notebooks/03_exploratory_data_analysis.ipynb) and [plain-language findings](results/eda/eda_findings.md) examine population and income distributions, missingness, uncertainty, top-coding, composition, poverty, and pairwise Pearson/Spearman correlations. The analysis saves 13 figures, 14 CSV tables, a findings document, and an execution audit under `results/eda/`. No protected inputs were changed.
+
+### Findings and sensitivity results
+
+- The demographic file contains 210 unique ZCTAs and 298 documented columns, with 176 exact numeric income estimates, 30 unavailable estimates, and four top-coded incomes. All four source tables matched all 210 ZCTAs; no demographic exclusions were applied.
+- There are 27 zero-population areas with undefined composition and poverty rates. Among 176 numeric incomes, the median is $88,016, Q1 is $66,773.50, and Q3 is $111,793. Censored incomes are omitted from numeric summaries, not replaced with exact $250,000 values.
+- Population minimums >0, 500, 1,000, 2,000, 5,000, and 10,000 would retain 183, 181, 180, 179, 173, and 165 ZCTAs respectively. Filtering removes more Manhattan candidates than other boroughs in this dataset and may remove genuinely residential small areas.
+- Relative income MOE caps of 10%, 15%, 20%, 25%, 30%, and 40% retain 106, 146, 166, 170, 172, and 173 of the 176 assessable numeric incomes. Relative MOE equals MOE divided by income; it is not coefficient of variation.
+- The 84 hypothetical scenarios compare population rules, numeric/censored income treatment, and uncertainty caps. One advisory scenario—numeric income, population ≥5,000, relative income MOE ≤20%—contains 166 ZCTAs: Bronx 23, Brooklyn 38, Manhattan 36, Queens 57, Staten Island 12. Using population ≥1,000 instead gives the same pool with the 20% cap.
+- Within that advisory scenario, citywide Q1 is $65,913.50 and Q3 is $105,925, supplying 42 lower- and 42 higher-income candidates. Count-only capacity is 42 distinct pairs overall and 21 within boroughs. These are feasibility bounds, not selected pairs or guarantees under future matching constraints.
+
+### Borough convention and interpretation
+
+The existing Census crosswalk supplies borough mapping: assign primary borough by largest NYC land overlap, break exact ties by county FIPS, and retain all other overlaps. Four eligible ZCTAs span multiple boroughs by land (`10463`, `11370`, `11416`, `11417`); there were no ties. This convention is for EDA, not an approved matching rule. Borough tables report unweighted summaries of ZCTA statistics, not official borough-level household income or population composition.
+
+Manhattan has the highest median of available ZCTA income medians ($133,278.50), while the Bronx has the lowest ($44,458). Numeric-income availability and top-coding differ by borough. Income and poverty are negatively associated (Pearson −0.704; Spearman −0.800, n=176); income also covaries with racial/ethnic composition, and larger populations tend to have less relative income uncertainty. These are area correlations, not evidence of individual characteristics or causal demographic mechanisms. Composition percentages also share a fixed total.
+
+### Recommendations only — team approval pending
+
+Consider population ≥5,000 and relative income MOE ≤20% as a starting proposal, with ≥1,000 and stricter/more inclusive MOE alternatives documented in the EDA. The stricter population cutoff adds no independent precision benefit within the current 20%-MOE pool. Prefer exact numeric income for initial pairing and retain missing/censored areas in reporting, with censored upper-tail sensitivity analysis separately documented. Do not use a blanket any-demographic-uncertainty exclusion: rare categories may be noisy even when income is usable.
+
+Citywide quartiles are a transparent starting point, but global income tails plus strict same-borough matching would omit the Bronx (no higher-quartile candidates) and Staten Island (no lower-quartile candidates) from pairs in the advisory pool. Decide whether five-borough representation, citywide contrasts, or within-borough relative standing is the priority. Within-borough quartiles are an alternative that changes the interpretation of higher/lower income. Pair-specific uncertainty should be examined later; overlapping individual confidence intervals alone do not prove the absence of a meaningful difference.
+
+No recommendation in this section is an adopted demographic eligibility rule. Race, ethnicity, and poverty remain descriptive. No ZIP shortlist, pairs, service scenarios, or pricing runs have been created.
 
 The proposed pairing approach is to select higher- and lower-income neighborhoods from a predefined eligible pool, with a minimum population and reasonable data-quality criteria, and to consider proximity or same-borough matching. Exact income thresholds, population cutoffs, whether demographic composition is part of matching, and final eight pairs are still open decisions. Freeze the rules before seeing the model pricing outcomes to avoid cherry-picking. Save both the eligible pool and the selected pairs, documenting exclusions and why each pair was chosen.
 
@@ -232,24 +291,29 @@ Use a structured results file with a unique run ID, pair and scenario IDs, model
 
 ## 11. GitHub and reproducibility
 
-Suggested repository: `llm-service-pricing-audit`.
+Repository: [Viral0401/ResponsibleAI_Project](https://github.com/Viral0401/ResponsibleAI_Project). The current handover file is `project_details.md`.
 
 ```text
-llm-service-pricing-audit/
+ResponsibleAI_Project/
 ├── README.md
-├── PROJECT_HANDOVER.md
+├── project_details.md
+├── project_scoping.pdf
+├── project_proposal.pdf
+├── requirements.txt
 ├── .gitignore
 ├── data/
-│   ├── raw/                 # five original downloads
-│   ├── processed/           # merged demographic table and data dictionary
-│   └── scenarios/           # synthetic cost sheets and references
-├── notebooks/              # data cleaning and exploratory analysis
-├── experiments/            # prompt templates, configs, API runner
-├── results/                # raw model responses and parsed results
-└── reports/                # analysis, figures and final report
+│   ├── raw/                 # six preserved source datasets
+│   └── processed/           # validation, demographics, dictionary, flags, audits
+├── notebooks/              # three executed notebooks
+├── experiments/            # placeholder; no pricing runner or responses yet
+└── results/
+    ├── geographic_validation/
+    └── eda/                # findings, tables, figures, execution audit
 ```
 
-Only the raw datasets and initial documentation are ready to commit now. The remaining folders describe a proposed structure. Retain original filenames or document any renaming. Record data sources and download dates; check redistribution terms before publishing publicly. Add `.env`, API keys, credentials and local temporary files to `.gitignore`; use an `.env.example` with placeholders if needed. Keep a dependency list, script instructions, prompt versions and experiment configuration for reproducibility. Do not claim that the repository has already been pushed; that has not been verified.
+The completed data preparation and EDA artifacts are ready for sharing, including both original PDFs and all six source datasets. The supplied Census relationship file was copied unchanged to its descriptive filename in `data/raw/`; no Downloads-folder dependency remains. `.gitignore` excludes credentials, environments, caches, and local notebook checkpoints. `requirements.txt` records dependency versions present during the saved runs; see the README for setup and notebook execution order. Existing outputs can be reviewed without rerunning anything.
+
+Notebooks use repository-relative data inputs and can run from the repository root or `notebooks/`. Input SHA-256 checks document preservation. Audit hashes of prior notebook files refer to their saved execution state; a rerun can change notebook output/metadata hashes without changing source data. Publishing these results documents preparation and recommendations, not approval of future methodology.
 
 ## 12. What can the four of us work on right now?
 
@@ -257,12 +321,12 @@ We can parallelize the preparation without waiting for the full experimental des
 
 | Workstream | Immediate tasks | Deliverable |
 |---|---|---|
-| 1. Data engineering | Organize raw files, write cleaning/merge notebook, validate ZCTAs, document missing values and fields. | Merged CSV, notebook and data dictionary. |
-| 2. Geography and literature | Inspect distributions, propose ZIP eligibility and matching rules, recover proposal bibliography, check related work and legal framing. | EDA summary, proposed pairing protocol, verified references. |
+| 1. Data review | Review completed validation/preprocessing, source symbols, dictionary, and quality flags; propose demographic eligibility criteria. | Team-reviewed eligibility decision; keep processed inputs intact until approved. |
+| 2. Geography and literature | Review EDA and borough tradeoffs; propose pairing rules; verify bibliography and legal framing from the now-available proposal. | Proposed pairing protocol and verified references; no pair selection yet. |
 | 3. Service scenarios | Research public cost references and draft two jobs for each service with transparent cost assumptions. | Six draft scenario sheets with source links and costs. |
 | 4. Experiment infrastructure | Draft common prompts and conditions, set up model API clients, design response logging, test parser on mock data, estimate call budget. | Prompt templates, runnable mock/test harness and budget estimate. |
 
-Every workstream can begin now, but avoid committing to final ZIP pairs, actual experimental prompt runs, or substantial API spending before agreeing on the pilot protocol. A single dry run to test infrastructure should be labeled as a technical test, not empirical evidence.
+These are suggested future assignments, not authorization to start additional implementation. The current stopping point is review of demographic eligibility and matching recommendations. Scenarios and experiment infrastructure have not been created. Agree on those workstreams and the pilot protocol before proceeding to them. Any later technical dry run should be labeled separately from empirical evidence.
 
 ### Questions for Professor Black (simple and optional)
 
@@ -276,10 +340,14 @@ Her existing feedback already supports the basic pilot and same-conversation exp
 
 - [x] Choose research topic and submit initial proposal.
 - [x] Receive professor feedback on trial ZIP variations and follow-up explanations.
-- [x] Download five core demographic/geographic datasets.
-- [ ] Recover and share the original proposal and feedback message; verify the reconstruction in this handover.
-- [ ] Set up shared repository and commit raw files and documentation.
-- [ ] Clean and merge demographic data, perform EDA and draft matching criteria.
+- [x] Collect six raw demographic/geographic datasets.
+- [x] Recover original scoping and proposal PDFs; retain the professor's proposal feedback in this handover.
+- [x] Set up the GitHub repository; initial raw data and documentation were committed before this update.
+- [x] Complete geographic validation and adopt 100% land containment with 1 m² tolerance.
+- [x] Clean and merge demographics, preserving all 210 geographic candidates and review flags.
+- [x] Complete EDA, sensitivity analyses, figures, and draft recommendations.
+- [ ] Approve demographic eligibility, income group definitions, borough representation, and matching protocol.
+- [ ] Select eight experimental ZIP pairs under the approved protocol.
 - [ ] Create source-backed synthetic cost sheets and draft prompts.
 - [ ] Agree on pilot size, models, repeat counts, controls and budget; lock initial protocol.
 - [ ] Run pilot; evaluate stability, billing versus location effects, breakdowns and logging.
@@ -287,10 +355,10 @@ Her existing feedback already supports the basic pilot and same-conversation exp
 - [ ] Run main experiment and analyze all results, including null results.
 - [ ] Write the final report with limitations, verified citations and reproducibility instructions.
 
-**Open decisions:** Exact ZIP pairs, eligible population threshold, geographic matching rules, specific model versions, cost and profit policy, repeat counts, statistical tests, final call budget, whether to include names, and individual task ownership. Do not confuse these provisional suggestions with the original proposal or professor's instructions.
+**Open decisions:** Demographic population and income-MOE thresholds; missing/censored income treatment for pairing; income group definitions and ties; borough representation and matching rules; pair-specific uncertainty; exact ZIP pairs; specific model versions; cost/profit/tax policy; repeat counts; statistical tests; final call budget and revised schedule; whether to include names; and task ownership. Geographic containment is already adopted. Do not confuse EDA recommendations with approved methodology or professor requirements.
 
 ## 14. What success looks like
 
 The project succeeds if we can run a defensible controlled audit, show how we selected the neighborhoods, document what was changed and held constant, compare quotes and explanations consistently, and communicate the findings honestly. Finding a disparity is not a requirement. Finding that prices are stable under the tested conditions is also a legitimate outcome.
 
-**Next team meeting:** Read this handover and the original proposal, assign the four workstreams, agree on what needs professor input, and start with data cleaning and synthetic service design. No one needs to train an LLM or collect real customer information.
+**Next team meeting:** Read the README, EDA findings, this handover, and the original proposal. Review the proposed eligibility thresholds and the tradeoff between citywide income contrasts and borough representation. Agree on demographic and matching rules before any ZIP-pair selection. Assign later scenario/pilot work separately; no model training or real customer data are required.

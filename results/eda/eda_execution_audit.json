@@ -1,0 +1,73 @@
+{
+  "protected_input_sha256": {
+    "data/processed/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/processed/nyc_zcta_coverage_threshold_exclusions.csv": "8af93f6ef111230abb8a6995d39e3c5186b06ec1fd67d5e49b7d40e228c0e58c",
+    "data/processed/nyc_zcta_coverage_threshold_summary.csv": "a735b93fb9630111acca308bf5a5843c35cb5d493c8ae78eedb4f963aac52435",
+    "data/processed/nyc_zcta_demographics.csv": "a532e7be831185d79c85f6ef7635d849e68b165fb11c5a97510688fee5ca1b30",
+    "data/processed/nyc_zcta_demographics_data_dictionary.csv": "7dcf92b7f65fb76db6a5f25c5ea9ff3e4714550a1a27e0ba4eec520cb70e75f7",
+    "data/processed/nyc_zcta_demographics_flag_summary.csv": "2c3e4d2c17faf42d92618299c3e6a0cc117891860d6171ee637dcd8174ff1958",
+    "data/processed/nyc_zcta_demographics_preprocessing_audit.json": "ed672696e3e35699a3a4be18c42766dd6660f6361409e12a0d1b50335ea31758",
+    "data/processed/nyc_zcta_geographic_validation.csv": "24b54009370c6e33a71fe3d99f17f47171cee61b1416577b59476a8d849d6e3a",
+    "data/processed/nyc_zcta_geographic_validation_audit.json": "6cb7d7baadbe56436afc3bb205e3a2660b7e5c1f090a36222a37d9504e967381",
+    "data/raw/ACSDT5Y2024.B01003_2026-12-01T160422.zip": "825d3062ea88feca3d66fa31b1b2700804b7fdd2469eea4639243c62d0a2cca2",
+    "data/raw/ACSDT5Y2024.B03002_2026-12-01T160551.zip": "4c592f1fe12fb52aeca983ff8b492339432903663c19239d91e8afcf01be7fd2",
+    "data/raw/ACSDT5Y2024.B17001_2026-12-01T160647.zip": "ec970af82700b13be2694fce2d094797a0a50e71f726966fd0c19f690b5f0a13",
+    "data/raw/ACSDT5Y2024.B19013_2026-12-01T160031.zip": "4781279f6b9f44141c56247c02947abf5834e2f69e67b14dd642be7e3cd8a125",
+    "data/raw/ZIP_Code_Tabulation_Areas.csv": "8578366baf0043f3d6a36144311d01b2057d9dfe9d330d79c64f1bc2d555c5b0",
+    "data/raw/tab20_zcta520_county20_natl.txt": "3ed41278d637dc249e0323306f68be8a6c234e3090f4de88ef328dee71aeaaaf",
+    "notebooks/01_geographic_validation.ipynb": "6898f1513cd9f1b22a9b4eefd220eb34785bf498da49de1e438a8c1a0599f24b",
+    "notebooks/02_demographic_preprocessing.ipynb": "c04f23341847ff570d4f3d30e1651af81e25090703419e1a16327aea82817344"
+  },
+  "input_rows": 210,
+  "input_columns": 298,
+  "quality_counts": {
+    "zctas": 210,
+    "exact_numeric_income": 176,
+    "missing_income": 30,
+    "topcoded_income": 4,
+    "population_zero": 27,
+    "undefined_poverty": 27,
+    "undefined_race_composition": 27
+  },
+  "borough_assignment": "largest land overlap; tie by ascending county FIPS; retain other boroughs",
+  "borough_stats_weighting": "unweighted ZCTA summaries, not official borough population estimates",
+  "multiple_land_borough_zctas": [
+    "10463",
+    "11370",
+    "11416",
+    "11417"
+  ],
+  "primary_borough_ties": [],
+  "income_stats_basis": "exact numeric income only; censored and missing income never imputed",
+  "correlations": "pairwise complete Pearson and Spearman, no p-values; n exported for every pair",
+  "sensitivity_scenarios": 84,
+  "recommendation_only": {
+    "population_minimum": 5000,
+    "relative_income_moe_max_pct": 20,
+    "numeric_income_required": true
+  },
+  "methodology_finalized": false,
+  "zip_pairs_selected": 0,
+  "demographic_input_overwritten": false,
+  "plot_files": [
+    "income_distribution.png",
+    "income_by_borough.png",
+    "income_reliability.png",
+    "population_distribution.png",
+    "population_income.png",
+    "income_uncertainty_distribution.png",
+    "race_ethnicity_distributions.png",
+    "income_race_ethnicity_relationships.png",
+    "poverty_distribution.png",
+    "poverty_by_borough.png",
+    "income_poverty.png",
+    "demographic_correlation_heatmaps.png",
+    "eligibility_sensitivity_heatmap.png"
+  ],
+  "versions": {
+    "python": "3.12.7",
+    "pandas": "2.2.2",
+    "numpy": "1.26.4",
+    "matplotlib": "3.9.2"
+  }
+}

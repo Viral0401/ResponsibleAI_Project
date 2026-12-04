@@ -1,0 +1,45 @@
+{
+  "inputs_sha256": {
+    "data/raw/ZIP_Code_Tabulation_Areas.csv": "8578366baf0043f3d6a36144311d01b2057d9dfe9d330d79c64f1bc2d555c5b0",
+    "data/raw/tab20_zcta520_county20_natl.txt": "3ed41278d637dc249e0323306f68be8a6c234e3090f4de88ef328dee71aeaaaf"
+  },
+  "data_quality": {
+    "nyc_records": 221,
+    "nyc_unique_ids": 221,
+    "relationship_records": 47863,
+    "relationship_unique_nonmissing_zctas": 33791,
+    "missing_zcta_records": 903,
+    "invalid_nyc_ids": 0,
+    "invalid_relationship_zcta_ids": 0,
+    "invalid_county_ids": 0,
+    "duplicate_nyc_ids": 0,
+    "duplicate_relationship_pairs": 0
+  },
+  "comparison_counts": {
+    "both_sources_with_nyc_land": 215,
+    "open_data_without_nyc_land": 6,
+    "census_nyc_land_absent_open_data": 0,
+    "crosses_nyc_boundary": 5,
+    "nyc_water_only": 0,
+    "unmatched_candidates": 0
+  },
+  "area_tolerance_m2": 1,
+  "max_land_reconciliation_error_m2": 0,
+  "max_water_reconciliation_error_m2": 0,
+  "zero_land_denominators_nationwide": 0,
+  "zero_or_missing_denominators_output": 0,
+  "threshold_adopted": {
+    "nyc_land_containment_pct": 100,
+    "non_nyc_land_tolerance_m2": 1,
+    "decision_date": "2026-12-02",
+    "approved_by": "user",
+    "justification": "Conservative, clearly defined geographic study boundary; excludes only one additional ZCTA compared with 95%."
+  },
+  "geographically_eligible_count": 210,
+  "versions": {
+    "python": "3.12.7",
+    "pandas": "2.2.2",
+    "numpy": "1.26.4",
+    "matplotlib": "3.9.2"
+  }
+}

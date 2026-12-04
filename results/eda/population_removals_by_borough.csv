@@ -1,0 +1,6 @@
+borough,original_n,removed_at_0,removed_at_500,removed_at_1000,removed_at_2000,removed_at_5000,removed_at_10000
+Bronx,24,0,0,0,0,1,1
+Brooklyn,38,0,0,0,0,0,0
+Manhattan,69,22,24,24,25,27,33
+Queens,66,4,4,5,5,8,10
+Staten Island,13,1,1,1,1,1,1

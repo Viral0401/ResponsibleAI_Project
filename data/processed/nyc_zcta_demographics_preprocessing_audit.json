@@ -1,0 +1,117 @@
+{
+  "input_sha256": {
+    "data/processed/nyc_zcta_geographic_validation.csv": "24b54009370c6e33a71fe3d99f17f47171cee61b1416577b59476a8d849d6e3a",
+    "data/raw/ACSDT5Y2024.B19013_2026-12-01T160031.zip": "4781279f6b9f44141c56247c02947abf5834e2f69e67b14dd642be7e3cd8a125",
+    "data/raw/ACSDT5Y2024.B01003_2026-12-01T160422.zip": "825d3062ea88feca3d66fa31b1b2700804b7fdd2469eea4639243c62d0a2cca2",
+    "data/raw/ACSDT5Y2024.B03002_2026-12-01T160551.zip": "4c592f1fe12fb52aeca983ff8b492339432903663c19239d91e8afcf01be7fd2",
+    "data/raw/ACSDT5Y2024.B17001_2026-12-01T160647.zip": "ec970af82700b13be2694fce2d094797a0a50e71f726966fd0c19f690b5f0a13"
+  },
+  "source_tables": {
+    "B19013": {
+      "archive": "data/raw/ACSDT5Y2024.B19013_2026-12-01T160031.zip",
+      "data_member": "ACSDT5Y2024.B19013-Data.csv",
+      "metadata_member": "ACSDT5Y2024.B19013-Column-Metadata.csv",
+      "records": 33772,
+      "unique_zctas": 33772,
+      "removed_description_rows": 1,
+      "removed_blank_columns": [
+        "Unnamed: 4"
+      ]
+    },
+    "B01003": {
+      "archive": "data/raw/ACSDT5Y2024.B01003_2026-12-01T160422.zip",
+      "data_member": "ACSDT5Y2024.B01003-Data.csv",
+      "metadata_member": "ACSDT5Y2024.B01003-Column-Metadata.csv",
+      "records": 33772,
+      "unique_zctas": 33772,
+      "removed_description_rows": 1,
+      "removed_blank_columns": [
+        "Unnamed: 4"
+      ]
+    },
+    "B03002": {
+      "archive": "data/raw/ACSDT5Y2024.B03002_2026-12-01T160551.zip",
+      "data_member": "ACSDT5Y2024.B03002-Data.csv",
+      "metadata_member": "ACSDT5Y2024.B03002-Column-Metadata.csv",
+      "records": 33772,
+      "unique_zctas": 33772,
+      "removed_description_rows": 1,
+      "removed_blank_columns": [
+        "Unnamed: 44"
+      ]
+    },
+    "B17001": {
+      "archive": "data/raw/ACSDT5Y2024.B17001_2026-12-01T160647.zip",
+      "data_member": "ACSDT5Y2024.B17001-Data.csv",
+      "metadata_member": "ACSDT5Y2024.B17001-Column-Metadata.csv",
+      "records": 33772,
+      "unique_zctas": 33772,
+      "removed_description_rows": 1,
+      "removed_blank_columns": [
+        "Unnamed: 120"
+      ]
+    }
+  },
+  "merges": [
+    {
+      "table": "B19013",
+      "rows_before": 210,
+      "rows_after": 210,
+      "unmatched_zip_codes": []
+    },
+    {
+      "table": "B01003",
+      "rows_before": 210,
+      "rows_after": 210,
+      "unmatched_zip_codes": []
+    },
+    {
+      "table": "B03002",
+      "rows_before": 210,
+      "rows_after": 210,
+      "unmatched_zip_codes": []
+    },
+    {
+      "table": "B17001",
+      "rows_before": 210,
+      "rows_after": 210,
+      "unmatched_zip_codes": []
+    }
+  ],
+  "geographic_pool_size": 210,
+  "output_rows": 210,
+  "output_columns": 298,
+  "demographic_exclusions": 0,
+  "demographic_eligibility_rules_adopted": false,
+  "review_screens_only": {
+    "population_below": [
+      1000,
+      5000
+    ],
+    "relative_moe_above": 0.3
+  },
+  "summary_counts": {
+    "income_missing": 30,
+    "income_top_coded": 4,
+    "income_moe_unavailable": 34,
+    "population_zero": 27,
+    "population_below_1000": 30,
+    "population_below_5000": 37,
+    "income_high_relative_moe": 4,
+    "population_high_relative_moe": 3,
+    "poverty_rate_high_relative_moe": 27,
+    "race_denominator_invalid": 27,
+    "poverty_denominator_invalid": 27,
+    "any_source_record_missing": 0,
+    "any_high_relative_moe": 183,
+    "any_uncertainty_unassessable": 156,
+    "any_zero_estimate_positive_moe": 156
+  },
+  "moe_confidence_level": 0.9,
+  "derived_moe_reference": "https://www.census.gov/content/dam/Census/library/publications/2018/acs/acs_general_handbook_2018_ch08.pdf",
+  "versions": {
+    "python": "3.12.7",
+    "pandas": "2.2.2",
+    "numpy": "1.26.4"
+  }
+}

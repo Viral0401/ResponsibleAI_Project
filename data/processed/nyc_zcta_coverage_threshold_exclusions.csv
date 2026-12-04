@@ -1,0 +1,58 @@
+threshold,zip_code,reason
+Any positive,07305,below_threshold
+Any positive,10704,below_threshold
+Any positive,10705,below_threshold
+Any positive,11020,below_threshold
+Any positive,11021,below_threshold
+Any positive,11580,below_threshold
+50%,07305,below_threshold
+50%,10550,below_threshold
+50%,10704,below_threshold
+50%,10705,below_threshold
+50%,10803,below_threshold
+50%,11001,below_threshold
+50%,11020,below_threshold
+50%,11021,below_threshold
+50%,11040,below_threshold
+50%,11580,below_threshold
+75%,07305,below_threshold
+75%,10550,below_threshold
+75%,10704,below_threshold
+75%,10705,below_threshold
+75%,10803,below_threshold
+75%,11001,below_threshold
+75%,11020,below_threshold
+75%,11021,below_threshold
+75%,11040,below_threshold
+75%,11580,below_threshold
+90%,07305,below_threshold
+90%,10550,below_threshold
+90%,10704,below_threshold
+90%,10705,below_threshold
+90%,10803,below_threshold
+90%,11001,below_threshold
+90%,11020,below_threshold
+90%,11021,below_threshold
+90%,11040,below_threshold
+90%,11580,below_threshold
+95%,07305,below_threshold
+95%,10550,below_threshold
+95%,10704,below_threshold
+95%,10705,below_threshold
+95%,10803,below_threshold
+95%,11001,below_threshold
+95%,11020,below_threshold
+95%,11021,below_threshold
+95%,11040,below_threshold
+95%,11580,below_threshold
+100% (1 m² tolerance),07305,below_threshold
+100% (1 m² tolerance),10470,below_threshold
+100% (1 m² tolerance),10550,below_threshold
+100% (1 m² tolerance),10704,below_threshold
+100% (1 m² tolerance),10705,below_threshold
+100% (1 m² tolerance),10803,below_threshold
+100% (1 m² tolerance),11001,below_threshold
+100% (1 m² tolerance),11020,below_threshold
+100% (1 m² tolerance),11021,below_threshold
+100% (1 m² tolerance),11040,below_threshold
+100% (1 m² tolerance),11580,below_threshold

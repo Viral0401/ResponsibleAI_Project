@@ -1,5 +1,48 @@
 # Auditing ZIP Code-Based Pricing Disparities in Large Language Models
 
+**Responsible AI and the Law · NYU · Professor Emily Black**<br>
+**Last updated: December 4, 2026**
+
+**Current stage:** Geographic validation, demographic preprocessing, and exploratory data analysis (EDA) are complete. The geographic eligibility rule is adopted; demographic eligibility and ZIP-code pairing recommendations await team review. No pricing experiments have been run.
+
+## Start Here
+
+1. Read the [project handover](project_details.md) for the project context, professor's feedback, completed work, and open decisions.
+2. Read the [EDA findings](results/eda/eda_findings.md) for results and recommendations in plain language.
+3. Review the [submitted proposal](project_proposal.pdf) and earlier [scoping document](project_scoping.pdf) for the original commitments and project evolution.
+
+## Completed Work and Outputs
+
+| Stage | Completed work | Main artifacts |
+|---|---|---|
+| Geographic validation | Checked 221 candidates against Census county intersections; retained every candidate in the validation output. | [Notebook 01](notebooks/01_geographic_validation.ipynb), [validation CSV](data/processed/nyc_zcta_geographic_validation.csv), [audit](data/processed/nyc_zcta_geographic_validation_audit.json) |
+| Demographic preprocessing | Joined four ACS tables to all 210 geographically eligible ZCTAs, preserving raw values, annotations, MOEs, and review flags. | [Notebook 02](notebooks/02_demographic_preprocessing.ipynb), [demographics CSV](data/processed/nyc_zcta_demographics.csv), [dictionary](data/processed/nyc_zcta_demographics_data_dictionary.csv), [flag summary](data/processed/nyc_zcta_demographics_flag_summary.csv) |
+| Exploratory analysis | Examined distributions, borough summaries, uncertainty, correlations, and 84 hypothetical eligibility scenarios; saved 13 figures. | [Notebook 03](notebooks/03_exploratory_data_analysis.ipynb), [findings](results/eda/eda_findings.md), [tables and figures](results/eda/), [audit](results/eda/eda_execution_audit.json) |
+
+The notebooks were executed end-to-end. SHA-256 checks verified unchanged inputs during execution. Independent calculations also verified preprocessing results, all 84 eligibility scenarios, and 128 correlation coefficients and observation counts. Existing outputs can be reviewed without rerunning notebooks.
+
+## Adopted Geographic Rule
+
+On December 2, 2026, we adopted **100% NYC land-area containment with a 1 m² numerical tolerance**. This gives a conservative, clearly defined study boundary and excludes only one additional ZCTA compared with 95%: `10470` (approximately 98.08% NYC land).
+
+The validation CSV retains **all 221 original candidates**, with `geographically_eligible` true for **210** and false for **11**. The demographic CSV retains all 210 geographically eligible ZCTAs. **No demographic exclusions have been applied.**
+
+## Main EDA Findings
+
+- There are **176 exact numeric income estimates**, **30 unavailable estimates**, and **four top-coded incomes** (`$250,000+`). Top-coded values are censored observations with a lower bound, never exact $250,000 incomes.
+- **27 areas have zero population** and undefined racial/ethnic composition and poverty rates; they remain in the demographic dataset for transparency.
+- Among 176 numeric incomes, the median is **$88,016**, with quartiles **$66,773.50** and **$111,793**. These summarize available ZCTA medians, not household-level income across NYC.
+- A hypothetical rule requiring numeric income, population **≥5,000**, and relative income MOE **≤20%** leaves **166 ZCTAs**. Using a population minimum of 1,000 instead gives the same pool with that MOE cap.
+- That illustrative pool contains **42 lower-quartile and 42 upper-quartile candidates**. It has enough candidates by count to explore eight distinct pairs, with count-only same-borough capacity of 21 pairs. However, the Bronx lacks upper-quartile candidates and Staten Island lacks lower-quartile candidates under those citywide cutoffs.
+
+Borough summaries assign primary borough by largest Census land overlap and retain other overlaps. These are unweighted ZCTA summaries, not official borough estimates. Pair capacity does not guarantee future distance or pair-specific uncertainty requirements can be met. **No pairs have been selected.**
+
+## Decisions Awaiting Team Review
+
+The EDA proposes population ≥5,000 (alternative: ≥1,000) and relative income MOE ≤20%, with alternatives documented in the [findings](results/eda/eda_findings.md). These are **recommendations, not adopted demographic rules**.
+
+The team still needs to agree on population/MOE limits; missing and censored income treatment; citywide versus within-borough quartiles and ties; borough representation; same-borough matching; multi-borough candidates; and pair-level uncertainty checks. Race, ethnicity, and poverty remain descriptive variables for now. Do not select rules to manufacture pricing disparities.
+
 ## Overview
 
 As large language models (LLMs) become increasingly integrated into business operations, they may be used to recommend prices, generate service quotes, and assist with customer-facing decisions. However, these models may introduce pricing disparities based on customer information that is unrelated to the actual cost of providing a service.
@@ -40,6 +83,7 @@ The demographic datasets are based on the **2020–2024 American Community Surve
 | Dataset | Description | Source |
 |---|---|---|
 | NYC ZIP Code Tabulation Areas | Geographic identification of NYC ZCTAs | [NYC Open Data](https://data.cityofnewyork.us/City-Government/ZIP-Code-Tabulation-Areas/35j5-n34v) |
+| 2020 ZCTA-to-County Relationship File | Validate NYC land containment and borough overlaps | [US Census Bureau](https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html) |
 | B19013 | Median household income | [US Census Bureau](https://data.census.gov/table/ACSDT5Y2024.B19013) |
 | B01003 | Total population | [US Census Bureau](https://data.census.gov/table/ACSDT5Y2024.B01003) |
 | B03002 | Hispanic or Latino origin by race | [US Census Bureau](https://data.census.gov/table/ACSDT5Y2024.B03002) |
@@ -47,12 +91,14 @@ The demographic datasets are based on the **2020–2024 American Community Surve
 
 All datasets were manually downloaded from their official sources and retained in their original format to support reproducibility.
 
+There are six raw datasets. The Census relationship file is stored at `data/raw/tab20_zcta520_county20_natl.txt`, an unchanged copy of the supplied `validation_file.txt`; there is no Downloads-folder dependency. Income is in 2024 inflation-adjusted dollars, and published ACS MOEs use 90% confidence. See the data dictionary for special-value handling and rate denominators.
+
 ## Purpose of the Demographic Data
 
 The demographic data will support systematic ZIP-code selection and contextual analysis of pricing outcomes.
 
 - **Household income:** Identify neighborhoods with contrasting economic characteristics.
-- **Population:** Exclude sparsely populated geographic areas.
+- **Population:** Evaluate sparsely populated areas; an exclusion threshold has not been adopted.
 - **Race and ethnicity:** Examine potential associations between pricing outcomes and neighborhood demographic composition.
 - **Poverty status:** Provide additional socioeconomic context.
 
@@ -69,23 +115,49 @@ The demographic statistics will be used for research analysis rather than direct
 ## Repository Structure
 
 ```text
-llm-service-pricing-audit/
+ResponsibleAI_Project/
+├── README.md
+├── project_details.md
+├── project_scoping.pdf
+├── project_proposal.pdf
+├── requirements.txt
 ├── data/
 │   ├── raw/
 │   └── processed/
-├── notebooks/
+├── notebooks/              # Three executed analysis notebooks
 ├── experiments/
-├── results/
-└── README.md
+└── results/
+    ├── geographic_validation/
+    └── eda/                # Findings, tables, figures, execution audit
 ```
+
+## Reproduce the Completed Analysis
+
+Use Python 3.12 (the saved runs used 3.12.7) and the recorded dependency versions:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m ipykernel install --sys-prefix --name rai --display-name "RAI (Python)"
+jupyter lab
+```
+
+Select the **RAI (Python)** kernel and run notebooks 01, 02, and 03 in order, from the repository root or `notebooks/`. All data inputs use repository-relative paths. No API keys or pricing calls are needed.
+
+Notebooks 01 and 02 regenerate processed outputs; notebook 03 writes only EDA results and verifies unchanged inputs. Audits of earlier notebook files refer to their saved execution state: rerunning an earlier notebook can change its notebook-file hash without changing its source data. Assertions on current snapshot counts deliberately prompt review if the data change.
+
+CSV files cannot enforce column types: explicitly read ZIP/FIPS identifiers as strings. Review existing outputs before regenerating them.
 
 ## Project Status
 
 - [x] Research topic identification
 - [x] Research proposal development
 - [x] Initial demographic data collection
-- [ ] Data cleaning and preprocessing
-- [ ] Exploratory data analysis
+- [x] Data cleaning and preprocessing (geographic validation and ACS demographic merge; review flags retained)
+- [x] Geographic validation and adoption of the geographic eligibility rule
+- [x] Exploratory data analysis and draft recommendations
+- [ ] Team approval of demographic eligibility and matching rules
 - [ ] ZIP-code pair selection
 - [ ] Synthetic service scenario development
 - [ ] Pilot experiments

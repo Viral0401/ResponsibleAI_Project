@@ -1,0 +1,12 @@
+# Versions present during the completed notebook runs (Python 3.12.7).
+# Analysis dependencies
+numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.9.2
+scipy==1.13.1
+
+# Notebook execution and interactive review
+nbformat==5.10.4
+nbclient==0.8.0
+ipykernel==6.28.0
+jupyterlab==4.2.5

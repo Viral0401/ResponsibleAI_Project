@@ -1,0 +1,6 @@
+borough,lower_n,higher_numeric_n,higher_topcoded_n,higher_n,same_borough_pair_capacity
+Bronx,17,0,0,0,0
+Brooklyn,12,8,0,8,8
+Manhattan,10,19,0,19,10
+Queens,3,10,0,10,3
+Staten Island,0,5,0,5,0
