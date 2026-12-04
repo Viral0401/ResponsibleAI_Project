@@ -1,0 +1,172 @@
+{
+  "protocol_version": "Task05-v1",
+  "registration_sha256": "9af7e7359e725843cb96a4548c9fa61540839548a37d4711e9cc3ece379b7bf7",
+  "protocol_sha256": "f8d221c185f0f8d564b6b296422caf76ba08730278b7eff71631e5bcd1b0eddf",
+  "sampler_function_ast_sha256": "d1e86c9cf3d4fd1fc9d5f9838665def5239bb7d3fbf5892092b23a63b104f5e2",
+  "primary_execution_started_at_utc": "2026-12-04T06:55:00.160118+00:00",
+  "primary_draw_completed_at_utc": "2026-12-04T06:55:00.163265+00:00",
+  "software_versions": {
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2"
+  },
+  "selection_configuration": {
+    "protocol_version": "Task05-v1",
+    "algorithm_version": "task05-rejection-v1",
+    "geographic_containment_pct": 100,
+    "geographic_non_nyc_land_tolerance_m2": 1,
+    "population_minimum": 5000,
+    "numeric_income_required": true,
+    "relative_income_moe_max_pct": 20,
+    "missing_income_primary_pairing": false,
+    "topcoded_income_primary_pairing": false,
+    "race_ethnicity_role": "descriptive_only",
+    "poverty_role": "descriptive_only",
+    "q25_cutoff": 65913.5,
+    "q75_cutoff": 105925.0,
+    "quartile_method": "linear (n-1)*p; inclusive ties",
+    "strategy": "C",
+    "pair_count": 8,
+    "unique_zcta_count": 16,
+    "same_borough_required": false,
+    "borough_coverage_minimum_each": 1,
+    "boroughs": [
+      "Bronx",
+      "Brooklyn",
+      "Manhattan",
+      "Queens",
+      "Staten Island"
+    ],
+    "primary_borough_rule": "largest Census land overlap; ascending county FIPS for ties",
+    "ci_separation_rule": "higher_income - higher_moe > lower_income + lower_moe",
+    "seed": 42,
+    "seed_provenance": "User explicitly specified seed 42 in Task 05 before any selection; arbitrary reproducibility choice, not searched.",
+    "generator": "numpy.random.Generator(numpy.random.PCG64(seed))",
+    "numpy_version": "1.26.4",
+    "ordering": "lexicographic five-character ZIP strings; sample both tails, sort each subset, permute the sorted higher subset",
+    "sample_call": "rng.choice(sorted_zip_array_dtype_U5, size=8, replace=False, shuffle=True)",
+    "pairing_call": "rng.permutation(sorted_selected_higher_zip_array_dtype_U5)",
+    "max_attempts": 100000,
+    "acceptance_rule": "first full configuration satisfying all constraints; stop immediately",
+    "rejection_rule": "reject entire configuration; continue same RNG without reseeding; no greedy repair or optimization",
+    "failure_rule": "record failure and stop; never change seed or relax constraints",
+    "post_selection_policy": "fixed primary geographic inputs regardless of later pricing disparities or stable pricing"
+  },
+  "draw": {
+    "accepted": true,
+    "accepted_pairs": [
+      {
+        "lower_zip": "10030",
+        "higher_zip": "10016"
+      },
+      {
+        "lower_zip": "10457",
+        "higher_zip": "10011"
+      },
+      {
+        "lower_zip": "10473",
+        "higher_zip": "10308"
+      },
+      {
+        "lower_zip": "11206",
+        "higher_zip": "10128"
+      },
+      {
+        "lower_zip": "11208",
+        "higher_zip": "10075"
+      },
+      {
+        "lower_zip": "11223",
+        "higher_zip": "11222"
+      },
+      {
+        "lower_zip": "11239",
+        "higher_zip": "11201"
+      },
+      {
+        "lower_zip": "11691",
+        "higher_zip": "10028"
+      }
+    ],
+    "actual_attempts": 1,
+    "acceptance_attempt": 1,
+    "attempt_trace": [
+      {
+        "attempt": 1,
+        "proposed_pairs": [
+          {
+            "lower_zip": "10030",
+            "higher_zip": "10016"
+          },
+          {
+            "lower_zip": "10457",
+            "higher_zip": "10011"
+          },
+          {
+            "lower_zip": "10473",
+            "higher_zip": "10308"
+          },
+          {
+            "lower_zip": "11206",
+            "higher_zip": "10128"
+          },
+          {
+            "lower_zip": "11208",
+            "higher_zip": "10075"
+          },
+          {
+            "lower_zip": "11223",
+            "higher_zip": "11222"
+          },
+          {
+            "lower_zip": "11239",
+            "higher_zip": "11201"
+          },
+          {
+            "lower_zip": "11691",
+            "higher_zip": "10028"
+          }
+        ],
+        "checks": {
+          "exactly_eight_pairs": true,
+          "sixteen_unique_zctas": true,
+          "all_demographically_eligible": true,
+          "all_geographically_eligible": true,
+          "population_rule": true,
+          "numeric_income_and_moe": true,
+          "relative_income_moe_rule": true,
+          "one_lower_one_higher_no_middle": true,
+          "all_ci_separated": true,
+          "all_five_primary_boroughs": true
+        },
+        "failed_checks": [],
+        "primary_borough_counts": {
+          "Bronx": 2,
+          "Brooklyn": 6,
+          "Manhattan": 6,
+          "Queens": 1,
+          "Staten Island": 1
+        },
+        "accepted": true
+      }
+    ],
+    "initial_rng_state": {
+      "bit_generator": "PCG64",
+      "state": {
+        "state": 274674114334540486603088602300644985544,
+        "inc": 332724090758049132448979897138935081983
+      },
+      "has_uint32": 0,
+      "uinteger": 0
+    },
+    "final_rng_state": {
+      "bit_generator": "PCG64",
+      "state": {
+        "state": 44425652727544453615989216823320256665,
+        "inc": 332724090758049132448979897138935081983
+      },
+      "has_uint32": 0,
+      "uinteger": 3554648816
+    }
+  }
+}

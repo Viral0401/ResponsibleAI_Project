@@ -1,0 +1,31 @@
+cohort,borough,zctas,zcta_share_pct
+Eligible all (166),Bronx,23,13.8554216867
+Eligible all (166),Brooklyn,38,22.8915662651
+Eligible all (166),Manhattan,36,21.6867469880
+Eligible all (166),Queens,57,34.3373493976
+Eligible all (166),Staten Island,12,7.2289156627
+Eligible lower (42),Bronx,17,40.4761904762
+Eligible lower (42),Brooklyn,12,28.5714285714
+Eligible lower (42),Manhattan,10,23.8095238095
+Eligible lower (42),Queens,3,7.1428571429
+Eligible lower (42),Staten Island,0,0.0000000000
+Eligible higher (42),Bronx,0,0.0000000000
+Eligible higher (42),Brooklyn,8,19.0476190476
+Eligible higher (42),Manhattan,19,45.2380952381
+Eligible higher (42),Queens,10,23.8095238095
+Eligible higher (42),Staten Island,5,11.9047619048
+Selected all (16),Bronx,2,12.5000000000
+Selected all (16),Brooklyn,6,37.5000000000
+Selected all (16),Manhattan,6,37.5000000000
+Selected all (16),Queens,1,6.2500000000
+Selected all (16),Staten Island,1,6.2500000000
+Selected lower (8),Bronx,2,25.0000000000
+Selected lower (8),Brooklyn,4,50.0000000000
+Selected lower (8),Manhattan,1,12.5000000000
+Selected lower (8),Queens,1,12.5000000000
+Selected lower (8),Staten Island,0,0.0000000000
+Selected higher (8),Bronx,0,0.0000000000
+Selected higher (8),Brooklyn,2,25.0000000000
+Selected higher (8),Manhattan,5,62.5000000000
+Selected higher (8),Queens,0,0.0000000000
+Selected higher (8),Staten Island,1,12.5000000000

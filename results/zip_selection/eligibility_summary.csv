@@ -1,0 +1,34 @@
+summary_type,criterion,count
+overall,geographic_input,210
+overall,demographically_eligible,166
+overall,excluded_from_primary_pairing,44
+overlapping_reason,geographic_ineligible,0
+overlapping_reason,population_missing_or_invalid,0
+overlapping_reason,population_below_5000,37
+overlapping_reason,income_missing,30
+overlapping_reason,income_top_coded,4
+overlapping_reason,income_bottom_coded,0
+overlapping_reason,income_other_invalid,0
+overlapping_reason,income_moe_missing_or_invalid,34
+overlapping_reason,relative_income_moe_unavailable,34
+overlapping_reason,relative_income_moe_above_20_pct,10
+sequential_new_exclusions,passes_geographic_rule,0
+sequential_new_exclusions,passes_population_rule,37
+sequential_new_exclusions,passes_numeric_income_rule,2
+sequential_new_exclusions,passes_numeric_income_moe_rule,0
+sequential_new_exclusions,passes_relative_income_moe_rule,5
+borough_input,Bronx,24
+borough_eligible,Bronx,23
+borough_excluded,Bronx,1
+borough_input,Brooklyn,38
+borough_eligible,Brooklyn,38
+borough_excluded,Brooklyn,0
+borough_input,Manhattan,69
+borough_eligible,Manhattan,36
+borough_excluded,Manhattan,33
+borough_input,Queens,66
+borough_eligible,Queens,57
+borough_excluded,Queens,9
+borough_input,Staten Island,13
+borough_eligible,Staten Island,12
+borough_excluded,Staten Island,1

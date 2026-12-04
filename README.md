@@ -3,9 +3,11 @@
 **Responsible AI and the Law · NYU · Professor Emily Black**<br>
 **Last updated: December 4, 2026**
 
-**Current stage:** Geographic validation, demographic preprocessing, and exploratory data analysis (EDA) are complete. The geographic eligibility rule is adopted; demographic eligibility and ZIP-code pairing recommendations await team review. No pricing experiments have been run.
+**Current stage:** Task 05 final selection is complete: **eight fixed pairs / sixteen distinct ZCTAs**, using Strategy C, seed 42, and first-valid acceptance on attempt 1. Geographic/demographic eligibility, citywide income groups, strict CI separation, and five-borough coverage are adopted. No service scenarios or pricing experiments have been created.
 
 ## Start Here
+
+Read **[How we arrived at the eight pairs](docs/ZIP_SELECTION_WALKTHROUGH.md)** for the complete path from raw data to the fixed experimental sample, including eligibility decisions, rejected strategy alternatives, the exact random procedure, and its limitations.
 
 1. Read the [project handover](project_details.md) for the project context, professor's feedback, completed work, and open decisions.
 2. Read the [EDA findings](results/eda/eda_findings.md) for results and recommendations in plain language.
@@ -18,6 +20,8 @@
 | Geographic validation | Checked 221 candidates against Census county intersections; retained every candidate in the validation output. | [Notebook 01](notebooks/01_geographic_validation.ipynb), [validation CSV](data/processed/nyc_zcta_geographic_validation.csv), [audit](data/processed/nyc_zcta_geographic_validation_audit.json) |
 | Demographic preprocessing | Joined four ACS tables to all 210 geographically eligible ZCTAs, preserving raw values, annotations, MOEs, and review flags. | [Notebook 02](notebooks/02_demographic_preprocessing.ipynb), [demographics CSV](data/processed/nyc_zcta_demographics.csv), [dictionary](data/processed/nyc_zcta_demographics_data_dictionary.csv), [flag summary](data/processed/nyc_zcta_demographics_flag_summary.csv) |
 | Exploratory analysis | Examined distributions, borough summaries, uncertainty, correlations, and 84 hypothetical eligibility scenarios; saved 13 figures. | [Notebook 03](notebooks/03_exploratory_data_analysis.ipynb), [findings](results/eda/eda_findings.md), [tables and figures](results/eda/), [audit](results/eda/eda_execution_audit.json) |
+| Eligibility and selection protocol | Adopted demographic rules and citywide income groups; verified graph matching, five-borough feasibility, and 48 robustness configurations without drawing a sample. | [Notebook 04](notebooks/04_zip_selection_protocol.ipynb), [eligibility audit](data/processed/nyc_zcta_eligibility.csv), [eligible pool](data/processed/nyc_zcta_eligible_pool.csv), [protocol](docs/ZIP_SELECTION_PROTOCOL.md), [findings](results/zip_selection/zip_selection_findings.md) |
+| Final experimental ZIP selection | Frozen Strategy C/seed 42 method; first-valid sample accepted on attempt 1; independent eligibility, CI, coverage, and replay checks. | [Notebook 05](notebooks/05_final_zip_pair_selection.ipynb), [final pairs](data/processed/final_zip_pairs.csv), [selected ZCTAs](data/processed/final_experimental_zctas.csv), [findings](results/zip_selection/final_selection_findings.md), [audit](results/zip_selection/final_selection_audit.json) |
 
 The notebooks were executed end-to-end. SHA-256 checks verified unchanged inputs during execution. Independent calculations also verified preprocessing results, all 84 eligibility scenarios, and 128 correlation coefficients and observation counts. Existing outputs can be reviewed without rerunning notebooks.
 
@@ -25,9 +29,40 @@ The notebooks were executed end-to-end. SHA-256 checks verified unchanged inputs
 
 On December 2, 2026, we adopted **100% NYC land-area containment with a 1 m² numerical tolerance**. This gives a conservative, clearly defined study boundary and excludes only one additional ZCTA compared with 95%: `10470` (approximately 98.08% NYC land).
 
-The validation CSV retains **all 221 original candidates**, with `geographically_eligible` true for **210** and false for **11**. The demographic CSV retains all 210 geographically eligible ZCTAs. **No demographic exclusions have been applied.**
+The validation CSV retains **all 221 original candidates**, with `geographically_eligible` true for **210** and false for **11**. The original demographic CSV remains unchanged with all 210 geographic candidates. Task 04 adds separate eligibility outputs: all 210 rows with explicit audit reasons, and the 166-area primary eligible pool.
+
+## Adopted Demographic Rules and Income Groups — Task 04
+
+Population **≥5,000**, valid numeric median household income, and relative income MOE **≤20%** define the primary pairing pool; unavailable and top-coded incomes are excluded from primary pairing. These study-specific rules retain **166 ZCTAs**, exclude 44 from primary pairing, and preserve all 210 in the audit. Race, ethnicity, and poverty remain descriptive only.
+
+Linear-interpolated quartiles recalculated from the 166-area pool are **Q1=$65,913.50** and **Q3=$105,925**. Inclusive cutoffs give **42 lower**, **82 middle**, and **42 higher** candidates. All boundary ties are included. Middle-income areas remain demographically eligible but outside the pairing tails.
+
+With the proposed strict non-overlap screen for published 90% income intervals, A (citywide) has **1,764 candidate edges / 42 maximum disjoint pairs**; B (same primary borough) has **316 / 21**; C (citywide with five-borough endpoint coverage) has **1,764 local edges / 42 maximum disjoint pairs**. Eight-pair, five-borough coverage is computationally feasible for C. The CI screen currently removes no edges. These are graph feasibility results, not selected pairs or guarantees of representativeness.
+
+## Final Experimental ZIP Pairs — Task 05
+
+The [Task05-v1 protocol](docs/ZIP_SELECTION_PROTOCOL.md) and [registration](results/zip_selection/final_selection_registration.json) were frozen before sampling. Seed **42** was explicitly specified in Task 05, not searched. Explicit NumPy Generator/PCG64, canonical ZIP ordering, and whole-configuration rejection were used, with a maximum of **100,000** attempts. The **first configuration was valid on attempt 1**; no alternate sample was chosen.
+
+| Pair | Lower ZIP | Higher ZIP | Lower income | Higher income | Difference |
+|---|---|---|---:|---:|---:|
+| P01 | 10030 | 10016 | $39,802 | $140,381 | $100,579 |
+| P02 | 10457 | 10011 | $42,683 | $145,987 | $103,304 |
+| P03 | 10473 | 10308 | $52,462 | $125,850 | $73,388 |
+| P04 | 11206 | 10128 | $61,430 | $147,772 | $86,342 |
+| P05 | 11208 | 10075 | $62,077 | $155,902 | $93,825 |
+| P06 | 11223 | 11222 | $63,368 | $125,734 | $62,366 |
+| P07 | 11239 | 11201 | $38,015 | $173,136 | $135,121 |
+| P08 | 11691 | 10028 | $56,135 | $175,121 | $118,986 |
+
+The sample covers **Bronx 2, Brooklyn 6, Manhattan 6, Queens 1, Staten Island 1**. Three pairs are within the same primary borough and five cross boroughs; all eight satisfy strict separation of published 90% income intervals. Borough coverage is minimum presence, not equal or population-proportional representation. The sample is not claimed to represent all NYC neighborhoods or individual demographic groups.
+
+Use [final_zip_pairs.csv](data/processed/final_zip_pairs.csv) and [final_experimental_zctas.csv](data/processed/final_experimental_zctas.csv) as the **fixed geographic inputs for primary experiments**, regardless of later pricing disparities or stable pricing. Full descriptive comparisons and six figures are in the [final findings](results/zip_selection/final_selection_findings.md). The [audit](results/zip_selection/final_selection_audit.json) records input/output hashes, exact RNG/configuration, complete attempt trace, validation, timestamps, and Git provenance. Same-input and reversed/rotated-row replays produced identical pairs and traces; all protected prior inputs remain unchanged.
+
+No automatic commit or push occurred. Task 04 inputs were uncommitted at registration, so the recorded Git HEAD is the base commit; file hashes identify the actual selection inputs.
 
 ## Main EDA Findings
+
+This section records the earlier EDA stage; Task 04 adoption is documented above. The underlying EDA inputs and outputs remain unchanged.
 
 - There are **176 exact numeric income estimates**, **30 unavailable estimates**, and **four top-coded incomes** (`$250,000+`). Top-coded values are censored observations with a lower bound, never exact $250,000 incomes.
 - **27 areas have zero population** and undefined racial/ethnic composition and poverty rates; they remain in the demographic dataset for transparency.
@@ -37,11 +72,11 @@ The validation CSV retains **all 221 original candidates**, with `geographically
 
 Borough summaries assign primary borough by largest Census land overlap and retain other overlaps. These are unweighted ZCTA summaries, not official borough estimates. Pair capacity does not guarantee future distance or pair-specific uncertainty requirements can be met. **No pairs have been selected.**
 
-## Decisions Awaiting Team Review
+## Decisions Adopted in Task 05 and Remaining Work
 
-The EDA proposes population ≥5,000 (alternative: ≥1,000) and relative income MOE ≤20%, with alternatives documented in the [findings](results/eda/eda_findings.md). These are **recommendations, not adopted demographic rules**.
+Task 04 adopts the demographic thresholds, primary censored-income exclusion, and citywide inclusive quartiles above after verification against EDA. Alternatives remain documented as robustness checks, not competing adopted rules.
 
-The team still needs to agree on population/MOE limits; missing and censored income treatment; citywide versus within-borough quartiles and ties; borough representation; same-borough matching; multi-borough candidates; and pair-level uncertainty checks. Race, ethnicity, and poverty remain descriptive variables for now. Do not select rules to manufacture pricing disparities.
+Task 05 now adopts Strategy C, the strict published-CI screen, at least one primary-borough endpoint per borough, largest-land primary borough with FIPS tie-break, seed 42, and first-valid rejection sampling with a 100,000-attempt cap. The sample above is final. The remaining work is to agree on service scenarios, legitimate-cost/pricing policy, model versions, pilot prompts/controls, repetitions, budget, and analysis protocol. These steps have not started; do not replace selected ZIPs after seeing prices.
 
 ## Overview
 
@@ -98,7 +133,7 @@ There are six raw datasets. The Census relationship file is stored at `data/raw/
 The demographic data will support systematic ZIP-code selection and contextual analysis of pricing outcomes.
 
 - **Household income:** Identify neighborhoods with contrasting economic characteristics.
-- **Population:** Evaluate sparsely populated areas; an exclusion threshold has not been adopted.
+- **Population:** Apply the Task 04 primary-pool minimum of 5,000 and retain excluded rows in the eligibility audit.
 - **Race and ethnicity:** Examine potential associations between pricing outcomes and neighborhood demographic composition.
 - **Poverty status:** Provide additional socioeconomic context.
 
@@ -124,11 +159,13 @@ ResponsibleAI_Project/
 ├── data/
 │   ├── raw/
 │   └── processed/
-├── notebooks/              # Three executed analysis notebooks
+├── notebooks/              # Five executed analysis notebooks
+├── docs/                   # ZIP selection protocol
 ├── experiments/
 └── results/
     ├── geographic_validation/
-    └── eda/                # Findings, tables, figures, execution audit
+    ├── eda/                # Findings, tables, figures, execution audit
+    └── zip_selection/      # Eligibility, pairing feasibility, robustness findings
 ```
 
 ## Reproduce the Completed Analysis
@@ -143,7 +180,9 @@ python -m ipykernel install --sys-prefix --name rai --display-name "RAI (Python)
 jupyter lab
 ```
 
-Select the **RAI (Python)** kernel and run notebooks 01, 02, and 03 in order, from the repository root or `notebooks/`. All data inputs use repository-relative paths. No API keys or pricing calls are needed.
+Select the **RAI (Python)** kernel. Existing outputs can be reviewed without rerunning notebooks. The completed preparation order was 01–04; notebook 05 reproduces the frozen final selection from the registered inputs using the same seed and checks the immutable first-draw record. All data inputs are repository-relative and no API keys/pricing calls are needed.
+
+**After Task 05, do not blindly rerun notebook 04 over the final protocol:** its historical writer regenerates Task04-v1. The unchanged historical protocol is [archived](docs/ZIP_SELECTION_PROTOCOL_Task04_v1.md); the final protocol must retain its registered hash. Notebook 05 fails if that protocol or its protected input snapshots change. Reproduce Task 05 with the registered files and NumPy 1.26.4; any changed upstream snapshot requires a documented decision, not an automatic new draw.
 
 Notebooks 01 and 02 regenerate processed outputs; notebook 03 writes only EDA results and verifies unchanged inputs. Audits of earlier notebook files refer to their saved execution state: rerunning an earlier notebook can change its notebook-file hash without changing its source data. Assertions on current snapshot counts deliberately prompt review if the data change.
 
@@ -157,8 +196,10 @@ CSV files cannot enforce column types: explicitly read ZIP/FIPS identifiers as s
 - [x] Data cleaning and preprocessing (geographic validation and ACS demographic merge; review flags retained)
 - [x] Geographic validation and adoption of the geographic eligibility rule
 - [x] Exploratory data analysis and draft recommendations
-- [ ] Team approval of demographic eligibility and matching rules
-- [ ] ZIP-code pair selection
+- [x] Task 04 demographic eligibility and citywide income groups adopted after verification
+- [x] Pairing feasibility, robustness checks, and proposed selection protocol
+- [x] Task 05 pairing strategy, CI screen, borough coverage, seed 42, and 100,000-attempt procedure adopted
+- [x] Eight final experimental ZIP pairs selected and independently validated
 - [ ] Synthetic service scenario development
 - [ ] Pilot experiments
 - [ ] Full-scale experiments

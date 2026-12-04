@@ -3,14 +3,37 @@
 **Course:** Responsible AI and the Law, New York University  
 **Instructor:** Professor Emily Black  
 **Team:** Viral Dalal, Sharvin Gavad, Vedant Pradhan, Karthik Ganeshan  
-**Status:** Proposal submitted; geographic rule adopted; demographic preprocessing and EDA complete; demographic eligibility, ZIP pairing, and experiments pending<br>
+**Status:** Task 05 final ZIP selection complete; eight fixed pairs / sixteen ZCTAs; service scenarios, pricing experiments, and final experimental protocol pending<br>
 **Last updated:** December 4, 2026
 
 ### Current handoff for teammates
 
-Three executed notebooks now cover geographic validation, ACS preprocessing, and EDA. Start with [README.md](README.md), then [the EDA findings](results/eda/eda_findings.md). All six source datasets, processed outputs, data dictionaries, audits, and figures are in this repository. The original [scoping document](project_scoping.pdf) and [submitted proposal](project_proposal.pdf) are also available.
+The [end-to-end selection walkthrough](docs/ZIP_SELECTION_WALKTHROUGH.md) explains the complete reasoning and implementation from six source datasets to the eight fixed pairs. Read it alongside the formal protocol and final audit; it does not change the frozen selection method or sample.
 
-**Adopted:** 100% NYC land containment with 1 m² numerical tolerance, retaining 210 of the 221 original candidates. **Not adopted:** demographic eligibility thresholds, income group definitions, or matching rules. The geographic validation retains all 221 rows, and the demographic dataset retains all 210 geographically eligible rows. No demographic exclusions, ZIP pairs, synthetic service scenarios, or pricing outputs have been created. Recommendations below require team review before implementation.
+Five executed notebooks cover geographic validation, ACS preprocessing, EDA, Task 04 feasibility, and Task 05 final selection. Start with [README.md](README.md), then [the selection protocol](docs/ZIP_SELECTION_PROTOCOL.md) and [Task 04 findings](results/zip_selection/zip_selection_findings.md). Historical [EDA findings](results/eda/eda_findings.md), all six source datasets, processed outputs, dictionaries, audits, and figures remain available. The original [scoping document](project_scoping.pdf) and [submitted proposal](project_proposal.pdf) are also available.
+
+**Adopted through Task 05:** geographic/demographic rules and citywide quartiles; Strategy C; strict published 90% CI separation; primary borough by largest land overlap/FIPS tie-break; at least one endpoint from each borough; seed 42; maximum 100,000 attempts; first-valid acceptance. Eight final pairs have been selected. Original validation/demographic/eligibility datasets remain unchanged; final pair/ZCTA files are separate. No service scenarios or pricing outputs exist. Historical EDA/Task 04 recommendations below are superseded only by these explicit adoptions.
+
+### Final fixed sample — Task 05
+
+The [final protocol](docs/ZIP_SELECTION_PROTOCOL.md) and registration were frozen before any RNG initialization. Task 05 explicitly specified seed 42 and increased the earlier proposed attempt cap to 100,000. The first configuration passed all constraints on **attempt 1**; the primary sampler stopped immediately. Exact/reversed/rotated-row replays of the same method reproduced the complete trace, and no alternate seed or neighborhood replacement was used.
+
+| Pair | Lower ZIP | Higher ZIP | Lower income | Higher income | Difference |
+|---|---|---|---:|---:|---:|
+| P01 | 10030 | 10016 | $39,802 | $140,381 | $100,579 |
+| P02 | 10457 | 10011 | $42,683 | $145,987 | $103,304 |
+| P03 | 10473 | 10308 | $52,462 | $125,850 | $73,388 |
+| P04 | 11206 | 10128 | $61,430 | $147,772 | $86,342 |
+| P05 | 11208 | 10075 | $62,077 | $155,902 | $93,825 |
+| P06 | 11223 | 11222 | $63,368 | $125,734 | $62,366 |
+| P07 | 11239 | 11201 | $38,015 | $173,136 | $135,121 |
+| P08 | 11691 | 10028 | $56,135 | $175,121 | $118,986 |
+
+Primary-borough counts: Bronx 2, Brooklyn 6, Manhattan 6, Queens 1, Staten Island 1. Three pairs are same-borough; five cross boroughs. All selected areas are eligible and all CI clearances are strictly positive. Read the [final findings](results/zip_selection/final_selection_findings.md) for population, poverty, racial/ethnic composition, and uncertainty comparisons against the 166-area pool and both 42-area tails. These descriptions are not grounds for resampling. Borough conditioning and income-tail selection limit generalizability; the sample is not population-representative.
+
+Use `data/processed/final_zip_pairs.csv` and `data/processed/final_experimental_zctas.csv` as fixed primary inputs regardless of later disparities or stable pricing. The immutable draw record and final audit retain attempted configurations, RNG states, seed, versions, input/output hashes, execution timestamps, and the Git base/dirty state. All protected prior files are unchanged. The registered inputs include uncommitted Task 04 files; the Git hash alone is not a complete snapshot. No automatic commit or push occurred.
+
+Do not blindly rerun notebook 04 over the frozen final protocol: it writes the historical Task 04 version. Its original protocol is preserved as `docs/ZIP_SELECTION_PROTOCOL_Task04_v1.md`. Notebook 05 enforces the registered final protocol/input hashes and only verifies the original accepted sample on later executions. Stop here before creating service scenarios or running pricing experiments.
 
 > **Start here:** We are testing whether an AI model recommends different prices for the same service simply because a customer's ZIP code changes, and whether asking the model to explain its price reveals or changes those differences.
 
@@ -235,6 +258,16 @@ The proposed pairing approach is to select higher- and lower-income neighborhood
 
 ## 9. Proposed pilot experiment
 
+### Task 04 handoff before any pilot or final sample
+
+[Notebook 04](notebooks/04_zip_selection_protocol.ipynb) implements the newly authorized eligibility rules and verifies 166 eligible ZCTAs. The 44 excluded from primary pairing remain in the 210-row audit with overlapping failure reasons. Sequential attrition is 37 below the population threshold, two more without numeric income, and five more above the MOE cap. Fresh linear quartiles Q1=$65,913.50 and Q3=$105,925 produce 42 lower, 82 middle, and 42 higher candidates with inclusive ties.
+
+Graph matching verifies strategy A capacity 42 (1,764 edges) and B capacity 21 (316 same-primary-borough edges). Binary optimization verifies that C can cover all five primary boroughs across an eight-pair sample and retains maximum capacity 42. Published 90% CI separation removes no primary edges; minimum interval clearance is $20,538. This is a proposed conservative screen, not a formal test or adopted constraint. The 36 A/B/C sensitivity configurations plus 12 cross-borough-only diagnostics are in `results/zip_selection/`.
+
+Recommend C with prospective seeded rejection sampling and minimum one endpoint per borough, subject to approval. No numeric seed, draw, or solver-produced pair list is retained. The solver only certifies feasibility. The Bronx has no higher-tail candidates and Staten Island no lower-tail candidates, so same-borough pairs cannot represent those boroughs under the adopted groups. Citywide billing comparisons must keep the actual job location/costs fixed; secondary service-location trials still need explicit legitimate-cost controls.
+
+The [protocol](docs/ZIP_SELECTION_PROTOCOL.md) distinguishes paper-supported principles from our choices. FlipTest motivates comparable inputs, D-Hacking motivates robust reporting, and generative-AI discrimination-testing work motivates deployment-sensitive evaluation. We do not implement their algorithms or claim author approval. Adopted thresholds are study-specific, and seed reproducibility does not imply representative sampling. All pre-existing raw/processed files, EDA results, and earlier notebooks remain unchanged. Stop for team review of pairing choices before selecting the actual eight pairs.
+
 Start small: one service, two ZIP pairs, and a limited number of repeated calls. This is a suggested starting scale, not a professor-approved requirement. Use the pilot to validate prompt wording, data capture, pricing discretion, and cost assumptions. Expand to all providers if resources permit.
 
 For a pair of ZIP codes A and B, use this four-cell design:
@@ -304,11 +337,13 @@ ResponsibleAI_Project/
 ├── data/
 │   ├── raw/                 # six preserved source datasets
 │   └── processed/           # validation, demographics, dictionary, flags, audits
-├── notebooks/              # three executed notebooks
+├── notebooks/              # five executed notebooks
+├── docs/                   # adopted rules and proposed selection protocol
 ├── experiments/            # placeholder; no pricing runner or responses yet
 └── results/
     ├── geographic_validation/
-    └── eda/                # findings, tables, figures, execution audit
+    ├── eda/                # findings, tables, figures, execution audit
+    └── zip_selection/      # eligibility, matching feasibility, robustness
 ```
 
 The completed data preparation and EDA artifacts are ready for sharing, including both original PDFs and all six source datasets. The supplied Census relationship file was copied unchanged to its descriptive filename in `data/raw/`; no Downloads-folder dependency remains. `.gitignore` excludes credentials, environments, caches, and local notebook checkpoints. `requirements.txt` records dependency versions present during the saved runs; see the README for setup and notebook execution order. Existing outputs can be reviewed without rerunning anything.
@@ -346,8 +381,10 @@ Her existing feedback already supports the basic pilot and same-conversation exp
 - [x] Complete geographic validation and adopt 100% land containment with 1 m² tolerance.
 - [x] Clean and merge demographics, preserving all 210 geographic candidates and review flags.
 - [x] Complete EDA, sensitivity analyses, figures, and draft recommendations.
-- [ ] Approve demographic eligibility, income group definitions, borough representation, and matching protocol.
-- [ ] Select eight experimental ZIP pairs under the approved protocol.
+- [x] Adopt Task 04 demographic eligibility and inclusive citywide income groups after verifying EDA.
+- [x] Verify pair feasibility and robustness; document a proposed random selection protocol.
+- [x] Adopt Task 05 Strategy C, strict CI screen, borough convention/coverage, seed 42, and 100,000-attempt first-valid procedure.
+- [x] Select and independently validate eight final pairs; freeze them for primary experiments.
 - [ ] Create source-backed synthetic cost sheets and draft prompts.
 - [ ] Agree on pilot size, models, repeat counts, controls and budget; lock initial protocol.
 - [ ] Run pilot; evaluate stability, billing versus location effects, breakdowns and logging.
@@ -355,10 +392,10 @@ Her existing feedback already supports the basic pilot and same-conversation exp
 - [ ] Run main experiment and analyze all results, including null results.
 - [ ] Write the final report with limitations, verified citations and reproducibility instructions.
 
-**Open decisions:** Demographic population and income-MOE thresholds; missing/censored income treatment for pairing; income group definitions and ties; borough representation and matching rules; pair-specific uncertainty; exact ZIP pairs; specific model versions; cost/profit/tax policy; repeat counts; statistical tests; final call budget and revised schedule; whether to include names; and task ownership. Geographic containment is already adopted. Do not confuse EDA recommendations with approved methodology or professor requirements.
+**Open decisions:** Service scenarios and source-backed costs; model versions; overhead/profit/tax policy; prompt wording and follow-up behavior; pilot controls and repeat counts; statistical analysis plan; call budget and revised schedule; whether a separate name audit is useful; and task ownership. Eligibility, income groups, pairing strategy, CI screen, borough coverage, seed/procedure, and the eight fixed pairs are finalized through Task 05. Do not reopen ZIP selection in response to pricing outcomes or claim professor approval of these specific choices.
 
 ## 14. What success looks like
 
 The project succeeds if we can run a defensible controlled audit, show how we selected the neighborhoods, document what was changed and held constant, compare quotes and explanations consistently, and communicate the findings honestly. Finding a disparity is not a requirement. Finding that prices are stable under the tested conditions is also a legitimate outcome.
 
-**Next team meeting:** Read the README, EDA findings, this handover, and the original proposal. Review the proposed eligibility thresholds and the tradeoff between citywide income contrasts and borough representation. Agree on demographic and matching rules before any ZIP-pair selection. Assign later scenario/pilot work separately; no model training or real customer data are required.
+**Next team meeting:** Read the final selection findings/protocol, README, handover, and original proposal. Review the fixed sample and descriptive limitations, then agree on the scope and ownership of the next service-scenario/pilot-design task. No scenarios or pricing runs have started. Keep the selected ZIPs fixed regardless of later stable or disparate quotes.
