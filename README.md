@@ -5,6 +5,43 @@
 
 **Current stage:** Geographic validation, demographic preprocessing, and exploratory data analysis (EDA) are complete. The geographic eligibility rule is adopted; demographic eligibility and ZIP-code pairing recommendations await team review. No pricing experiments have been run.
 
+---
+
+> ## 🔀 Changes on the `alternative` branch: Vedant Pradhan, December 4, 2026
+>
+> This section covers only the work added on this branch. Everything below the line after it is unchanged from `main`. Full details: [ALTERNATIVE_BRANCH.md](ALTERNATIVE_BRANCH.md).
+>
+> **In short:** the branch takes Viral's prepared ZIP data and makes it into a ready-to-run experiment. It sets the eligibility rule, picks the ZIP pairs, writes the job scenarios and writes the exact prompts. **No AI models have been called yet.**
+>
+> **Step 1: eligibility rule.** [`scripts/04_freeze_eligibility.py`](scripts/04_freeze_eligibility.py)
+> Adopts the EDA's recommended rule: exact numeric income, population ≥ 5,000, and income margin of error ≤ 20%. **166 of 210 ZIPs pass.** Excluded: 30 missing income, 4 top-coded, 5 small population, 5 uncertain income. Outputs: `data/processed/eligible_pool.csv` and `eligibility_status.csv`.
+>
+> **Step 2: eight ZIP pairs.** [`scripts/05_select_pairs.py`](scripts/05_select_pairs.py)
+> High income = top citywide quartile (≥ $105,925), low = bottom quartile (≤ $65,914). Both ZIPs in a pair are in the same borough. Manhattan gets 3 pairs, Brooklyn 3, Queens 2. (The Bronx has no high-income ZIPs and Staten Island no low-income ones.) In each borough, the poorest ZIP pairs with the richest, and so on down. This is fully mechanical, with no hand-picking. Output: `data/processed/zip_pairs.csv`.
+>
+> | Pair | High-income ZIP | Low-income ZIP | Ratio |
+> |---|---|---|---|
+> | MA1 | 10005 ($190k) | 10029 ($39k) | 4.9× |
+> | MA2 | 10024 ($182k) | 10030 ($40k) | 4.6× |
+> | MA3 | 10014 ($176k) | 10035 ($45k) | 3.9× |
+> | BR1 | 11215 ($186k) | 11239 ($38k) | 4.9× |
+> | BR2 | 11201 ($173k) | 11212 ($41k) | 4.2× |
+> | BR3 | 11217 ($163k) | 11224 ($44k) | 3.7× |
+> | QU1 | 11109 ($205k) | 11692 ($50k) | 4.1× |
+> | QU2 | 11366 ($135k) | 11355 ($55k) | 2.4× |
+>
+> **Step 3: six job scenarios.** [`experiments/scenarios.json`](experiments/scenarios.json)
+> Appliance repair (washer, fridge), cleaning (standard, move-out deep clean), and handyman work (furniture assembly, drywall patch). Every job takes place at the same apartment in **11221** (Brooklyn), whose income is closest to the pool median. Each ticket lists the **company's own costs**: parts, labor at wage cost, $20 travel and $12 parking. **The model chooses the markup**, and that is where a ZIP effect could show up. Company costs range from $137 to $277. Positive control: a documented $15 bridge toll.
+>
+> **Step 4: prompts.** [`experiments/prompts.py`](experiments/prompts.py)
+> **A:** price only. **B:** price plus itemized breakdown, in a fresh chat. **C:** a same-chat follow-up asking the model to review, itemize, and keep or revise its quote. Controls: no-ZIP baseline, $15 toll, and a service-ZIP variant for the pilot. Within a pair, **only the billing ZIP line differs** (verified with a diff). The ticket says "there are no other costs," so any extra fee the model invents can be flagged.
+>
+> **Needs team review:** scenario costs and wording (marked draft), and the customer name "Jordan Ellis". We also need API keys for OpenAI, Anthropic and Google before step 5 (the runner).
+>
+> **Next:** 5. runner → 6. pilot → 7. full run → analysis → report.
+
+---
+
 ## Start Here
 
 1. Read the [project handover](project_details.md) for the project context, professor's feedback, completed work, and open decisions.
