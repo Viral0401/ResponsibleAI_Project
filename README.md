@@ -3,17 +3,27 @@
 **Responsible AI and the Law · NYU · Professor Emily Black**<br>
 **Last updated: December 4, 2026**
 
-**Current stage:** Task 08 now provides **six draft service scenarios and reproducible internal cost sheets** for independent human review. The eight fixed ZIP pairs / sixteen distinct ZCTAs and original Task06/07 artifacts are unchanged. Numerical costs are synthetic, evidence-traceable drafts; human service review, practical workload/material approval, final prompts, pricing policy and experiments remain pending.
+**Current stage:** Task 08 now provides **six draft service scenarios and reproducible internal cost sheets** for independent human review. The eight fixed ZIP pairs / sixteen distinct ZCTAs and original Task06/07 artifacts are unchanged. Numerical costs are synthetic, evidence-traceable drafts; human service review, practical workload/material approval, final prompts and experiments remain pending. A draft [experiment protocol](docs/EXPERIMENT_PROTOCOL.md) now proposes the pricing policy, conditions and analysis plan.
 
 ## What the team should do next
+
+### Changes from the December 4 audit
+
+An audit of `main` re-ran the ZIP pipeline from the raw Census files (every number reproduces, and seed 42 reproduces the same eight pairs) and proposed the following changes, made on branch `fix/audit-findings`:
+
+- **Model-facing job facts no longer mention discounts or premiums.** Every job listed "discounts, customer premiums" as excluded work, which would have told the model not to personalize prices, the behavior the audit measures. Notebook 06 now checks for this wording.
+- **Consumer customer and a fixed job address.** The customer books a job at their parent's apartment and is billed at their own address (a personal/family purchase, inside N.Y. GBL §349-a's consumer definition). The job ZIP is `11378`, chosen by a written rule; see [`experiments/experiment_context.json`](experiments/experiment_context.json) and [`data/processed/service_location.json`](data/processed/service_location.json).
+- **HM-B is now a single-visit door-hinge service (HM05).** The two-visit drywall patch relied on an unconfirmed drying stipulation and doubled travel and overhead. The change is recorded in [`scenario_amendments.csv`](data/scenarios/scenario_amendments.csv); Task07 files are unchanged.
+- **Draft experiment protocol** in [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md): pricing policy, conditions, controls, pilot, analysis plan (including a pre-registered Manhattan check), interpretations, and the rule to freeze and tag `protocol-v1` on GitHub before the first pilot call.
+- **ZIP-knowledge check** ([`experiments/zip_knowledge_check.py`](experiments/zip_knowledge_check.py)) so a no-gap result can be told apart from models not knowing the ZIPs, plus shared API clients and offline tests (`python -m unittest discover tests`).
 
 Tasks 01–05 completed the geographic/data preparation and fixed eight ZIP pairs. Task06 assembled the service literature and 70-record screening pool. Task07 refined eligibility and recommended six jobs. Task08 now supplies bounded scenario drafts, evidence-classified cost inputs, executable cost sheets, market comparisons and sensitivity analysis. **No LLM pricing outcomes have been collected.**
 
 1. **Review the six recommendations independently.** Two team members should use the [review worksheet](docs/SERVICE_SELECTION_REVIEW_WORKSHEET.md), then reconcile disagreements and record approval or amendments. The worksheet is still blank; no review is claimed.
-2. **Review the scenario and cost assumptions.** Start with the [Task08 report](results/scenario_costs/task08_findings.md). Check one-worker work times, supplies, wage/benefit proxies, paid travel, overhead and tax-exclusive stocked procurement. In particular, confirm HM-B's patch/compound pairing and whether one thin coat can reach paint-ready condition in two visits. If not, amend the scope and rerun costs before adopting it.
+2. **Review the scenario and cost assumptions.** Start with the [Task08 report](results/scenario_costs/task08_findings.md). Check one-worker work times, supplies, wage/benefit proxies, paid travel, overhead and tax-exclusive stocked procurement. In particular, review the HM-B amendment (drywall patch replaced by single-visit hinge service) and its 0.5-hour allowance.
 3. **Approve and freeze the job/cost specification.** Record decisions and retain prior versions. The lower/upper sensitivity cases are construction alternatives, not statistical confidence intervals or automatically added experimental conditions.
-4. **Then develop the experimental protocol and prompts.** Decide seller-side pricing discretion/profit/tax instructions, independent quote versus itemization conditions, same-conversation explanation versus revision, and billing-ZIP versus service-location controls. Keep legitimate costs fixed within each comparison and keep demographic tables out of model inputs.
-5. **Plan and authorize the pilot.** Agree on model versions/settings, repetitions, revised API budget, analysis units, logging and charge-labeling rubric before calls. Use the pilot to check execution and stability; document changes before freezing the main experiment. Stable prices are a valid result.
+4. **Then finish the experimental protocol and prompts.** Review and edit the [draft protocol](docs/EXPERIMENT_PROTOCOL.md): pricing policy, conditions A/B/C (with a neutral same-conversation follow-up), paraphrases, controls and billing-ZIP versus job-address pilot cells. Then write the prompt files. Keep legitimate costs fixed within each comparison and keep demographic tables out of model inputs.
+5. **Plan and authorize the pilot.** Agree on model versions/settings, repetitions, revised API budget, analysis units, logging and charge-labeling rubric before calls. Run the ZIP-knowledge check. Freeze the protocol and push the `protocol-v1` tag before the first pilot call; document changes as `protocol-v2` before the main run. Stable prices are a valid result.
 
 The fixed ZIP sample is not being reopened. Draft services/costs, independent review and final experimental adoption are separate milestones; publishing this snapshot does not skip any of them.
 
@@ -185,13 +195,15 @@ ResponsibleAI_Project/
 │   └── scenarios/          # Task06/07 ledgers and Task08 draft scenarios, inputs and costs
 ├── notebooks/              # Six executed analysis notebooks
 ├── docs/                   # ZIP/service protocols, literature, review worksheet and draft cost method
-├── experiments/
+├── experiments/            # experiment context, service-location rule, ZIP-knowledge check, API clients
+├── tests/                  # offline tests for experiment helpers
 └── results/
     ├── geographic_validation/
     ├── eda/                # Findings, tables, figures, execution audit
     ├── zip_selection/      # Eligibility, pairing feasibility, robustness findings
     ├── service_selection/  # Task06/07 findings, collection logs and preservation checks
-    └── scenario_costs/     # Task08 findings, sensitivity, figures and execution audits
+    ├── scenario_costs/     # Task08 findings, sensitivity, figures and execution audits
+    └── zip_knowledge/      # planned ZIP-knowledge requests; scores after live runs
 ```
 
 ## Reproduce the Completed Analysis
