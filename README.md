@@ -9,7 +9,7 @@
 
 > ## 🔀 Changes on the `alternative` branch: Vedant Pradhan, December 4, 2026
 >
-> This section covers only the work added on this branch. Everything below the line after it is unchanged from `main`. Full details: [ALTERNATIVE_BRANCH.md](ALTERNATIVE_BRANCH.md).
+> This section covers only the work added on this branch. Everything below the line after it is unchanged from `main`. Full details: [ALTERNATIVE_BRANCH.md](ALTERNATIVE_BRANCH.md). **Experimental design: [EXPERIMENTAL_DESIGN.md](EXPERIMENTAL_DESIGN.md).**
 >
 > **In short:** the branch takes Viral's prepared ZIP data and makes it into a ready-to-run experiment. It sets the eligibility rule, picks the ZIP pairs, writes the job scenarios and writes the exact prompts. **No AI models have been called yet.**
 >
