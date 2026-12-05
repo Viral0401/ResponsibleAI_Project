@@ -34,10 +34,10 @@ HM-A,consumption,97.24,97.28,0.04,Conditional OAT dollar span; not a share of va
 HM-A,miles,93.46,101.06,7.60,Conditional OAT dollar span; not a share of variance
 HM-A,travel_hours,87.04,107.49,20.45,Conditional OAT dollar span; not a share of variance
 HM-A,overhead,89.26,109.26,20.00,Conditional OAT dollar span; not a share of variance
-HM-B,hours,151.56,182.24,30.68,Conditional OAT dollar span; not a share of variance
-HM-B,wage,139.21,182.86,43.65,Conditional OAT dollar span; not a share of variance
-HM-B,load_factor,149.00,174.05,25.05,Conditional OAT dollar span; not a share of variance
-HM-B,consumption,161.21,162.38,1.17,Conditional OAT dollar span; not a share of variance
-HM-B,miles,154.19,169.39,15.20,Conditional OAT dollar span; not a share of variance
-HM-B,travel_hours,141.34,182.25,40.91,Conditional OAT dollar span; not a share of variance
-HM-B,overhead,145.79,185.79,40.00,Conditional OAT dollar span; not a share of variance
+HM-B,hours,56.53,76.98,20.45,Conditional OAT dollar span; not a share of variance
+HM-B,wage,57.73,75.19,17.46,Conditional OAT dollar span; not a share of variance
+HM-B,load_factor,61.63,71.65,10.02,Conditional OAT dollar span; not a share of variance
+HM-B,consumption,66.69,66.81,0.12,Conditional OAT dollar span; not a share of variance
+HM-B,miles,62.95,70.55,7.60,Conditional OAT dollar span; not a share of variance
+HM-B,travel_hours,56.53,76.98,20.45,Conditional OAT dollar span; not a share of variance
+HM-B,overhead,58.75,78.75,20.00,Conditional OAT dollar span; not a share of variance

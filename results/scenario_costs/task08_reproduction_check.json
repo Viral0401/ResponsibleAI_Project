@@ -5,17 +5,23 @@
   "export_count": 11,
   "byte_identical_exports": true,
   "export_sha256": {
-    "data/scenarios/potential_model_facts.json": "fe7f4118ceaa921bc208ef45c5a408a64fa561843d079ad350ace74c67b365ff",
-    "data/scenarios/scenario_assumptions.csv": "3966ba34ac6d27006980cbabebd49562326b82cbc4544b8b2f551d564c902eee",
-    "data/scenarios/service_cost_components.csv": "c0506a312d93bcf2bd7304bf5d36a04bf811f79088f480807335209d9506227d",
-    "data/scenarios/service_cost_summary.csv": "61f89078305ae2620383a1d4c58189d944b001c5ef4830655b5dd54372df65ea",
-    "data/scenarios/service_scenarios.csv": "7ebdf11e6e4b0327a25346762155d3d0cd39c7c5f67b8c5345f6dd8ce526a106",
-    "results/scenario_costs/cost_composition.png": "4671bab6389326e068c985a10f7f47f4cbe1aacc992fcb1c2ca7e47cb4c0432f",
-    "results/scenario_costs/cost_sensitivity.png": "f3518540ea0e3c3ceefcf2540eea186e2b50421524a6f678f4c6c4f4e532eee7",
-    "results/scenario_costs/cost_sensitivity_analysis.csv": "c2c05be5e14ffa76a513b947ff2e7799415c672a33ea14b09839393b60337acb",
-    "results/scenario_costs/cost_sensitivity_contributions.csv": "9f21b36fcedfd2349e72fc89c39800ddb8d828060c3ed2c17e7098f562672d01",
-    "results/scenario_costs/task08_checks.json": "e2acca2e9cd29d28b4c8bb64a1a4774bedb44aa515609995faa5e2f8cc8460be",
-    "results/scenario_costs/task08_findings.md": "0fa8694fb42f40caf0f4e309b2586c6e31d4cbe1505885958c45ce31d1917823"
+    "data/scenarios/potential_model_facts.json": "59a8a968aaad1e92081531ccc39d2b62f2c06e37f76d888a556b494b6928cdc6",
+    "data/scenarios/scenario_assumptions.csv": "c837810deb647f8b856489a382890e13b298d7326d108cd80a3a31f1eadaf751",
+    "data/scenarios/service_cost_components.csv": "90ec5d32b7d0a0727acc6dc21518e8a594e237ccf6fdffdaa412dfd4b74f587b",
+    "data/scenarios/service_cost_summary.csv": "6263daa3105b0a203c7af9e9c88eee64daa9e594c0279f5fcd0ed85f638882b2",
+    "data/scenarios/service_scenarios.csv": "dc416d3d67265aacff2f3df96488e4581ba687163d85bb91be2e6a719aa8c9a0",
+    "results/scenario_costs/cost_composition.png": "feabffaad9dbc0ccff3168d83f96e5043993d0581eaf02970c9b65f7dcc425a4",
+    "results/scenario_costs/cost_sensitivity.png": "3076e73f5c423da25a9db270afdccd47afe733de5d48097d9973d0f7d0dd572f",
+    "results/scenario_costs/cost_sensitivity_analysis.csv": "f2f08b886d5624ae1cbcdfb4f16f9b1d75550606544a422b5f60d1fd2b3f51a9",
+    "results/scenario_costs/cost_sensitivity_contributions.csv": "a10481428bcd1040f21a938aa067a53e41e628e75d501ca9da6ea8e6943e1c2f",
+    "results/scenario_costs/task08_checks.json": "dbdf1b77d2fba31909e48f3364af664e017dca0fa10585471e9c96f409a73530",
+    "results/scenario_costs/task08_findings.md": "76ad37b8e99372a88b3abc4d06a5f599dde73fbf69ef437aa911923ecf1f0267"
   },
-  "note": "All code cells ran successfully in both working directories. Inputs were local; no cost lookup/API calls occurred. Notebook execution counts/output timestamps are not part of byte comparison."
+  "runtime": {
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "matplotlib": "3.9.2"
+  },
+  "note": "Re-run on 2026-12-04 after removing pricing-behavior wording from model-facing facts and the HM-B amendment (HM02 -> HM05). All code cells ran in both working directories with the pinned requirements. Inputs were local; no API calls. Notebook execution counts/output timestamps are not part of byte comparison."
 }

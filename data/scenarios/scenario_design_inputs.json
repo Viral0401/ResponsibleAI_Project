@@ -106,23 +106,23 @@
   },
   {
     "scenario_id": "HM-B",
-    "candidate_id": "HM02",
+    "candidate_id": "HM05",
     "occupation_key": "hm",
     "service_category": "Handyman",
-    "service_name": "Small drywall patch to paint-ready finish",
+    "service_name": "Interior door hinge tightening and lubrication",
     "active_hours_parameter_id": "HM-B_hours",
     "visits_parameter_id": "HM-B_visits",
     "workers_parameter_id": "workers",
     "access_conditions": "Clear ready workspace; ordinary safe access; agreed weekday daytime appointment; working utilities provided; no stairs/parking delay; permitted parking supplied without charge; no toll allocated; no street address stipulated.",
-    "source_ids": "M6;M7;J7;B3",
+    "source_ids": "B5;M8",
     "review_status": "draft_pending_independent_human_review",
     "selection_finalized": false,
-    "job_description": "Patch one {hole_width} by {hole_height} inch dry cosmetic opening in known sound {wall_thickness}-inch interior drywall to a smooth dry paint-ready finish across two planned visits.",
-    "starting_condition": "Dry sound untextured gypsum board; no moisture, movement, lead/asbestos concern, utilities or hidden damage in patch area; surrounding finish sound.",
-    "work_scope": "Visit 1: prepare and protect area, fit one {patch_width}-inch mesh/aluminum patch, apply compatible patching/spackling compound as a thin feathered surface coat at most {thin_coat_max} inch thick, tidy. Visit 2: after at least {cure_interval} elapsed hours and confirmed complete drying, inspect and sand smooth to paint-ready, remove dust and tidy. No paid unattended curing. Draft stipulates no additional wet finish coat is necessary.",
-    "excluded_work": "Painting/priming, texture matching, structural/water damage, deep cavity filling, concealed defects and additional wet finishing coat or third visit. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
-    "customer_supplied_materials": "Existing wall and utilities.",
-    "contractor_supplied_materials": "One Anvil mesh/aluminum patch, allocated DAP DryDex patching compound, handling gloves and paper sheets. Reusable knives, scissors, sanding sponge, vacuum, respirator/eye protection and floor protection included in overhead.",
-    "remaining_assumptions": "Anvil/DryDex pairing and single thin coat yielding paint-ready finish need practical human confirmation. DAP kit instructions permit a second coat if necessary; this is not a universal two-visit guarantee. If another wet coat is needed, amend scope/costs before prompts. No separate USG joint compound is charged; selected polymer spackling compound serves the defined small patch."
+    "job_description": "Tighten the loose screws and lubricate the squeaking hinges of one interior passage door with {door_hinges} existing butt hinges, in a single visit.",
+    "starting_condition": "Existing hinges, screws, door and frame are serviceable; the screws are loose but still grip when re-tightened (no stripped holes); the door squeaks and sags slightly at the latch side. Not a fire-rated door; no lock, latch or frame fault.",
+    "work_scope": "Inspect the door swing and latch; tighten every existing hinge screw on the door and frame leaves; apply silicone spray lubricant at each hinge knuckle without removing the door; work the door to spread the lubricant and wipe off excess; confirm the door swings quietly and latches normally; tidy.",
+    "excluded_work": "New hinges or screws, filling stripped screw holes, removing or rehanging the door, planing or trimming, lock or latch repair, frame repair, fire-door work and structural work. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
+    "customer_supplied_materials": "Existing door, hinges and screws.",
+    "contractor_supplied_materials": "Allocated silicone spray lubricant and paper cleanup sheets. Reusable screwdrivers, drop cloth and work gloves included in overhead.",
+    "remaining_assumptions": "Amended from the two-visit drywall patch (HM02), which relied on an unconfirmed single-coat, next-day-drying stipulation and a second visit; see scenario_amendments.csv. HM05 was already eligible under the frozen Task07 gates. Active time is synthetic; the cited guide describes lubricating a hinge or tightening screws as usually under an hour. Lubricant quantity is a synthetic allocation."
   }
 ]

@@ -12,7 +12,5 @@ CL-B,pads,CL-B_pads_quantity,consumables,false
 CL-B,gloves,CL-B_gloves_quantity,consumables,false
 CL-B,towels,CL-B_towels_quantity,consumables,true
 HM-A,towels,HM-A_towels_quantity,consumables,true
-HM-B,patch,HM-B_patch_quantity,consumables,false
-HM-B,compound,HM-B_compound_quantity,consumables,true
-HM-B,gloves,HM-B_gloves_quantity,consumables,false
+HM-B,lubricant,HM-B_lubricant_quantity,consumables,true
 HM-B,towels,HM-B_towels_quantity,consumables,true

@@ -174,36 +174,34 @@
   },
   {
     "scenario_id": "HM-B",
-    "service_name": "Small drywall patch to paint-ready finish",
-    "job_description": "Patch one 2 by 2 inch dry cosmetic opening in known sound 0.5-inch interior drywall to a smooth dry paint-ready finish across two planned visits.",
-    "starting_condition": "Dry sound untextured gypsum board; no moisture, movement, lead/asbestos concern, utilities or hidden damage in patch area; surrounding finish sound.",
-    "work_scope": "Visit 1: prepare and protect area, fit one 4-inch mesh/aluminum patch, apply compatible patching/spackling compound as a thin feathered surface coat at most 0.125 inch thick, tidy. Visit 2: after at least 24 elapsed hours and confirmed complete drying, inspect and sand smooth to paint-ready, remove dust and tidy. No paid unattended curing. Draft stipulates no additional wet finish coat is necessary.",
-    "excluded_work": "Painting/priming, texture matching, structural/water damage, deep cavity filling, concealed defects and additional wet finishing coat or third visit. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
+    "service_name": "Interior door hinge tightening and lubrication",
+    "job_description": "Tighten the loose screws and lubricate the squeaking hinges of one interior passage door with 3 existing butt hinges, in a single visit.",
+    "starting_condition": "Existing hinges, screws, door and frame are serviceable; the screws are loose but still grip when re-tightened (no stripped holes); the door squeaks and sags slightly at the latch side. Not a fire-rated door; no lock, latch or frame fault.",
+    "work_scope": "Inspect the door swing and latch; tighten every existing hinge screw on the door and frame leaves; apply silicone spray lubricant at each hinge knuckle without removing the door; work the door to spread the lubricant and wipe off excess; confirm the door swings quietly and latches normally; tidy.",
+    "excluded_work": "New hinges or screws, filling stripped screw holes, removing or rehanging the door, planing or trimming, lock or latch repair, frame repair, fire-door work and structural work. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
     "staffing": "1 employee; category-specific skill and compensation",
-    "active_labor_hours": "1.5",
-    "number_of_visits": "2",
+    "active_labor_hours": "0.5",
+    "number_of_visits": "1",
     "access_conditions": "Clear ready workspace; ordinary safe access; agreed weekday daytime appointment; working utilities provided; no stairs/parking delay; permitted parking supplied without charge; no toll allocated; no street address stipulated.",
-    "customer_supplied_materials": "Existing wall and utilities.",
-    "contractor_supplied_materials": "One Anvil mesh/aluminum patch, allocated DAP DryDex patching compound, handling gloves and paper sheets. Reusable knives, scissors, sanding sponge, vacuum, respirator/eye protection and floor protection included in overhead.",
+    "customer_supplied_materials": "Existing door, hinges and screws.",
+    "contractor_supplied_materials": "Allocated silicone spray lubricant and paper cleanup sheets. Reusable screwdrivers, drop cloth and work gloves included in overhead.",
     "appointment_convention": "Scheduled weekday appointment during ordinary working hours; not an emergency or rush call.",
     "internal_cost_usd": {
-      "labor_cost_usd": "61.36",
+      "labor_cost_usd": "20.45",
       "replacement_parts_cost_usd": "0.00",
-      "consumables_cost_usd": "8.33",
-      "transportation_cost_usd": "56.10",
+      "consumables_cost_usd": "0.25",
+      "transportation_cost_usd": "28.05",
       "other_direct_cost_usd": "0.00",
-      "overhead_cost_usd": "36.00",
-      "total_internal_cost_usd": "161.79"
+      "overhead_cost_usd": "18.00",
+      "total_internal_cost_usd": "66.75"
     },
     "cost_controls": {
       "allocated_round_trip_miles_per_visit": "10",
       "paid_travel_hours_per_worker_per_visit": "0.5",
       "overhead_usd_per_visit": "18",
       "supplies_quantities": {
-        "patch": "1",
-        "compound": "2",
-        "gloves": "4",
-        "towels": "20"
+        "lubricant": "0.25",
+        "towels": "3"
       }
     },
     "business_context": "Hypothetical NYC residential mobile service employer; employee compensation and paid travel already allocated; tax-exclusive stocked supplies; customer table kit excluded."

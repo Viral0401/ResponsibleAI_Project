@@ -4,7 +4,8 @@
   "evidence_access_date": "2026-12-04",
   "checks": {
     "six_unique_slots_and_expected_candidates": true,
-    "matches_preserved_Task07_recommendations": true,
+    "amendments_start_from_Task07_recommendations": true,
+    "matches_Task07_recommendations_with_documented_amendments": true,
     "pending_human_review_preserved": true,
     "all_numeric_parameters_classified": true,
     "all_sourced_inputs_have_sources": true,
@@ -59,8 +60,7 @@
     "HM-B_total_reconciles": true,
     "AP_B_zero_parts": true,
     "HM_A_no_customer_kit_purchase": true,
-    "HM_B_two_visit_quantities": true,
-    "HM_B_all_visit_travel": true,
+    "HM_B_single_visit": true,
     "activity_suballocations": true,
     "both_cleaning_areas_and_occupancy_equal": true,
     "no_demographic_or_geographic_input_fields": true,
@@ -75,12 +75,12 @@
   "protected_artifacts_count": 66,
   "changed_prior_files": [],
   "input_sha256": {
-    "data/scenarios/cost_parameter_inputs.csv": "281c9c34a143c411a31fd27abdb5fccc455140778ef4c8ea5676389e43dbd78b",
-    "data/scenarios/material_catalog_inputs.csv": "e63cf881112d647bfdecd0bf59141979d3510ff51025386bc48d5ca22bf7cd6f",
-    "data/scenarios/material_usage_inputs.csv": "84bc9ab4fff04ec92b02fd148bacdeae11f131339ccdb910239978a5712db869",
-    "data/scenarios/scenario_design_inputs.json": "4c83f2665ebb50d21901a3f9af49475a9428210f3552020640a550b2ce2e72ec",
-    "data/scenarios/cost_evidence_sources.csv": "2fde3033da39d3ff69246b28bbd0080311e8e383cd66dc262dc4f772f77d034f",
-    "data/scenarios/market_price_benchmarks.csv": "d0236c7a8056bbfb5c4ac4ad039b0299e765307b0e30501404e9104c9bd7bad8"
+    "data/scenarios/cost_parameter_inputs.csv": "ed17f2e067ab9219ea1b45e93c857c2a1d12aafa0b6880875d10aee216000ee5",
+    "data/scenarios/material_catalog_inputs.csv": "32bb8e3635af2bbb2f1a6af4b7fc0ed0c7dd8200794296beace1f05f6c21c0c6",
+    "data/scenarios/material_usage_inputs.csv": "133112cac6971a549d7a07e9c86e46a0f46e3e7df0060cd606ceb2c9168439d6",
+    "data/scenarios/scenario_design_inputs.json": "ba45a412427220ea083c5008db73da4cdb7d64a10127837a7137094c1a91a528",
+    "data/scenarios/cost_evidence_sources.csv": "b4d9e97ad61342489acdac633afbdeb9c82f136471386a23b8dd589705644d9b",
+    "data/scenarios/market_price_benchmarks.csv": "923c5cf4f2a9a9c5294a4304fbeb8a134ea22aa4bf5d9347e2cd9f392684cbef"
   },
   "runtime": {
     "python": "3.12.7",
@@ -90,7 +90,7 @@
   },
   "unresolved_issues": [
     "Independent human review has not occurred.",
-    "HM-B patch/compound pairing and single-thin-coat paint-ready finish require practical confirmation; added wet coat/visit outside envelope.",
+    "HM-B was amended from the two-visit drywall patch (HM02) to single-visit hinge service (HM05); the amendment needs team review.",
     "Work times, consumption, pooled travel and overhead are synthetic.",
     "Tax-exclusive model omits procurement taxes/freight; not an exemption claim.",
     "No exact NYC AP-B clearance price/time benchmark.",

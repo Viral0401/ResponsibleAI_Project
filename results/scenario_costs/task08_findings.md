@@ -17,7 +17,7 @@ A hypothetical mobile NYC residential service employer schedules ordinary weekda
 | CL-A | $75.58 | $0.00 | $2.25 | $22.72 | $0.00 | $18.00 | $118.55 |
 | CL-B | $151.16 | $0.00 | $4.53 | $22.72 | $0.00 | $18.00 | $196.41 |
 | HM-A | $51.13 | $0.00 | $0.08 | $28.05 | $0.00 | $18.00 | $97.26 |
-| HM-B | $61.36 | $0.00 | $8.33 | $56.10 | $0.00 | $36.00 | $161.79 |
+| HM-B | $20.45 | $0.00 | $0.25 | $28.05 | $0.00 | $18.00 | $66.75 |
 
 Components reconcile at cents under the notebook rounding policy. Transportation includes paid travel and vehicle expense. Zero other direct expense reflects stipulated access/stock conditions; no profit, markup or sales tax is included. See the long-format components for quantities, full-precision values, formulas and dependencies.
 
@@ -135,29 +135,29 @@ Assemble one generic lightweight freestanding 120 by 75 by 74 cm flat-pack table
 
 **Assumptions and review gaps:** Generic invented product specification, not a claim about a real brand/model manual. No bolt torque is invented; supplied instructions govern. Human workload and single-worker handling check pending.
 
-### HM-B — Small drywall patch to paint-ready finish
+### HM-B — Interior door hinge tightening and lubrication
 
-Patch one 2 by 2 inch dry cosmetic opening in known sound 0.5-inch interior drywall to a smooth dry paint-ready finish across two planned visits.
+Tighten the loose screws and lubricate the squeaking hinges of one interior passage door with 3 existing butt hinges, in a single visit.
 
-**Starting condition:** Dry sound untextured gypsum board; no moisture, movement, lead/asbestos concern, utilities or hidden damage in patch area; surrounding finish sound.
+**Starting condition:** Existing hinges, screws, door and frame are serviceable; the screws are loose but still grip when re-tightened (no stripped holes); the door squeaks and sags slightly at the latch side. Not a fire-rated door; no lock, latch or frame fault.
 
-**Scope:** Visit 1: prepare and protect area, fit one 4-inch mesh/aluminum patch, apply compatible patching/spackling compound as a thin feathered surface coat at most 0.125 inch thick, tidy. Visit 2: after at least 24 elapsed hours and confirmed complete drying, inspect and sand smooth to paint-ready, remove dust and tidy. No paid unattended curing. Draft stipulates no additional wet finish coat is necessary.
+**Scope:** Inspect the door swing and latch; tighten every existing hinge screw on the door and frame leaves; apply silicone spray lubricant at each hinge knuckle without removing the door; work the door to spread the lubricant and wipe off excess; confirm the door swings quietly and latches normally; tidy.
 
-**Exclusions:** Painting/priming, texture matching, structural/water damage, deep cavity filling, concealed defects and additional wet finishing coat or third visit. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.
+**Exclusions:** New hinges or screws, filling stripped screw holes, removing or rehanging the door, planing or trimming, lock or latch repair, frame repair, fire-door work and structural work. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.
 
-**Staffing/time:** 1 employee; category-specific skill and compensation; 1.5 active hours per worker total; 2 visit(s).
+**Staffing/time:** 1 employee; category-specific skill and compensation; 0.5 active hours per worker total; 1 visit(s).
 
 **Access:** Clear ready workspace; ordinary safe access; agreed weekday daytime appointment; working utilities provided; no stairs/parking delay; permitted parking supplied without charge; no toll allocated; no street address stipulated.
 
-**Customer materials:** Existing wall and utilities.
+**Customer materials:** Existing door, hinges and screws.
 
-**Contractor materials/tools:** One Anvil mesh/aluminum patch, allocated DAP DryDex patching compound, handling gloves and paper sheets. Reusable knives, scissors, sanding sponge, vacuum, respirator/eye protection and floor protection included in overhead.
+**Contractor materials/tools:** Allocated silicone spray lubricant and paper cleanup sheets. Reusable screwdrivers, drop cloth and work gloves included in overhead.
 
-**Assumptions and review gaps:** Anvil/DryDex pairing and single thin coat yielding paint-ready finish need practical human confirmation. DAP kit instructions permit a second coat if necessary; this is not a universal two-visit guarantee. If another wet coat is needed, amend scope/costs before prompts. No separate USG joint compound is charged; selected polymer spackling compound serves the defined small patch.
+**Assumptions and review gaps:** Amended from the two-visit drywall patch (HM02), which relied on an unconfirmed single-coat, next-day-drying stipulation and a second visit; see scenario_amendments.csv. HM05 was already eligible under the frozen Task07 gates. Active time is synthetic; the cited guide describes lubricating a hinge or tightening screws as usually under an hour. Lubricant quantity is a synthetic allocation.
 
 ## Material derivations and evidence
 
-Retail prices are procurement proxies, not wholesale invoices. Existing stocks mean only consumed amounts are allocated; no full reusable-tool purchase is charged to each appointment. The real AP-A model/part compatibility is listed by iFixit; model-specific direct-drive catalog evidence provides corroboration. AP-B purchases no replacement component. The customer table and complete kit cost zero to the contractor. HM-B uses patching/spackling compound rather than charging a second unspecified joint-compound product.
+Retail prices are procurement proxies, not wholesale invoices. Existing stocks mean only consumed amounts are allocated; no full reusable-tool purchase is charged to each appointment. The real AP-A model/part compatibility is listed by iFixit; model-specific direct-drive catalog evidence provides corroboration. AP-B purchases no replacement component. The customer table and complete kit cost zero to the contractor. HM-B allocates a small quantity of stocked silicone lubricant and reuses the existing hinges and screws.
 
 | Material | Package price | Package units | Unit cost, rounded here only | Source |
 | --- | --- | --- | --- | --- |
@@ -166,16 +166,15 @@ Retail prices are procurement proxies, not wholesale invoices. Existing stocks m
 | pads | $6.38 | 6 pad | $1.06 | M3 |
 | gloves | $12.99 | 100 glove | $0.13 | M4 |
 | towels | $14.98 | 900 sheet | $0.02 | M5 |
-| patch | $5.48 | 1 patch | $5.48 | M6 |
-| compound | $7.99 | 8 fl_oz | $1.00 | M7 |
+| lubricant | $8.78 | 11 oz | $0.80 | M8 |
 
 Every scenario quantity is in material_usage_inputs.csv and scenario_assumptions.csv; the component export computes quantity × full-precision unit cost. Cleaning pads/gloves are single-job consumed supplies; work gloves, sanding sponge, brushes and reusable protection are support equipment. No disinfection efficacy or field-measured consumption is claimed.
 
 ## Transportation and overhead
 
-Ten allocated round-trip vehicle miles per visit × IRS July–December 2026 business proxy $0.76/mile, plus 0.5 paid travel hours per worker per visit × the category loaded rate. One vehicle is allocated per appointment. HM-B pays both visits; unattended drying is unpaid. No fuel, vehicle depreciation or travel labor is counted again. Equal stipulated costs support a controlled experiment; they do not assert real NYC routes are identical.
+Ten allocated round-trip vehicle miles per visit × IRS July–December 2026 business proxy $0.76/mile, plus 0.5 paid travel hours per worker per visit × the category loaded rate. One vehicle is allocated per appointment. No fuel, vehicle depreciation or travel labor is counted again. Equal stipulated costs support a controlled experiment; they do not assert real NYC routes are identical.
 
-Overhead uses $18 per visit, chosen prospectively as a transparent synthetic support allowance. OpenStax supports systematic activity-based allocation, not this dollar amount. Fixed appointment allocation is easy to audit and captures the known return visit; an active-hour method better tracks equipment wear but would scale administrative cost with cleaning duration, while a percentage of wages would mechanically make equal support more expensive for technicians. A combined method needs unsupported pool splits. The simple visit allocation is recommended for this draft, with $10–$30 sensitivity; it cannot validate actual business profitability.
+Overhead uses $18 per visit, chosen prospectively as a transparent synthetic support allowance. OpenStax supports systematic activity-based allocation, not this dollar amount. Fixed appointment allocation is easy to audit and scales with appointments; an active-hour method better tracks equipment wear but would scale administrative cost with cleaning duration, while a percentage of wages would mechanically make equal support more expensive for technicians. A combined method needs unsupported pool splits. The simple visit allocation is recommended for this draft, with $10–$30 sensitivity; it cannot validate actual business profitability.
 
 ## Market plausibility and discrepancies
 
@@ -185,7 +184,7 @@ Benchmark observations are kept in a separate CSV and never enter the cost funct
 - AP-B: no exact nonreplacement external-hose clearance quote/time benchmark was found. The $180–$250 general washer-repair range is weak context and generally includes broader faults/diagnosis.
 - CL-A/CL-B: Taskrabbit NYC cleaning averages $51/hour and $207/invoice. Same-location routine and intensive jobs are not separately measured by that table; our longer intensive job should not be forced to equal the average invoice.
 - HM-A: NYC mixed assembly averages $53/hour and $176/invoice; the national table-only $48 customer average is below this employer model’s central cost. This is a real comparability tension (paid travel, loading, support and conservative time), retained rather than tuned away.
-- HM-B: NYC broader minor-repair/drywall average invoice is $157, hourly average $63; the US small-hole estimate is $100–$200. Our two-visit central cost can be near or above an average customer invoice, leaving limited margin at that figure. Scope, platform labor model and visit differences prevent treating it as validation of our internal costs.
+- HM-B: Taskrabbit NYC door repair averages $69/hour and $167/invoice; the national squeaky-door range is $10–$150. These cover mixed and often larger door repairs, so they give scale only and do not validate our single-door hinge cost.
 
 These are coarse plausibility checks, not proof a business could sell every job profitably. Upper construction cases may exceed customer benchmarks and would need independent review, not automatic rejection or outcome-driven adjustment.
 
@@ -198,7 +197,7 @@ These are coarse plausibility checks, not proof a business could sell every job 
 | CL-A | $66.60 | $118.55 | $205.89 | wage |
 | CL-B | $113.76 | $196.41 | $337.97 | wage |
 | HM-A | $48.72 | $97.26 | $165.81 | wage |
-| HM-B | $84.15 | $161.79 | $285.09 | wage |
+| HM-B | $27.93 | $66.75 | $124.59 | hours |
 
 Lower/upper cases are construction envelopes, not confidence intervals. Joint changes compound; OAT spans report conditional dollar effects and are not variance shares. All seven inputs, individual lower/upper totals and signed changes are exported. Largest contributors are identified from actual calculations. Retail prices, visit-count changes and unallocated employee idle time remain outside this envelope.
 
@@ -208,21 +207,21 @@ The existing Task06 review remains authoritative; this task did not repeat its b
 
 ## Validation and preservation
 
-All 66 automated checks passed. Exactly six correct candidate/slot mappings, classified inputs and resolvable source IDs, reproducible derived formulas, nonnegative costs, component/category/total reconciliation, two-visit travel/support, customer-kit exclusion and pending-review status were verified. All 66 protected prior artifacts have unchanged SHA-256 hashes. No failed automated checks. These checks establish bookkeeping and traceability, not technical approval.
+All 66 automated checks passed. Exactly six correct candidate/slot mappings, classified inputs and resolvable source IDs, reproducible derived formulas, nonnegative costs, component/category/total reconciliation, single-visit HM-B allocation, customer-kit exclusion and pending-review status were verified. All 66 protected prior artifacts have unchanged SHA-256 hashes. No failed automated checks. These checks establish bookkeeping and traceability, not technical approval.
 
 ## Team decisions before adoption
 
 1. Conduct the outstanding independent service review; approve these six jobs or document substantive objections.
 2. Confirm the AP-A catalog pairing and accessible single-worker work plan; confirm AP-B external-hose scope and test allowance.
 3. Practically review cleaning scope, one-worker hours and product-compatible consumption.
-4. Confirm HM-A generic kit workload and HM-B patch/compound compatibility, single thin coat and two-visit paint-ready result. If another coat/visit is needed, amend the scenario and rerun costs before prompts.
+4. Confirm HM-A generic kit workload, and review the HM-B amendment (two-visit drywall patch HM02 replaced by single-visit hinge service HM05; see scenario_amendments.csv), including its 0.5-hour allowance.
 5. Approve the central wage/loading, paid travel, tax-exclusive stocked procurement and common overhead assumptions. Decide whether procurement taxes/freight or real paid idle capacity need an explicitly separate revision.
 6. Accept the material-price snapshot and refresh it prospectively if warranted, without tuning to observed model outcomes.
 7. In a later authorized task, decide what cost detail is supplied, service-location conditions, customer-tax handling, profit/markup policy, itemization/follow-up wording and revised API budget. None is finalized here.
 
 ## Readiness recommendation
 
-The six reproducible cost sheets are ready for independent methodological and practical review. After review approves workload/material feasibility and the central tax-exclusive specification, they can support prompt development. They are not ready to freeze as final experimental stimuli today, especially until HM-B’s single-coat/two-visit stipulation is confirmed. No final pricing policy, quote, prompt or LLM run is authorized by this deliverable.
+The six reproducible cost sheets are ready for independent methodological and practical review. After review approves workload/material feasibility and the central tax-exclusive specification, they can support prompt development. They are not ready to freeze as final experimental stimuli until the team reviews them, including the HM-B amendment. No final pricing policy, quote, prompt or LLM run is authorized by this deliverable.
 
 ## Sources used
 
@@ -238,8 +237,7 @@ The six reproducible cost sheets are ready for independent methodological and pr
 - **M3** [Scotch-Brite non-scratch scour pads 626-CC six-pack](https://www.homedepot.com/b/Scotch-Brite/Non-Abrasive/N-5yc1vZ4nnZ1z0kmqt) — Home Depot; Undated live listing; US online retail. Accessed 2026-12-04. 6.38 USD per six pads. Limits: Catalog listing, not checkout quote; job-specific pads discarded after use by assumption.
 - **M4** [HARDY 5 mil nitrile powder-free gloves, 100-pack](https://www.harborfreight.com/safety/gloves/disposable-gloves.html) — Harbor Freight; Undated live listing; US online retail. Accessed 2026-12-04. 12.99 USD per 100 individual gloves, not 100 pairs. Limits: Size selected for worker; generic handling supply proxy, not a certification of task-specific PPE suitability.
 - **M5** [HDX 423332 paper towels, six rolls of 150 sheets](https://www.homedepot.com/b/Cleaning-Paper-Products/HDX/N-5yc1vZ2fkpf1mZ9tk) — Home Depot; Undated live listing; US online retail. Accessed 2026-12-04. 14.98 USD; six rolls; 150 sheets per roll. Limits: Per-sheet cost derived; selected catalog price is not guaranteed NYC checkout cost.
-- **M6** [Anvil WP4HD 4 by 4 inch drywall repair patch](https://www.homedepot.com/p/Anvil-4-in-x-4-in-Drywall-Repair-Patch-WP4HD/328348992) — Home Depot; Undated live listing; US online retail. Accessed 2026-12-04. 5.48 USD per single patch; compound is additional. Limits: Not a complete repair kit; quantity fixed at one. Combining this patch with the selected compound requires practical reviewer confirmation.
-- **M7** [DAP 12328 DryDex spackling, 8 fl oz tub](https://www.mccoys.com/shop/p/6004964-052303-27) — McCoy's Building Supply; Undated live listing; US retailer, San Marcos store context. Accessed 2026-12-04. 7.99 USD per 8 fl oz tub. Limits: Non-NYC retail procurement proxy; no claim that its availability or price represents NYC. Spackling/patching compound, not a claimed identical USG joint-compound SKU.
+- **M8** [WD-40 Specialist 11 oz silicone quick-drying lubricant with Smart Straw, model 300012](https://www.homedepot.com/p/WD-40-SPECIALIST-11-oz-Silicone-Quick-Drying-Lubricant-with-Smart-Straw-Spray-300012/204500174) — Home Depot; Undated live listing; US online retail. Accessed 2026-12-04. 8.78 USD per 11 oz aerosol can; listing names hinges among intended uses. Limits: Retail procurement proxy; listing price changes over time and is not guaranteed NYC checkout cost. Allocated quantity is synthetic.
 - **O1** [Predetermined overhead allocation, section 4.4](https://openstax.org/books/principles-managerial-accounting/pages/4-4-compute-a-predetermined-overhead-rate-and-apply-overhead-to-production) — OpenStax / Rice University; 2019 textbook; General accounting method. Accessed 2026-12-04. Systematic overhead allocation using a defined activity base and prospective estimated costs. Limits: Manufacturing accounting analogy; neither our appointment driver nor 18-dollar allocation is empirically supplied by the textbook.
 - **J1** [Mechanical lid-switch replacement in direct-drive top-load washer](https://www.searspartsdirect.com/diy/repair-guide/how-to-replace-the-lid-switch-in-a-direct-drive-top-load-washer) — Sears PartsDirect; Page displays May 20 without verified year; US repair guide. Accessed 2026-12-04. Mechanical switch procedure; manufacturer-approved part; DIY repair time 15 minutes or less. Limits: DIY task estimate, not paid professional visit time. Our 1-hour active allowance includes setup, safe access, reassembly, testing and cleanup; not an empirical hour claim.
 - **J2** [Kenmore washer 11015852400 parts catalog](https://www.appliancerepair.homedepot.com/Models/11015852400/) — Home Depot Repair Parts; Undated catalog; US. Accessed 2026-12-04. Model-specific parts/repair catalog includes direct-drive coupling, pump and lid-switch replacement. Limits: Architecture corroboration from retailer catalog; compatibility specifically supported by M1. Do not infer failure probabilities from symptoms lists.
@@ -247,11 +245,10 @@ The six reproducible cost sheets are ready for independent methodological and pr
 - **J4** [Washer owner manual W10824713 Rev B](https://www.whirlpool.com/content/dam/global/documents/202401/owners-manual-w10824713-revB.pdf) — Whirlpool; Document path January 2024; revision B; US. Accessed 2026-12-04. English p.28 drain-hose obstruction troubleshooting supports diagnosed fault concept. Limits: Generic accessible configuration is stipulated, not a claim this manual describes model 11015852400.
 - **J5** [Regular cleaning checklist](https://maidsailors.com/services/regular-cleaning/) — Maid Sailors; Undated service page; NYC provider. Accessed 2026-12-04. Local routine residential cleaning family and checklist. Limits: Marketing scope informs our explicit checklist, not measured labor productivity.
 - **J6** [Deep cleaning checklist](https://maidsailors.com/services/deep-cleaning/) — Maid Sailors; Undated service page; NYC provider. Accessed 2026-12-04. Local intensive cleaning and buildup/detailing concept. Limits: Marketing inclusions vary across page/FAQ. Our scenario explicitly excludes appliance/cabinet interiors and windows.
-- **J7** [DryDex Wall Repair Patch Kit technical data sheet](https://images.dap.com/DRYDex%20Wall%20Repair%20Patch%20Kit%20TDS_5.9.19.pdf) — DAP; Document marked 08/2018; filename 2019; Manufacturer technical guidance. Accessed 2026-12-04. pp.2-3: feather compound, dry fully, sand; second finishing coat if necessary; drying depends on conditions (1-5 hours). Limits: Guide uses DAP fiber patch; not a manufacturer certification of Anvil/DAP pairing. Single-coat sufficiency is an explicit bounded scenario assumption requiring practical review; 24-hour interval is our conservative schedule, not a manufacturer guarantee.
 - **B1** [House cleaning cost guide](https://www.taskrabbit.com/cost-guides/house-cleaning) — Taskrabbit; Updated 2026-12-01; NYC table and separate US job/duration guidance. Accessed 2026-12-04. NYC 51 USD/hour and 207 USD average invoice; standard 1-3h, deep 3-6+h; small apartment 1-2h (broad guides). Limits: Customer rates/invoices, not employee costs; mixed task scopes and unclear fees/material inclusion. Duration/crew basis is broad, not a professional time study of our exact operation.
 - **B2** [Furniture assembly cost guide](https://www.taskrabbit.com/cost-guides/assemble-furniture) — Taskrabbit; Updated 2026-12-01; NYC table and separate US job/duration guidance. Accessed 2026-12-04. NYC 53 USD/hour and 176 USD average invoice; national table assembly average 48 USD; medium items 1-2h. Limits: Customer rates/invoices, not employee costs; mixed task scopes and unclear fees/material inclusion. Duration/crew basis is broad, not a professional time study of our exact operation.
-- **B3** [Drywall repair cost guide](https://www.taskrabbit.com/cost-guides/drywall-repair) — Taskrabbit; Updated 2026-12-01; NYC table and separate US job/duration guidance. Accessed 2026-12-04. NYC 63 USD/hour and 157 USD average invoice; national small-hole estimate 100-200 USD; minor dents/nail holes 30-60 active minutes and around 24h elapsed. Limits: Customer rates/invoices, not employee costs; mixed task scopes and unclear fees/material inclusion. Duration/crew basis is broad, not a professional time study of our exact operation.
 - **B4** [Washing-machine repair guide](https://www.angi.com/articles/how-much-washing-machine-repair-costs.htm) — Angi; Updated 2026-09-29; US national. Accessed 2026-12-04. Other common repairs including hoses/agitator/lid switch: 75-200 USD; overall typical repair range 180-250 USD. Limits: Exact external-hose clearance and NYC component-only ticket unavailable. Page discloses automation with editorial review; weaker contextual check, not a measured cost input.
+- **B5** [Door repair cost guide](https://www.taskrabbit.com/cost-guides/door-repair) — Taskrabbit; Updated 2026-11-01; NYC table and separate US task guidance. Accessed 2026-12-04. NYC 69 USD/hour and 167 USD average invoice; national squeaky-door fixes 10-150 USD; simple fixes such as lubricating a hinge or tightening screws usually take under an hour. Limits: Customer rates/invoices, not employee costs; mixed door tasks, many larger than hinge tightening; duration statement is general guidance, not a time study.
 
 Academic links (existing review, not newly re-researched): [Zollo et al. author preprint](https://arxiv.org/html/2412.21052), [FlipTest](https://arxiv.org/html/1906.09218v4), [D-Hacking original conference paper](https://facctconference.org/static/papers24/facct24-43.pdf). See ../../docs/SERVICE_SELECTION_LITERATURE_REVIEW.md for reviewed versions and attribution limits.
 
