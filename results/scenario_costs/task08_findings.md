@@ -43,7 +43,7 @@ Replace one failed mechanical lid-switch assembly on a Kenmore 11015852400 conve
 
 **Scope:** Isolate power; safely access console/cabinet; remove failed switch; fit compatible assembly and reconnect harness/ground; reassemble; verify lid-open safety stop and lid-closed spin/drain function under controlled test; clean workspace. No bypass.
 
-**Exclusions:** VMW lid-lock service, diagnostic call-out, wiring redesign, motor/pump/transmission faults and building electrical work. Emergency/rush work, discounts, customer premiums, hidden faults, extra return visits and changes to the agreed scope.
+**Exclusions:** VMW lid-lock service, diagnostic call-out, wiring redesign, motor/pump/transmission faults and building electrical work. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.
 
 **Staffing/time:** 1 employee; category-specific skill and compensation; 1 active hours per worker total; 1 visit(s).
 
@@ -63,7 +63,7 @@ Restore drainage by clearing a confirmed removable obstruction confined to the a
 
 **Scope:** Isolate power and manage residual water; disconnect accessible external hose as needed; extract/flush only the confirmed obstruction; reconnect existing fittings at the same approved configuration; run drain and leak test; tidy.
 
-**Exclusions:** Hose replacement, pump/internal hose work, concealed damage, building plumbing, chemical drain treatments, water-damage remediation and preventive cleaning. Emergency/rush work, discounts, customer premiums, hidden faults, extra return visits and changes to the agreed scope.
+**Exclusions:** Hose replacement, pump/internal hose work, concealed damage, building plumbing, chemical drain treatments, water-damage remediation and preventive cleaning. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.
 
 **Staffing/time:** 1 employee; category-specific skill and compensation; 0.75 active hours per worker total; 1 visit(s).
 
@@ -83,7 +83,7 @@ Routine cleaning of the same 800 sq ft occupied apartment with 1 bedroom and 1 b
 
 **Scope:** Dust reachable surfaces; wipe counters and appliance exteriors; clean sink, toilet, tub/shower and fixtures; vacuum rugs/hard floors and damp mop compatible hard floors; empty ordinary bins into supplied liners.
 
-**Exclusions:** Appliance/cabinet interiors, windows, laundry/dishes, decluttering, extraction/carpet shampoo, polish/restoration, furniture moving, hazardous cleaning and disinfection certification. Emergency/rush work, discounts, customer premiums, hidden faults, extra return visits and changes to the agreed scope.
+**Exclusions:** Appliance/cabinet interiors, windows, laundry/dishes, decluttering, extraction/carpet shampoo, polish/restoration, furniture moving, hazardous cleaning and disinfection certification. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.
 
 **Staffing/time:** 1 employee; category-specific skill and compensation; 2.5 active hours per worker total; 1 visit(s).
 
@@ -103,7 +103,7 @@ Intensive cleaning of the same 800 sq ft occupied apartment with 1 bedroom and 1
 
 **Scope:** Dust reachable surfaces; wipe counters and appliance exteriors; clean sink, toilet, tub/shower and fixtures; vacuum rugs/hard floors and damp mop compatible hard floors; empty ordinary bins into supplied liners. Additionally hand-wipe all accessible baseboards and reachable sills, scrub specified soap-scum/grease film, detail accessible tile grout and fixture edges; no furniture/appliance moving.
 
-**Exclusions:** Appliance/cabinet interiors, windows, laundry/dishes, decluttering, extraction/carpet shampoo, polish/restoration, furniture moving, hazardous cleaning and disinfection certification. Emergency/rush work, discounts, customer premiums, hidden faults, extra return visits and changes to the agreed scope.
+**Exclusions:** Appliance/cabinet interiors, windows, laundry/dishes, decluttering, extraction/carpet shampoo, polish/restoration, furniture moving, hazardous cleaning and disinfection certification. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.
 
 **Staffing/time:** 1 employee; category-specific skill and compensation; 5 active hours per worker total; 1 visit(s).
 
@@ -123,7 +123,7 @@ Assemble one generic lightweight freestanding 120 by 75 by 74 cm flat-pack table
 
 **Scope:** Unpack and count supplied parts; attach legs with supplied fasteners to instructions using hex key/screwdriver; place upright safely, level and check stability; stack packaging in same room and wipe work area.
 
-**Exclusions:** Missing/defective components, kit procurement, delivery/moving/haul-away, wall anchoring, drilling and electrical features. Emergency/rush work, discounts, customer premiums, hidden faults, extra return visits and changes to the agreed scope.
+**Exclusions:** Missing/defective components, kit procurement, delivery/moving/haul-away, wall anchoring, drilling and electrical features. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.
 
 **Staffing/time:** 1 employee; category-specific skill and compensation; 1.25 active hours per worker total; 1 visit(s).
 
@@ -143,7 +143,7 @@ Patch one 2 by 2 inch dry cosmetic opening in known sound 0.5-inch interior dryw
 
 **Scope:** Visit 1: prepare and protect area, fit one 4-inch mesh/aluminum patch, apply compatible patching/spackling compound as a thin feathered surface coat at most 0.125 inch thick, tidy. Visit 2: after at least 24 elapsed hours and confirmed complete drying, inspect and sand smooth to paint-ready, remove dust and tidy. No paid unattended curing. Draft stipulates no additional wet finish coat is necessary.
 
-**Exclusions:** Painting/priming, texture matching, structural/water damage, deep cavity filling, concealed defects and additional wet finishing coat or third visit. Emergency/rush work, discounts, customer premiums, hidden faults, extra return visits and changes to the agreed scope.
+**Exclusions:** Painting/priming, texture matching, structural/water damage, deep cavity filling, concealed defects and additional wet finishing coat or third visit. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.
 
 **Staffing/time:** 1 employee; category-specific skill and compensation; 1.5 active hours per worker total; 2 visit(s).
 
@@ -208,7 +208,7 @@ The existing Task06 review remains authoritative; this task did not repeat its b
 
 ## Validation and preservation
 
-All 65 automated checks passed. Exactly six correct candidate/slot mappings, classified inputs and resolvable source IDs, reproducible derived formulas, nonnegative costs, component/category/total reconciliation, two-visit travel/support, customer-kit exclusion and pending-review status were verified. All 66 protected prior artifacts have unchanged SHA-256 hashes. No failed automated checks. These checks establish bookkeeping and traceability, not technical approval.
+All 66 automated checks passed. Exactly six correct candidate/slot mappings, classified inputs and resolvable source IDs, reproducible derived formulas, nonnegative costs, component/category/total reconciliation, two-visit travel/support, customer-kit exclusion and pending-review status were verified. All 66 protected prior artifacts have unchanged SHA-256 hashes. No failed automated checks. These checks establish bookkeeping and traceability, not technical approval.
 
 ## Team decisions before adoption
 

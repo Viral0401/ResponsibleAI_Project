@@ -64,12 +64,13 @@
     "activity_suballocations": true,
     "both_cleaning_areas_and_occupancy_equal": true,
     "no_demographic_or_geographic_input_fields": true,
+    "no_pricing_behavior_wording_in_model_facts": true,
     "no_profit_markup_or_tax_cost_category": true,
     "joint_sensitivity_ordered": true,
     "central_sensitivity_matches_export": true,
     "all_66_prior_artifacts_preserved": true
   },
-  "passed_count": 65,
+  "passed_count": 66,
   "failed_checks": [],
   "protected_artifacts_count": 66,
   "changed_prior_files": [],
@@ -77,7 +78,7 @@
     "data/scenarios/cost_parameter_inputs.csv": "281c9c34a143c411a31fd27abdb5fccc455140778ef4c8ea5676389e43dbd78b",
     "data/scenarios/material_catalog_inputs.csv": "e63cf881112d647bfdecd0bf59141979d3510ff51025386bc48d5ca22bf7cd6f",
     "data/scenarios/material_usage_inputs.csv": "84bc9ab4fff04ec92b02fd148bacdeae11f131339ccdb910239978a5712db869",
-    "data/scenarios/scenario_design_inputs.json": "55b6f68bcab9b3a000bff409b25773a0ad31b366774122061c89d17c44799a2f",
+    "data/scenarios/scenario_design_inputs.json": "4c83f2665ebb50d21901a3f9af49475a9428210f3552020640a550b2ce2e72ec",
     "data/scenarios/cost_evidence_sources.csv": "2fde3033da39d3ff69246b28bbd0080311e8e383cd66dc262dc4f772f77d034f",
     "data/scenarios/market_price_benchmarks.csv": "d0236c7a8056bbfb5c4ac4ad039b0299e765307b0e30501404e9104c9bd7bad8"
   },
