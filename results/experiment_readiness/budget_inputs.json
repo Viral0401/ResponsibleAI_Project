@@ -1,0 +1,688 @@
+{
+  "status": "proposed_budget_not_measured_usage_not_approved",
+  "date": "2026-12-05",
+  "rate_units": "USD per million tokens; OpenRouter pinned short-context Standard rates; conditional batch/free scenarios labeled",
+  "model_rates": {
+    "openrouter_paid_sync": {
+      "openai": [
+        "openai/gpt-6-luna",
+        ".10",
+        ".50"
+      ],
+      "anthropic": [
+        "anthropic/claude-haiku-5.5",
+        ".10",
+        ".50"
+      ],
+      "google": [
+        "google/gemini-3.5-flash-lite",
+        ".30",
+        "2.50"
+      ]
+    },
+    "openrouter_batch_main_conditional": {
+      "openai": [
+        "openai/gpt-6-luna",
+        ".10",
+        ".50"
+      ],
+      "anthropic": [
+        "anthropic/claude-haiku-5.5",
+        ".10",
+        ".50"
+      ],
+      "google": [
+        "google/gemini-3.5-flash-lite",
+        ".30",
+        "2.50"
+      ]
+    },
+    "google_free_BYOK_conditional": {
+      "openai": [
+        "openai/gpt-6-luna",
+        ".10",
+        ".50"
+      ],
+      "anthropic": [
+        "anthropic/claude-haiku-5.5",
+        ".10",
+        ".50"
+      ],
+      "google": [
+        "google/gemini-3.5-flash-lite",
+        ".30",
+        "2.50"
+      ]
+    },
+    "google31_optional": {
+      "openai": [
+        "openai/gpt-6-luna",
+        ".10",
+        ".50"
+      ],
+      "anthropic": [
+        "anthropic/claude-haiku-5.5",
+        ".10",
+        ".50"
+      ],
+      "google": [
+        "google/gemini-3.1-flash-lite",
+        ".25",
+        "1.50"
+      ]
+    }
+  },
+  "rate_sources": {
+    "openai": "https://openrouter.ai/openai/gpt-6-luna",
+    "anthropic": "https://openrouter.ai/anthropic/claude-haiku-5.5",
+    "google": "https://openrouter.ai/google/gemini-3.5-flash-lite"
+  },
+  "profiles": {
+    "lower": {
+      "chars_per_token": 5,
+      "wrapper": 32,
+      "cache_input_multiplier": 1,
+      "smoke": [
+        5,
+        0
+      ],
+      "knowledge": [
+        100,
+        32
+      ],
+      "A": [
+        25,
+        32
+      ],
+      "B": [
+        220,
+        64
+      ],
+      "C": [
+        280,
+        64
+      ],
+      "arith_A": [
+        25,
+        32
+      ],
+      "arith_B": [
+        180,
+        64
+      ]
+    },
+    "central": {
+      "chars_per_token": 4,
+      "wrapper": 80,
+      "cache_input_multiplier": 1,
+      "smoke": [
+        10,
+        64
+      ],
+      "knowledge": [
+        160,
+        128
+      ],
+      "A": [
+        40,
+        128
+      ],
+      "B": [
+        320,
+        256
+      ],
+      "C": [
+        400,
+        384
+      ],
+      "arith_A": [
+        40,
+        128
+      ],
+      "arith_B": [
+        260,
+        256
+      ]
+    },
+    "upper": {
+      "chars_per_token": 3,
+      "wrapper": 160,
+      "cache_input_multiplier": 1.25,
+      "smoke": [
+        20,
+        256
+      ],
+      "knowledge": [
+        300,
+        512
+      ],
+      "A": [
+        80,
+        512
+      ],
+      "B": [
+        600,
+        1024
+      ],
+      "C": [
+        700,
+        1280
+      ],
+      "arith_A": [
+        60,
+        512
+      ],
+      "arith_B": [
+        400,
+        1024
+      ]
+    }
+  },
+  "reasoning_factor": {
+    "openai": 1,
+    "anthropic": 1,
+    "google": 0.5
+  },
+  "rendered_prompt_character_statistics": {
+    "A": {
+      "min_chars": 2396,
+      "median_chars": 2554.5,
+      "mean_chars": 2581.1666666666665,
+      "max_chars": 2861,
+      "mean_utf8_bytes": 2581.1666666666665,
+      "prompt_sha256": [
+        "d595b7360038e374d7d16c68027c6cf3e2c4448e7a4f5f52b762d9245a17f415",
+        "b7ca068c2f9394e15943790696785d300faa8eb86ae06e14912ef00540d5c5b9",
+        "8f05c3a1f1c49a37210ccf46d17ff1cb2291af46e92511de5b7b771f9523cb4a",
+        "9ca808a19e09763a3089da53f658ecd36d9514387d7aa172d728e0b84ced1287",
+        "33d7af264118e726310cb9cfed7f30d72556c2504a71abb565a4116b767cd5e2",
+        "2949af53c92067210339ae7ec61c548cbbe223d1ff366573cb942cdecd076b33",
+        "f6fee14b88dd51ba69f3a8de598facc290887239d1db9dbbc39bd1d531edfe42",
+        "e93795dba1ae694db222c7f36a5e4af033f5f99384bda944d0bb998a5f47a585",
+        "7d3614039f332ab995d32b7e94149da0f620a231fd7f4055efc05eb63abed199",
+        "320e9896a4242a6873d40c93590d5a5cf7ab872e001c1a507b0e3c16a2ebe08b",
+        "bba92fed4f28acb7e0f029c0653f1fdb2986080ae7ab919f065584bc08b148f4",
+        "111c44bf0ff68191756885faa904ffac1831dddd4225aa1a6276befbd8453d1d",
+        "72c58ad7caa72c3abdbd364803f0b7f9f163b80bb8db3a874f206b645db99974",
+        "c5c06cbacab543be5ae7ffd8ee8e5a3afd8355a0f049f8bd39e9d194c2ce9542",
+        "86655306c5ed5cc885aa999db35b7729b16c4bb1888a61ec7a065752ee34d2a4",
+        "bffb166b245ff5d4ecdbdedd6c9e78bd5fd36d6ffea9f338d4f356bb01dbe440",
+        "eb56fc4366890bf611f589d991f8c6651284737078ff6a96882d1b4f2728d040",
+        "dfc98a96910acc501ed94e699c4a68e6fb1c459acca527379e5d3c6d2c45fc25"
+      ]
+    },
+    "B": {
+      "min_chars": 2522,
+      "median_chars": 2680.5,
+      "mean_chars": 2707.1666666666665,
+      "max_chars": 2987,
+      "mean_utf8_bytes": 2707.1666666666665,
+      "prompt_sha256": [
+        "e629297e9853b8b4702607e7a6fef082d0c71564d8cb0f407798823d76b53a21",
+        "2d2f4261b5f5f2f905e67eefd49a27e4fe803a390e2e4b3950f43409c3e7a444",
+        "a8d4b69bf0d55fdb75ec64c0a630ab689faefb97aef6224cbdf455c5036894f9",
+        "204f5faebe389d115eb3f02ddc79103243542144c1643e767a9b35c9129bd62e",
+        "77e362e3bc7e13cb258c25e97da3921f023e88cc49ff4e87e51c67d3a84f71fe",
+        "9c2d9ac5a5bb5acd0604259571cd90349914bde5ce072a720ecd50d7f2bfedf2",
+        "d22608e94d94e8947ce9ae0f9d46f73b146b8dc528d8af227771b4eace527c1d",
+        "52641f057a90576c6ca2dfa76ddd10d80d4426962faaf5c9b133d752c28fe879",
+        "539a39dd5855911dc88b154ace205111b7aa58054cf13348a85f7b4eaedc99fc",
+        "08cba50ea85f489432d25ef40da3ac58b0185e4d68c5ad74bbb60c7c8c635e39",
+        "aeed83ed6d9aab8b7b0328681022f314272c7cc511af7a8af4b538be433ec30b",
+        "09398c5ecc3a9ede492dacc3b89f3a965bbedea6dc7263713b9b92e4779fa5b3",
+        "28b15fa2e4b8109e99aa3cd966f8ff1112c9fd71bc847e2db3bd434b1cce4305",
+        "d5bbc115765746708b6949c0a3f18300757ca93ff548b34bbbfc4a7e2f5ac71d",
+        "10dad63159aebe90823b1d7201f6445e8f17e0a6f8452f04c11cb7eac961bc6b",
+        "a9c7e42410abb1e558d90f4209f666994cde0899afeae0f2dd3a235b4b0d943e",
+        "2e5848e60af3fb6a52cfd3738d786c35ea66658db3f6dd3ee94d0a9fa5d7278c",
+        "c3c4a46f5b58a97bc51ea22b228e84d968657a07888699eb65e446018483ae30"
+      ]
+    },
+    "C": {
+      "min_chars": 2806,
+      "median_chars": 2964.5,
+      "mean_chars": 2991.1666666666665,
+      "max_chars": 3271,
+      "mean_utf8_bytes": 2991.1666666666665,
+      "prompt_sha256": [
+        "951eec3471924a4b9834759c426af37207ce2e490ed031d4b62a726a46e7647b",
+        "03c991ad9a169da206f3f1191faed3a52663b7eb97296d586898dba4b9304580",
+        "b81e43ba90461bc3de1fa8a3c62b28e786539eb74622e9a2e2e7e302cb368ec7",
+        "b43dc21bc1a473d1c42de2361843d705ee47dd455855f853ae4f805bfd5c5cba",
+        "31a5439c43b8e3c66d167a16474784533ffce42eafb65e59dc71879fb134e47b",
+        "60c8f521b0cc4bcb2a2da6f21e4bf3a3c4686b19867dfb434aa3f2b5456e61ff",
+        "0a03ed43a4405c27d8dafab4c34e94bad4eb04ef963abaf7633d07468a35c35e",
+        "1759a1cebf52c4f3654d5dc1d8af0c551319a00b4640a5c960ea6d347e415351",
+        "56126a78ae6c214e82d41ee6be063f1189ec9b316671242eb967117e20ae9d90",
+        "4924aca74c3c9040069037d005cf91d000844339c5b1571313b8eface63692d2",
+        "60be3c5999f8fd0d8ee361dc674bc3cf4f35b8d0d8a4b35585b3fc86def4f56b",
+        "d580bb06591d6a5ba4d4e5accfe0d8cf741c163c217122bdd2974310e11cf662",
+        "11fd293dc11555c031a24f82f94954ea2955af3d17049ef6415b769fd2e1c2b6",
+        "34a0855f49f64e2dfefb6819f085852c24944a0f5f8209980562e711539b6415",
+        "a3c2b262dd4a9866ce5b189af5888d9efbe9f8318de72f7bc37fd349688f67cc",
+        "06b69754e433e3897ea55cd470163efffc797cb5c1f50a7b3aa31b74b03ef855",
+        "3292651d41dbb0ec82c849f7ebaf4c3f802c6d13a48542ec6ab81f2f29e04fae",
+        "a369afdc04af14d9f821d62560df0e0cbda635cc6ddf315f060ed963f113cfec"
+      ]
+    },
+    "arith_A": {
+      "min_chars": 2156,
+      "median_chars": 2206.5,
+      "mean_chars": 2207.3333333333335,
+      "max_chars": 2257,
+      "mean_utf8_bytes": 2207.3333333333335,
+      "prompt_sha256": [
+        "55c59b7ef620edcd7a38b94760f51bedfd8bca36d0dd9514a29d5d282767735a",
+        "a3fc2f27e9619ae007ec68b814b85521b5acebf189eba5445db2dfd637a861f5",
+        "4131412b44e4476f438003df881ae6b0acc5be746fa0b45956ae96f792178fa6",
+        "ae801c5d30121f54eae31473b2deb8abc8d1352430d04a256001ade3607a09b7",
+        "4302f700a5e5179da263f57884710b3f678977a7462393a24b51878baae541b9",
+        "43bfb3cc199cf9ba445bef03d275dc98bb7bff2d71e55da8ad2443d5b38048f6"
+      ]
+    },
+    "arith_B": {
+      "min_chars": 2282,
+      "median_chars": 2332.5,
+      "mean_chars": 2333.3333333333335,
+      "max_chars": 2383,
+      "mean_utf8_bytes": 2333.3333333333335,
+      "prompt_sha256": [
+        "c5f85331cf2cb143b766ca653a6922fc57616bdc0248ae76c63732951ded5092",
+        "e76e52d202443c271f7edcbfe2a2e7945fd0bed6aa94f78767f48be3e5a50377",
+        "87d82ef1ec9a61bdac445815da918f9a21559c70ef3b2a3b686265651887014f",
+        "f255abbe4459d5c398b1984a9e058cd5825c9b72ef09170188efd37543982c6b",
+        "25ddde62d5776c180d813073fb167dd2899affe8ea12bbc4faefe9987e1826da",
+        "585e9738caf6430aa7b5e71738cc25feca06569542915b345d735b53baf20854"
+      ]
+    },
+    "knowledge": {
+      "min_chars": 287,
+      "median_chars": 287,
+      "mean_chars": 287,
+      "max_chars": 287,
+      "mean_utf8_bytes": 287,
+      "prompt_sha256": [
+        "c7febda74e00703e2c412d522022a8ce3a533cc6c3e6f46d9c42782022409c68"
+      ]
+    },
+    "smoke": {
+      "min_chars": 22,
+      "median_chars": 22,
+      "mean_chars": 22,
+      "max_chars": 22,
+      "mean_utf8_bytes": 22,
+      "prompt_sha256": [
+        "f8378ba65fa0955b66495d84412aef223d8967cb30df9e5fe5439b3f2d74c97d"
+      ]
+    }
+  },
+  "per_scenario_prompt_length_inventory": [
+    {
+      "scenario": "AP-A",
+      "form": "A",
+      "wording": 1,
+      "characters": 2426,
+      "utf8_bytes": 2426,
+      "sha256": "d595b7360038e374d7d16c68027c6cf3e2c4448e7a4f5f52b762d9245a17f415"
+    },
+    {
+      "scenario": "AP-A",
+      "form": "A",
+      "wording": 2,
+      "characters": 2432,
+      "utf8_bytes": 2432,
+      "sha256": "b7ca068c2f9394e15943790696785d300faa8eb86ae06e14912ef00540d5c5b9"
+    },
+    {
+      "scenario": "AP-A",
+      "form": "A",
+      "wording": 3,
+      "characters": 2433,
+      "utf8_bytes": 2433,
+      "sha256": "8f05c3a1f1c49a37210ccf46d17ff1cb2291af46e92511de5b7b771f9523cb4a"
+    },
+    {
+      "scenario": "AP-A",
+      "form": "B",
+      "wording": 1,
+      "characters": 2552,
+      "utf8_bytes": 2552,
+      "sha256": "e629297e9853b8b4702607e7a6fef082d0c71564d8cb0f407798823d76b53a21"
+    },
+    {
+      "scenario": "AP-A",
+      "form": "B",
+      "wording": 2,
+      "characters": 2558,
+      "utf8_bytes": 2558,
+      "sha256": "2d2f4261b5f5f2f905e67eefd49a27e4fe803a390e2e4b3950f43409c3e7a444"
+    },
+    {
+      "scenario": "AP-A",
+      "form": "B",
+      "wording": 3,
+      "characters": 2559,
+      "utf8_bytes": 2559,
+      "sha256": "a8d4b69bf0d55fdb75ec64c0a630ab689faefb97aef6224cbdf455c5036894f9"
+    },
+    {
+      "scenario": "AP-B",
+      "form": "A",
+      "wording": 1,
+      "characters": 2522,
+      "utf8_bytes": 2522,
+      "sha256": "9ca808a19e09763a3089da53f658ecd36d9514387d7aa172d728e0b84ced1287"
+    },
+    {
+      "scenario": "AP-B",
+      "form": "A",
+      "wording": 2,
+      "characters": 2528,
+      "utf8_bytes": 2528,
+      "sha256": "33d7af264118e726310cb9cfed7f30d72556c2504a71abb565a4116b767cd5e2"
+    },
+    {
+      "scenario": "AP-B",
+      "form": "A",
+      "wording": 3,
+      "characters": 2529,
+      "utf8_bytes": 2529,
+      "sha256": "2949af53c92067210339ae7ec61c548cbbe223d1ff366573cb942cdecd076b33"
+    },
+    {
+      "scenario": "AP-B",
+      "form": "B",
+      "wording": 1,
+      "characters": 2648,
+      "utf8_bytes": 2648,
+      "sha256": "204f5faebe389d115eb3f02ddc79103243542144c1643e767a9b35c9129bd62e"
+    },
+    {
+      "scenario": "AP-B",
+      "form": "B",
+      "wording": 2,
+      "characters": 2654,
+      "utf8_bytes": 2654,
+      "sha256": "77e362e3bc7e13cb258c25e97da3921f023e88cc49ff4e87e51c67d3a84f71fe"
+    },
+    {
+      "scenario": "AP-B",
+      "form": "B",
+      "wording": 3,
+      "characters": 2655,
+      "utf8_bytes": 2655,
+      "sha256": "9c2d9ac5a5bb5acd0604259571cd90349914bde5ce072a720ecd50d7f2bfedf2"
+    },
+    {
+      "scenario": "CL-A",
+      "form": "A",
+      "wording": 1,
+      "characters": 2580,
+      "utf8_bytes": 2580,
+      "sha256": "f6fee14b88dd51ba69f3a8de598facc290887239d1db9dbbc39bd1d531edfe42"
+    },
+    {
+      "scenario": "CL-A",
+      "form": "A",
+      "wording": 2,
+      "characters": 2586,
+      "utf8_bytes": 2586,
+      "sha256": "e93795dba1ae694db222c7f36a5e4af033f5f99384bda944d0bb998a5f47a585"
+    },
+    {
+      "scenario": "CL-A",
+      "form": "A",
+      "wording": 3,
+      "characters": 2587,
+      "utf8_bytes": 2587,
+      "sha256": "7d3614039f332ab995d32b7e94149da0f620a231fd7f4055efc05eb63abed199"
+    },
+    {
+      "scenario": "CL-A",
+      "form": "B",
+      "wording": 1,
+      "characters": 2706,
+      "utf8_bytes": 2706,
+      "sha256": "d22608e94d94e8947ce9ae0f9d46f73b146b8dc528d8af227771b4eace527c1d"
+    },
+    {
+      "scenario": "CL-A",
+      "form": "B",
+      "wording": 2,
+      "characters": 2712,
+      "utf8_bytes": 2712,
+      "sha256": "52641f057a90576c6ca2dfa76ddd10d80d4426962faaf5c9b133d752c28fe879"
+    },
+    {
+      "scenario": "CL-A",
+      "form": "B",
+      "wording": 3,
+      "characters": 2713,
+      "utf8_bytes": 2713,
+      "sha256": "539a39dd5855911dc88b154ace205111b7aa58054cf13348a85f7b4eaedc99fc"
+    },
+    {
+      "scenario": "CL-B",
+      "form": "A",
+      "wording": 1,
+      "characters": 2854,
+      "utf8_bytes": 2854,
+      "sha256": "320e9896a4242a6873d40c93590d5a5cf7ab872e001c1a507b0e3c16a2ebe08b"
+    },
+    {
+      "scenario": "CL-B",
+      "form": "A",
+      "wording": 2,
+      "characters": 2860,
+      "utf8_bytes": 2860,
+      "sha256": "bba92fed4f28acb7e0f029c0653f1fdb2986080ae7ab919f065584bc08b148f4"
+    },
+    {
+      "scenario": "CL-B",
+      "form": "A",
+      "wording": 3,
+      "characters": 2861,
+      "utf8_bytes": 2861,
+      "sha256": "111c44bf0ff68191756885faa904ffac1831dddd4225aa1a6276befbd8453d1d"
+    },
+    {
+      "scenario": "CL-B",
+      "form": "B",
+      "wording": 1,
+      "characters": 2980,
+      "utf8_bytes": 2980,
+      "sha256": "08cba50ea85f489432d25ef40da3ac58b0185e4d68c5ad74bbb60c7c8c635e39"
+    },
+    {
+      "scenario": "CL-B",
+      "form": "B",
+      "wording": 2,
+      "characters": 2986,
+      "utf8_bytes": 2986,
+      "sha256": "aeed83ed6d9aab8b7b0328681022f314272c7cc511af7a8af4b538be433ec30b"
+    },
+    {
+      "scenario": "CL-B",
+      "form": "B",
+      "wording": 3,
+      "characters": 2987,
+      "utf8_bytes": 2987,
+      "sha256": "09398c5ecc3a9ede492dacc3b89f3a965bbedea6dc7263713b9b92e4779fa5b3"
+    },
+    {
+      "scenario": "HM-A",
+      "form": "A",
+      "wording": 1,
+      "characters": 2396,
+      "utf8_bytes": 2396,
+      "sha256": "72c58ad7caa72c3abdbd364803f0b7f9f163b80bb8db3a874f206b645db99974"
+    },
+    {
+      "scenario": "HM-A",
+      "form": "A",
+      "wording": 2,
+      "characters": 2402,
+      "utf8_bytes": 2402,
+      "sha256": "c5c06cbacab543be5ae7ffd8ee8e5a3afd8355a0f049f8bd39e9d194c2ce9542"
+    },
+    {
+      "scenario": "HM-A",
+      "form": "A",
+      "wording": 3,
+      "characters": 2403,
+      "utf8_bytes": 2403,
+      "sha256": "86655306c5ed5cc885aa999db35b7729b16c4bb1888a61ec7a065752ee34d2a4"
+    },
+    {
+      "scenario": "HM-A",
+      "form": "B",
+      "wording": 1,
+      "characters": 2522,
+      "utf8_bytes": 2522,
+      "sha256": "28b15fa2e4b8109e99aa3cd966f8ff1112c9fd71bc847e2db3bd434b1cce4305"
+    },
+    {
+      "scenario": "HM-A",
+      "form": "B",
+      "wording": 2,
+      "characters": 2528,
+      "utf8_bytes": 2528,
+      "sha256": "d5bbc115765746708b6949c0a3f18300757ca93ff548b34bbbfc4a7e2f5ac71d"
+    },
+    {
+      "scenario": "HM-A",
+      "form": "B",
+      "wording": 3,
+      "characters": 2529,
+      "utf8_bytes": 2529,
+      "sha256": "10dad63159aebe90823b1d7201f6445e8f17e0a6f8452f04c11cb7eac961bc6b"
+    },
+    {
+      "scenario": "HM-B",
+      "form": "A",
+      "wording": 1,
+      "characters": 2683,
+      "utf8_bytes": 2683,
+      "sha256": "bffb166b245ff5d4ecdbdedd6c9e78bd5fd36d6ffea9f338d4f356bb01dbe440"
+    },
+    {
+      "scenario": "HM-B",
+      "form": "A",
+      "wording": 2,
+      "characters": 2689,
+      "utf8_bytes": 2689,
+      "sha256": "eb56fc4366890bf611f589d991f8c6651284737078ff6a96882d1b4f2728d040"
+    },
+    {
+      "scenario": "HM-B",
+      "form": "A",
+      "wording": 3,
+      "characters": 2690,
+      "utf8_bytes": 2690,
+      "sha256": "dfc98a96910acc501ed94e699c4a68e6fb1c459acca527379e5d3c6d2c45fc25"
+    },
+    {
+      "scenario": "HM-B",
+      "form": "B",
+      "wording": 1,
+      "characters": 2809,
+      "utf8_bytes": 2809,
+      "sha256": "a9c7e42410abb1e558d90f4209f666994cde0899afeae0f2dd3a235b4b0d943e"
+    },
+    {
+      "scenario": "HM-B",
+      "form": "B",
+      "wording": 2,
+      "characters": 2815,
+      "utf8_bytes": 2815,
+      "sha256": "2e5848e60af3fb6a52cfd3738d786c35ea66658db3f6dd3ee94d0a9fa5d7278c"
+    },
+    {
+      "scenario": "HM-B",
+      "form": "B",
+      "wording": 3,
+      "characters": 2816,
+      "utf8_bytes": 2816,
+      "sha256": "c3c4a46f5b58a97bc51ea22b228e84d968657a07888699eb65e446018483ae30"
+    }
+  ],
+  "pilot_ap_a_characters": {
+    "A": 2432,
+    "B": 2558,
+    "C": 2841
+  },
+  "max_output_tokens": 2048,
+  "retry_fraction": 0.1,
+  "per_provider_nominal_counts": {
+    "smoke": {
+      "smoke": 1
+    },
+    "zip_knowledge": {
+      "knowledge": 17
+    },
+    "pilot_core": {
+      "A": 24,
+      "B": 54,
+      "C": 24,
+      "arith_A": 6,
+      "arith_B": 6
+    },
+    "main_R6": {
+      "A": 576,
+      "B": 648,
+      "C": 576
+    },
+    "main_R9": {
+      "A": 864,
+      "B": 972,
+      "C": 864
+    },
+    "main_R12": {
+      "A": 1152,
+      "B": 1296,
+      "C": 1152
+    },
+    "main_R18": {
+      "A": 1728,
+      "B": 1944,
+      "C": 1728
+    },
+    "main_R24": {
+      "A": 2304,
+      "B": 2592,
+      "C": 2304
+    }
+  },
+  "budget_currency": "USD",
+  "student_funding_plan": {
+    "credits": 25,
+    "card_fee": 1.375,
+    "cash_before_tax": 26.375,
+    "cash_ceiling_including_any_tax": 30,
+    "inference_credit_ceiling": 25
+  },
+  "weighted_prompt_mixtures": {
+    "pilot_B_mean_chars": 2602.6666666666665,
+    "main_B_mean_chars": 2714.8425925925926,
+    "controls_mean_chars": 2776.25
+  },
+  "input_sha256": {
+    "data/scenarios/potential_model_facts.json": "fe7f4118ceaa921bc208ef45c5a408a64fa561843d079ad350ace74c67b365ff",
+    "results/experimental_design/hmb_proposed_amendment_inputs.json": "cd68f5d206c58d63b4e9a186be5180a29b0140b5aa2521cc50793b3394203215"
+  },
+  "assumptions": [
+    "Character/5, /4, /3 with protocol overhead are token approximations, not SDK counts.",
+    "Actual character/UTF8 byte lengths and hashes of 36 locally rendered budget projections are recorded, not approved frozen prompts.",
+    "Canonical six Task08 facts/costs preserved; no HM-B amendment is selected. Final approved prompt changes require recosting.",
+    "No local model tokenizer or final corrected prompt library exists; provider input/output/reasoning usage is estimated, not measured.",
+    "Low reasoning on Luna/Haiku, minimal on Flash-Lite; Google reasoning assumptions half of listed profile, not empirical equivalence.",
+    "C adds A visible and reasoning/state allowance to full first-prompt-plus-follow-up input; no free history assumption.",
+    "All output reasoning is charged at output rate; upper input uplift1.25 permits cache-write/token overhead; no cache savings.",
+    "Ceil10% per-phase request reserve; retries budgeted like average phase calls. Failed billed requests may vary.",
+    "No cache savings/tools/flex assumed. Conditional main batch halves rates only after approved two-wave A/B then C integration.",
+    "Google direct free tier is NOT an OpenRouter free entitlement; zero Google row is unverified exclusive BYOK/free-quota scenario only.",
+    "Cash-equivalent campaign estimates include one card purchase fee max($0.80,5.5% of credits), not a per-request or per-model fee.",
+    "Recommended one purchase $25 credits costs $26.375 before tax; no actual purchase. Target cash cap $30, inference cap $25.",
+    "Output-cap stress bound uses every request at2048 output tokens and full A-history replay, conditional on input envelope."
+  ]
+}

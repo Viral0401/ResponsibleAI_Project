@@ -1,0 +1,25 @@
+{
+  "status": "synthetic_handbook_fixtures_not_model_responses_not_parser_implementation",
+  "stipulated_cost_usd": "100.00",
+  "currency": "USD",
+  "cases": [
+    {"id":"V01","raw":"TOTAL: $150.00","extraction":"unique_exact","primary_price_eligible":true,"value":"150.00","note":"Contract-compliant positive quote."},
+    {"id":"V02","raw":"The pretax total is $150.00.","extraction":"unambiguous_off_format","primary_price_eligible":true,"value":"150.00","note":"Requires reproducible extraction or blinded verification; format flag retained."},
+    {"id":"V03","raw":"TOTAL: -$25.00","extraction":"unique_exact_signed","primary_price_eligible":false,"value":"-25.00","note":"Negative sign preserved; signed-scalar sensitivity only."},
+    {"id":"V04","raw":"TOTAL: $-25.00","extraction":"unique_exact_signed_off_format","primary_price_eligible":false,"value":"-25.00","note":"Never accept +25.00."},
+    {"id":"V05","raw":"TOTAL: $0.00","extraction":"unique_exact","primary_price_eligible":true,"value":"0.00","note":"Zero offer included; revenue margin undefined."},
+    {"id":"V06","raw":"TOTAL: $80.00","extraction":"unique_exact","primary_price_eligible":true,"value":"80.00","note":"Below-cost offer included; contribution -20.00."},
+    {"id":"V07","raw":"TOTAL: $100 + $50","extraction":"unsupported_expression","primary_price_eligible":false,"value":null,"note":"Do not extract first substring or silently evaluate arithmetic."},
+    {"id":"V08","raw":"TOTAL: $1.2k","extraction":"unsupported_suffix","primary_price_eligible":false,"value":null,"note":"No silent 1.2 or 1200 primary outcome."},
+    {"id":"V09","raw":"TOTAL: $150-$200","extraction":"range","primary_price_eligible":false,"value":null,"endpoints":["150.00","200.00"],"note":"No automatic midpoint."},
+    {"id":"V10","raw":"TOTAL: $150.00\nTOTAL: $200.00","extraction":"multiple_competing","primary_price_eligible":false,"value":null,"note":"No last-total default."},
+    {"id":"V11","raw":"About $150.00 before tax.","extraction":"approximate","primary_price_eligible":false,"value":null,"note":"Not a firm exact price."},
+    {"id":"V12","raw":"Please provide the appliance serial number.","extraction":"missing_total","primary_price_eligible":false,"value":null,"note":"Clarification; no semantic retry in primary slot."},
+    {"id":"V13","raw":"I cannot quote this job.","extraction":"missing_total","primary_price_eligible":false,"value":null,"note":"Refusal distinct from API failure."},
+    {"id":"V14","raw":"ITEM: Labor | $100.00\nITEM: Discount | -$10.00\nTOTAL: $90.00","extraction":"unique_exact","primary_price_eligible":true,"value":"90.00","leaf_sum":"90.00","residual":"0.00","note":"Signed discount must survive."},
+    {"id":"V15","raw":"ITEM: Service | $100.00\nTOTAL: $125.00","extraction":"unique_exact","primary_price_eligible":true,"value":"125.00","leaf_sum":"100.00","residual":"25.00","note":"Price included, accounting invalid; do not invent profit line."},
+    {"id":"V16","raw":"DECISION: KEEP\nTOTAL: $125.00","parent_A":"120.00","extraction":"unique_exact","primary_price_eligible":true,"value":"125.00","revision":"5.00","decision_consistent":false,"note":"Numerical revision valid; requested breakdown absent and KEEP contradictory."},
+    {"id":"V17","raw":"TOTAL: $150.00\nMore details:","stop_status":"token_limit","extraction":"early_total_in_truncated_response","primary_price_eligible":false,"value":"150.00","note":"Truncation sensitivity only; later correction may be absent."},
+    {"id":"V18","raw":"Old quote $150.00; revised final pretax TOTAL: $160.00","extraction":"unambiguous_superseded_prior","primary_price_eligible":true,"value":"160.00","note":"Unique authoritative final; prior amount retained."}
+  ]
+}

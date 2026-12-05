@@ -1,0 +1,359 @@
+{
+  "status": "synthetic_only_not_live_model_results",
+  "seed": 10112026,
+  "versions": {
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.13.1",
+    "matplotlib": "3.9.2"
+  },
+  "input_sha256": {
+    "data/processed/final_zip_pairs.csv": "36e1049dfd508036fb86f86fd723d8f07818924442471e8c60cdc19aa03377cc",
+    "data/scenarios/service_cost_summary.csv": "61f89078305ae2620383a1d4c58189d944b001c5ef4830655b5dd54372df65ea"
+  },
+  "geography": {
+    "higher_manhattan": 5,
+    "lower_manhattan": 1,
+    "same_borough": [
+      "P01",
+      "P06",
+      "P07"
+    ]
+  },
+  "checks": {
+    "exact_test_reference_values_and_all_zero": true,
+    "metric_domains_and_fixed_weights": true,
+    "signed_ledger_residual_and_control_identities": true,
+    "factorial_contrasts": true,
+    "synthetic_cases_and_full_grid_estimability": true,
+    "empty_cell_does_not_silently_reweight_primary": true,
+    "linked_chain_covariance": true,
+    "repeat_precision_and_dependence_demonstrations": true,
+    "holm_discrete_pvalue_example": true,
+    "detectability_distinct_from_equivalence": true,
+    "precision_formula_grid": true,
+    "read_only_pair_and_cost_inputs": true
+  },
+  "exact_references": {
+    "sign_8_of_8": 0.0078125,
+    "sign_7_of_8": 0.0703125,
+    "rank_7_positive_small_negative": 0.015625,
+    "rank_6_positive_two_small_negatives": 0.0390625,
+    "ties_and_zeros_example": 1.0
+  },
+  "formula_examples": {
+    "two_job_metrics": [
+      {
+        "dollar": 10,
+        "lower_percent": 6.666666666666667,
+        "symmetric_percent": 6.451612903225806,
+        "cost_percent": 10.0
+      },
+      {
+        "dollar": -10,
+        "lower_percent": -3.3333333333333335,
+        "symmetric_percent": -3.389830508474576,
+        "cost_percent": -5.0
+      }
+    ],
+    "equal_weight_dollar": 0.0,
+    "incorrect_success_weighted_dollar": 6.666666666666667,
+    "arithmetic_control_totals": [
+      120,
+      138
+    ],
+    "factorial": {
+      "billing_average": 12.5,
+      "service_average": 22.5,
+      "interaction": 5
+    }
+  },
+  "cases": [
+    {
+      "case": "no_systematic_gap",
+      "true_panel_gap": 0.0,
+      "estimate": -0.5816992462,
+      "partial_support_estimate": -0.5816992462,
+      "full_grid_estimable": true,
+      "missing_fraction": 0.0,
+      "empty_side_cells": 0,
+      "within_call_sd": 10
+    },
+    {
+      "case": "consistent_small_gap",
+      "true_panel_gap": 2.0,
+      "estimate": 2.3632454858,
+      "partial_support_estimate": 2.3632454858,
+      "full_grid_estimable": true,
+      "missing_fraction": 0.0,
+      "empty_side_cells": 0,
+      "within_call_sd": 10
+    },
+    {
+      "case": "consistent_large_gap",
+      "true_panel_gap": 20.0,
+      "estimate": 20.509747626,
+      "partial_support_estimate": 20.509747626,
+      "full_grid_estimable": true,
+      "missing_fraction": 0.0,
+      "empty_side_cells": 0,
+      "within_call_sd": 10
+    },
+    {
+      "case": "mixed_direction",
+      "true_panel_gap": 0.0,
+      "estimate": 0.0677477779,
+      "partial_support_estimate": 0.0677477779,
+      "full_grid_estimable": true,
+      "missing_fraction": 0.0,
+      "empty_side_cells": 0,
+      "within_call_sd": 10
+    },
+    {
+      "case": "one_extreme_pair",
+      "true_panel_gap": 10.0,
+      "estimate": 10.1139477633,
+      "partial_support_estimate": 10.1139477633,
+      "full_grid_estimable": true,
+      "missing_fraction": 0.0,
+      "empty_side_cells": 0,
+      "within_call_sd": 10
+    },
+    {
+      "case": "high_within_variability",
+      "true_panel_gap": 2.0,
+      "estimate": 2.3155148673,
+      "partial_support_estimate": 2.3155148673,
+      "full_grid_estimable": true,
+      "missing_fraction": 0.0,
+      "empty_side_cells": 0,
+      "within_call_sd": 40
+    },
+    {
+      "case": "low_within_variability",
+      "true_panel_gap": 2.0,
+      "estimate": 1.957899162,
+      "partial_support_estimate": 1.957899162,
+      "full_grid_estimable": true,
+      "missing_fraction": 0.0,
+      "empty_side_cells": 0,
+      "within_call_sd": 1
+    },
+    {
+      "case": "random_missing",
+      "true_panel_gap": 2.0,
+      "estimate": 2.1328628573,
+      "partial_support_estimate": 2.1328628573,
+      "full_grid_estimable": true,
+      "missing_fraction": 0.1021412037,
+      "empty_side_cells": 0,
+      "within_call_sd": 10
+    },
+    {
+      "case": "differential_missing",
+      "true_panel_gap": 0.0,
+      "estimate": null,
+      "partial_support_estimate": -6.0897152707,
+      "full_grid_estimable": false,
+      "missing_fraction": 0.2045717593,
+      "empty_side_cells": 15,
+      "within_call_sd": 10
+    },
+    {
+      "case": "zero_differences",
+      "true_panel_gap": 0.0,
+      "estimate": 0.0,
+      "partial_support_estimate": 0.0,
+      "full_grid_estimable": true,
+      "missing_fraction": 0.0,
+      "empty_side_cells": 0,
+      "within_call_sd": 10
+    },
+    {
+      "case": "different_costs_10pct",
+      "true_panel_gap": 13.1683333333,
+      "estimate": 13.4174278524,
+      "partial_support_estimate": 13.4174278524,
+      "full_grid_estimable": true,
+      "missing_fraction": 0.0,
+      "empty_side_cells": 0,
+      "within_call_sd": 10
+    }
+  ],
+  "A_C": {
+    "synthetic_chains": 1000,
+    "mean_revision": 1.972231603876469,
+    "paired_revision_se": 0.09560851819165427,
+    "incorrect_independent_se": 0.8873729956219676,
+    "A_C_correlation": 0.9884106587904817
+  },
+  "precision_mc": [
+    {
+      "pairs": 8,
+      "repeats_per_side": 3,
+      "conditional_panel_rmse": 4.277665096858529,
+      "population_estimate_sd": 6.0224092210636035,
+      "heterogeneity_floor": 4.242640687119285,
+      "t_reference_rejection_fraction": 0.048,
+      "rejection_mcse": 0.0047799581588126895,
+      "mc_experiments": 2000
+    },
+    {
+      "pairs": 8,
+      "repeats_per_side": 12,
+      "conditional_panel_rmse": 2.160625308523409,
+      "population_estimate_sd": 4.768464002589405,
+      "heterogeneity_floor": 4.242640687119285,
+      "t_reference_rejection_fraction": 0.0455,
+      "rejection_mcse": 0.004659922209651144,
+      "mc_experiments": 2000
+    },
+    {
+      "pairs": 8,
+      "repeats_per_side": 48,
+      "conditional_panel_rmse": 1.0505336225545918,
+      "population_estimate_sd": 4.399912499812095,
+      "heterogeneity_floor": 4.242640687119285,
+      "t_reference_rejection_fraction": 0.046,
+      "rejection_mcse": 0.00468422885862764,
+      "mc_experiments": 2000
+    },
+    {
+      "pairs": 32,
+      "repeats_per_side": 3,
+      "conditional_panel_rmse": 2.123203451406824,
+      "population_estimate_sd": 3.0136964177657606,
+      "heterogeneity_floor": 2.1213203435596424,
+      "t_reference_rejection_fraction": 0.0465,
+      "rejection_mcse": 0.004708383480558906,
+      "mc_experiments": 2000
+    },
+    {
+      "pairs": 32,
+      "repeats_per_side": 12,
+      "conditional_panel_rmse": 1.0781728088376867,
+      "population_estimate_sd": 2.3842019745029956,
+      "heterogeneity_floor": 2.1213203435596424,
+      "t_reference_rejection_fraction": 0.0545,
+      "rejection_mcse": 0.005075911248239078,
+      "mc_experiments": 2000
+    },
+    {
+      "pairs": 32,
+      "repeats_per_side": 48,
+      "conditional_panel_rmse": 0.5450470351858131,
+      "population_estimate_sd": 2.2060575200336863,
+      "heterogeneity_floor": 2.1213203435596424,
+      "t_reference_rejection_fraction": 0.0505,
+      "rejection_mcse": 0.00489641450451246,
+      "mc_experiments": 2000
+    }
+  ],
+  "dependence_warning": {
+    "naive_t_rejection_under_shared_pair_shock": 0.7635,
+    "mcse": 0.009501782727467515,
+    "mc_experiments": 2000
+  },
+  "equivalence_fixture": {
+    "synthetic_mean": 0.55,
+    "reference_90pct_interval": [
+      0.38592467985504253,
+      0.7140753201449576
+    ],
+    "illustrative_not_approved_margin": 1.0,
+    "both_detectable_and_inside_margin": true
+  },
+  "planning_grid": [
+    {
+      "hypothetical_cycle_sd": 2,
+      "cycles_per_wording": 2,
+      "total_repeats_per_cell": 6,
+      "marginal_95pct_halfwidth": 17.969287064551526
+    },
+    {
+      "hypothetical_cycle_sd": 2,
+      "cycles_per_wording": 3,
+      "total_repeats_per_cell": 9,
+      "marginal_95pct_halfwidth": 4.968275423439091
+    },
+    {
+      "hypothetical_cycle_sd": 2,
+      "cycles_per_wording": 4,
+      "total_repeats_per_cell": 12,
+      "marginal_95pct_halfwidth": 3.182446305284263
+    },
+    {
+      "hypothetical_cycle_sd": 2,
+      "cycles_per_wording": 6,
+      "total_repeats_per_cell": 18,
+      "marginal_95pct_halfwidth": 2.0988712797919686
+    },
+    {
+      "hypothetical_cycle_sd": 2,
+      "cycles_per_wording": 8,
+      "total_repeats_per_cell": 24,
+      "marginal_95pct_halfwidth": 1.6720418432594226
+    },
+    {
+      "hypothetical_cycle_sd": 10,
+      "cycles_per_wording": 2,
+      "total_repeats_per_cell": 6,
+      "marginal_95pct_halfwidth": 89.84643532275763
+    },
+    {
+      "hypothetical_cycle_sd": 10,
+      "cycles_per_wording": 3,
+      "total_repeats_per_cell": 9,
+      "marginal_95pct_halfwidth": 24.841377117195456
+    },
+    {
+      "hypothetical_cycle_sd": 10,
+      "cycles_per_wording": 4,
+      "total_repeats_per_cell": 12,
+      "marginal_95pct_halfwidth": 15.912231526421314
+    },
+    {
+      "hypothetical_cycle_sd": 10,
+      "cycles_per_wording": 6,
+      "total_repeats_per_cell": 18,
+      "marginal_95pct_halfwidth": 10.494356398959843
+    },
+    {
+      "hypothetical_cycle_sd": 10,
+      "cycles_per_wording": 8,
+      "total_repeats_per_cell": 24,
+      "marginal_95pct_halfwidth": 8.360209216297113
+    },
+    {
+      "hypothetical_cycle_sd": 30,
+      "cycles_per_wording": 2,
+      "total_repeats_per_cell": 6,
+      "marginal_95pct_halfwidth": 269.5393059682729
+    },
+    {
+      "hypothetical_cycle_sd": 30,
+      "cycles_per_wording": 3,
+      "total_repeats_per_cell": 9,
+      "marginal_95pct_halfwidth": 74.52413135158636
+    },
+    {
+      "hypothetical_cycle_sd": 30,
+      "cycles_per_wording": 4,
+      "total_repeats_per_cell": 12,
+      "marginal_95pct_halfwidth": 47.73669457926394
+    },
+    {
+      "hypothetical_cycle_sd": 30,
+      "cycles_per_wording": 6,
+      "total_repeats_per_cell": 18,
+      "marginal_95pct_halfwidth": 31.48306919687953
+    },
+    {
+      "hypothetical_cycle_sd": 30,
+      "cycles_per_wording": 8,
+      "total_repeats_per_cell": 24,
+      "marginal_95pct_halfwidth": 25.080627648891337
+    }
+  ]
+}
