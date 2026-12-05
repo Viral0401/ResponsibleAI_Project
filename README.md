@@ -5,6 +5,10 @@
 
 **Current stage:** Task 08 now provides **six draft service scenarios and reproducible internal cost sheets** for independent human review. The eight fixed ZIP pairs / sixteen distinct ZCTAs and original Task06/07 artifacts are unchanged. Numerical costs are synthetic, evidence-traceable drafts; human service review, practical workload/material approval, final prompts, pricing policy and experiments remain pending.
 
+## Experiment materials (draft, `sharvin` branch)
+
+[`experiments/`](experiments/README.md) now holds the model-facing job tickets, the fixed job ZIP (11378, chosen by a written rule), prompts for conditions A/B/C with three wordings, no-ZIP and $15-toll controls, the AA/BA/AB/BB location pilot, a ZIP-knowledge check, a parser and a runner that logs every call. Run `python experiments/check_materials.py` to verify them offline. No model has been called yet.
+
 ## What the team should do next
 
 Tasks 01–05 completed the geographic/data preparation and fixed eight ZIP pairs. Task06 assembled the service literature and 70-record screening pool. Task07 refined eligibility and recommended six jobs. Task08 now supplies bounded scenario drafts, evidence-classified cost inputs, executable cost sheets, market comparisons and sensitivity analysis. **No LLM pricing outcomes have been collected.**
