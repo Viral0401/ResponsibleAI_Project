@@ -25,7 +25,7 @@ python experiments/run.py --plan main
 ```
 
 Each run appends one JSON line per API call to `experiments/results/<plan>.jsonl`.
-Re-running resumes where it stopped. `--mock` runs offline with fake prices.
+Re-running resumes where it stopped (a missing C follow-up is re-sent on its own). `--mock` runs offline with fake prices.
 
 ## Decisions in this draft (team to confirm)
 

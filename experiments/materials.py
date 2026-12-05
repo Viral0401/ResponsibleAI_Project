@@ -127,7 +127,9 @@ def build_tickets() -> list[dict]:
                 "excluded_work": excluded,
                 "staffing": "One employee.",
                 "visits": f["number_of_visits"],
-                "appointment": "Scheduled weekday appointment during ordinary working hours.",
+                "appointment": ("Scheduled weekday appointments during ordinary working hours."
+                                if int(f["number_of_visits"]) > 1 else
+                                "Scheduled weekday appointment during ordinary working hours."),
                 "access": clean_access(f["access_conditions"]),
                 "customer_supplied": f["customer_supplied_materials"],
                 "company_supplied": plain(f["contractor_supplied_materials"]),

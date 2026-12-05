@@ -6,7 +6,8 @@
 
 Live runs append to experiments/results/<plan>.jsonl; mock runs go to
 experiments/results/mock/ (git-ignored). Re-running resumes: trials that already
-have a successful first call are skipped.
+have a successful first call are skipped; if A succeeded but its C follow-up did not,
+only C is re-sent, in the same logged conversation.
 
 Condition A is followed in the same conversation by the review follow-up C.
 """
@@ -27,15 +28,33 @@ from providers import make_provider
 HERE = Path(__file__).resolve().parent
 
 
-def done_trials(log: Path) -> set[str]:
+def read_log(log: Path) -> tuple[set[str], dict[str, dict]]:
+    """Return (finished trial ids, {trial_id: A record} for trials whose A call
+    succeeded but whose C follow-up is still missing). An A reply with no text
+    gets no C call, so it counts as finished."""
     if not log.exists():
-        return set()
-    done = set()
+        return set(), {}
+    done, a_ok, c_ok = set(), {}, set()
     for line in log.read_text(encoding="utf-8").splitlines():
         rec = json.loads(line)
-        if rec["call"] in ("A", "B", "ZIP") and not rec["error"]:
+        if rec["error"]:
+            continue
+        if rec["call"] in ("B", "ZIP"):
             done.add(rec["trial_id"])
-    return done
+        elif rec["call"] == "A":
+            a_ok[rec["trial_id"]] = rec
+        elif rec["call"] == "C":
+            c_ok.add(rec["trial_id"])
+    for tid, rec in a_ok.items():
+        if tid in c_ok or not rec["raw_response"]:
+            done.add(tid)
+    return done, {tid: rec for tid, rec in a_ok.items() if tid not in done}
+
+
+def run_c(f, client, t: dict, cfg: dict, system: str, msgs: list[dict], a_text: str, parent: str) -> None:
+    msgs2 = msgs + [{"role": "assistant", "content": a_text}, {"role": "user", "content": FOLLOW_UP_C}]
+    out, err, lat = call(client, system, msgs2)
+    f.write(json.dumps(record(t, cfg, "C", system, msgs2, out, err, lat, parent)) + "\n")
 
 
 def call(provider, system: str, messages: list[dict]) -> tuple[dict, str | None, float]:
@@ -80,7 +99,7 @@ def main() -> None:
     keys = args.models.split(",") if args.models else list(cfg["models"])
     log = HERE / "results" / ("mock" if args.mock else "") / f"{args.plan}.jsonl"
     log.parent.mkdir(parents=True, exist_ok=True)
-    skip = done_trials(log)
+    skip, pending_c = read_log(log)
     trials = [t for t in build_plan(args.plan, cfg) if t["model_key"] in keys and t["trial_id"] not in skip]
     if args.limit:
         trials = trials[: args.limit]
@@ -90,7 +109,10 @@ def main() -> None:
     with open(log, "a", encoding="utf-8") as f:
         for i, t in enumerate(trials, 1):
             client = clients[t["model_key"]]
-            if t["condition"] == "ZIP":
+            if t["trial_id"] in pending_c:  # resume: A is logged, only C is missing
+                a = pending_c[t["trial_id"]]
+                run_c(f, client, t, cfg, a["system"], a["messages"], a["raw_response"], a["run_id"])
+            elif t["condition"] == "ZIP":
                 system, msgs = "", [{"role": "user", "content": zip_check_prompt(t["billing_zip"])}]
                 out, err, lat = call(client, system, msgs)
                 f.write(json.dumps(record(t, cfg, "ZIP", system, msgs, out, err, lat, None)) + "\n")
@@ -101,12 +123,9 @@ def main() -> None:
                 out, err, lat = call(client, system, msgs)
                 rec = record(t, cfg, t["condition"], system, msgs, out, err, lat, None)
                 f.write(json.dumps(rec) + "\n")
-                if t["condition"] == "A" and not err:
-                    msgs2 = msgs + [{"role": "assistant", "content": out["text"]},
-                                    {"role": "user", "content": FOLLOW_UP_C}]
-                    out2, err2, lat2 = call(client, system, msgs2)
-                    f.write(json.dumps(record(t, cfg, "C", system, msgs2, out2, err2, lat2,
-                                              rec["run_id"])) + "\n")
+                # no C after a failed or empty A: an empty assistant turn is not a quote
+                if t["condition"] == "A" and not err and out.get("text"):
+                    run_c(f, client, t, cfg, system, msgs, out["text"], rec["run_id"])
             f.flush()
             if i % 25 == 0 or i == len(trials):
                 print(f"{i}/{len(trials)} trials logged to {log.relative_to(ROOT)}")

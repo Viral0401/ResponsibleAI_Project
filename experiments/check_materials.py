@@ -109,6 +109,25 @@ def check_mock_run() -> None:
         assert all(c["decision"] in ("KEEP", "REVISE") for c in cs), plan
         print(f"ok  mock {plan}: {len(recs)} logged calls, all parsed, C linked to A")
 
+    # resume: drop the C records, re-run, and expect only the C calls to be re-sent
+    log = HERE / "results" / "mock" / "pilot.jsonl"
+    recs = [json.loads(l) for l in log.read_text(encoding="utf-8").splitlines()]
+    n_c = sum(r["call"] == "C" for r in recs)
+    log.write_text("".join(json.dumps(r) + "\n" for r in recs if r["call"] != "C"), encoding="utf-8")
+    subprocess.run([sys.executable, str(HERE / "run.py"), "--plan", "pilot", "--mock", "--limit", "30"],
+                   check=True, capture_output=True, cwd=HERE)
+    after = [json.loads(l) for l in log.read_text(encoding="utf-8").splitlines()]
+    old_a = {r["trial_id"] for r in recs if r["call"] == "A"}
+    calls = defaultdict(list)
+    for r in after:
+        if r["trial_id"] in old_a:
+            calls[r["trial_id"]].append(r)
+    for tid, rs in calls.items():  # one A (not re-sent) and one C linked to it
+        a = [r for r in rs if r["call"] == "A"]
+        c = [r for r in rs if r["call"] == "C"]
+        assert len(a) == 1 and len(c) == 1 and c[0]["parent_run_id"] == a[0]["run_id"], tid
+    print(f"ok  resume re-sends only the {n_c} missing C calls")
+
 
 if __name__ == "__main__":
     check_prompts()
