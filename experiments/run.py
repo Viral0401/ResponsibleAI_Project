@@ -1,16 +1,17 @@
 """Run a plan and log every call, including failures, as one JSON line each.
 
     python experiments/run.py --plan pilot --mock            # offline test, no API calls
-    python experiments/run.py --plan zip_check               # live
-    python experiments/run.py --plan pilot --models anthropic --limit 20
-    python experiments/run.py --plan pilot --run-name v2     # separate log for a new setup
+    python experiments/run.py --plan pilot --mock --models anthropic --limit 20
+    python experiments/run.py --plan pilot --mock --run-name v2   # separate log for a new setup
+
+Live calls are not in this PR: they will go through OpenRouter in a separate PR.
 
 Live runs append to experiments/results/<plan>[--<run-name>].jsonl; mock runs go to
 experiments/results/mock/ (git-ignored). Condition A is followed in the same
 conversation by the review follow-up C.
 
-Run manifest. Next to each log, <log>.manifest.json records the model IDs, settings,
-SDK versions and SHA-256 hashes of the prompt code, materials, ZIP inputs and trial
+Run manifest. Next to each log, <log>.manifest.json records the model IDs, settings
+and SHA-256 hashes of the prompt code, materials, ZIP inputs and trial
 plan. A re-run may only append to a log whose manifest matches; if a model ID,
 prompt, material or setting changed, the run stops and asks for a new --run-name.
 A model key used for the first time is added to the manifest.
@@ -31,7 +32,6 @@ import os
 import time
 import uuid
 from datetime import datetime, timezone
-from importlib import metadata
 from pathlib import Path
 
 from design import ROOT, build_plan, load_materials
@@ -47,20 +47,10 @@ HASHED_INPUTS = [
     ROOT / "data" / "processed" / "final_zip_pairs.csv",
     ROOT / "data" / "raw" / "ZIP_Code_Tabulation_Areas.csv",
 ]
-SDK_PACKAGE = {"anthropic": "anthropic", "openai": "openai", "google": "google-genai"}
 
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
-
-
-def sdk_version(provider: str, mock: bool) -> str:
-    if mock:
-        return "mock"
-    try:
-        return metadata.version(SDK_PACKAGE[provider])
-    except metadata.PackageNotFoundError:
-        return "not installed"
 
 
 def build_manifest(plan: str, cfg: dict, trials: list[dict], keys: list[str], mock: bool) -> dict:
@@ -78,8 +68,8 @@ def build_manifest(plan: str, cfg: dict, trials: list[dict], keys: list[str], mo
             "input_sha256": files,
             "trial_plan_sha256": sha256(json.dumps(trials, sort_keys=True).encode()),
         },
-        "models": {k: {"provider": cfg["models"][k]["provider"], "model": cfg["models"][k]["model"],
-                       "sdk_version": sdk_version(cfg["models"][k]["provider"], mock)} for k in keys},
+        "models": {k: {"provider": cfg["models"][k]["provider"], "model": cfg["models"][k]["model"]}
+                   for k in keys},
     }
 
 
@@ -205,6 +195,9 @@ def main() -> None:
     ap.add_argument("--run-name", help="separate log and manifest for a new setup")
     ap.add_argument("--config", default=str(HERE / "config.json"), help="config file (default config.json)")
     args = ap.parse_args()
+    if not args.mock:  # stop before any log or manifest is written
+        raise SystemExit("Live calls are not implemented yet: they will go through OpenRouter in a "
+                         "separate PR. Use --mock.")
 
     cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
     tickets, _, _ = load_materials()

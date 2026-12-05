@@ -2,7 +2,7 @@
   "seed": 20261205,
   "max_output_tokens": 16000,
   "models": {
-    "anthropic": {"provider": "anthropic", "model": "claude-opus-5-5"},
+    "anthropic": {"provider": "anthropic", "model": "SET_BEFORE_PILOT"},
     "openai": {"provider": "openai", "model": "SET_BEFORE_PILOT"},
     "google": {"provider": "google", "model": "SET_BEFORE_PILOT"}
   },
