@@ -6,6 +6,9 @@
 .codex/
 .agents/
 
+# Local assistant continuity notes
+/CODEX_CONTINUITY_README.md
+
 # Python environments, caches, and notebook checkpoints
 .venv/
 venv/
