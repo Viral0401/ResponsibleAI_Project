@@ -8,6 +8,8 @@
 
 ### Current handoff for teammates
 
+**December 4 review changes (branch `fix/audit-findings`):** the job text the model sees no longer mentions discounts or customer premiums; the customer is a consumer booking a job at their parent's apartment; the job ZIP is `11378`, picked by a written rule ([service_location.json](data/processed/service_location.json)); HM-B changed from the two-visit drywall patch (HM02) to a one-visit hinge job (HM05), recorded in [scenario_amendments.csv](data/scenarios/scenario_amendments.csv); a draft [experiment plan](docs/EXPERIMENT_PROTOCOL.md) proposes the pricing policy, conditions, pilot, analysis and the rule for freezing the plan with a tag; and a ZIP-knowledge check is in `experiments/`. See the README section "Changes from the December 4 review".
+
 **Sharing and next actions:** The current GitHub snapshot includes Tasks06–08 as reviewable research artifacts, following the previously shared Tasks01–05. Follow the [README team action sequence](README.md#what-the-team-should-do-next): independent recommendation review → practical scenario/cost review (especially HM-B) → documented approval/freeze → prompt/pricing/control design → authorized pilot and analysis plan. No new experiment or eligibility change is performed by this sharing step. The older “no commit/push” notes in task-stage findings describe their original completion state and remain historical audit records.
 
 **Task08, December 4:** The user authorized draft numerical cost construction for the six Task07 recommendations while preserving pending independent review. Read the [complete generated findings](results/scenario_costs/task08_findings.md), [new cost protocol](docs/SCENARIO_COST_CONSTRUCTION_PROTOCOL.md), [scenario CSV](data/scenarios/service_scenarios.csv), [cost summary](data/scenarios/service_cost_summary.csv), [long components](data/scenarios/service_cost_components.csv), [source inventory](data/scenarios/cost_evidence_sources.csv) and [executed notebook06](notebooks/06_service_scenario_cost_construction.ipynb). The hypothetical mobile residential employer uses category-specific 2025 metropolitan median wages (official O*NET republication after BLS workbook HTTP403), a June2026 national private-industry benefit-loading proxy, tax-exclusive stocked retail procurement, and consistent paid-travel/vehicle/support allocation per visit. All inputs are sourced A, derived B or synthetic C; full working precision, cent reconciliation and local offline reruns are documented. All prior protected files are checked against the pre-authoring 66-file snapshot.
@@ -358,9 +360,9 @@ ResponsibleAI_Project/
 │   ├── raw/                 # six preserved source datasets
 │   ├── processed/           # validation, demographics, dictionary, flags, audits
 │   └── scenarios/           # candidate/evidence CSVs; no final service draw
-├── notebooks/              # five executed notebooks
+├── notebooks/              # six executed notebooks
 ├── docs/                   # frozen ZIP protocol; proposed service method and literature
-├── experiments/            # placeholder; no pricing runner or responses yet
+├── experiments/            # customer and job-address setup, ZIP-knowledge check, API code; no pricing runs yet
 └── results/
     ├── geographic_validation/
     ├── eda/                # findings, tables, figures, execution audit
@@ -380,7 +382,7 @@ We can parallelize the preparation without waiting for the full experimental des
 |---|---|---|
 | 1. Candidate/source review | Review Task 06 catalog coverage, normalization, source quality and conditional/exclusion reasons, especially appliance evidence. | Reviewed evidence-gap list and proposed amendments; no favored-job-only evidence search. |
 | 2. Recommendation review | Apply the frozen Task 07 gates/preferences to six recommended jobs and close alternatives; independently record disagreements. Keep ZIPs fixed. | Actual team review and approval/amendment; no mandatory service draw or seed. |
-| 3. Draft cost review | Review Task08 employee compensation, sources, bounded work times, materials, paid travel, two-visit drywall workflow and support allocation. | Approve/amend the existing numerical drafts after practical review; final pricing policy remains open. |
+| 3. Draft cost review | Review Task08 employee compensation, sources, bounded work times, materials, paid travel, the HM-B change (now a one-visit hinge job) and support allocation. | Approve/amend the existing numerical drafts after practical review; final pricing policy remains open. |
 | 4. Pilot-design planning | Review billing/service ZIP estimands, independent versus same-conversation conditions, revision wording, model controls and budget dimensions. | Proposed pilot/analysis decisions; API infrastructure and experiments remain future work. |
 
 These are suggested workstreams, not assignments or authorization to start additional implementation. The current stopping point is independent review of Task07 recommendations and Task08 scenario/cost drafts. Demographic rules and ZIP selection are finalized; recommended service jobs and numerical cost sheets remain provisional. Final prompts and experiment infrastructure have not been created. Any later technical dry run should be labeled separately from empirical evidence.
