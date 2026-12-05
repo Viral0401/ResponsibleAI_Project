@@ -1,0 +1,2 @@
+amendment_id,date,experimental_slot,previous_candidate_id,new_candidate_id,reason,evidence,status
+A01,2026-12-04,HM-B,HM02,HM05,"The two-visit drywall patch assumed, without proof, that one thin coat would dry overnight and be ready to paint, and its second visit doubled travel and overhead. HM05 had already passed the Task07 checks. It is a one-visit repair with no new parts, and a source gives a typical time for it.","service_candidate_pool_revised.csv (HM05 eligible); cost_evidence_sources.csv B5",proposed_pending_team_review

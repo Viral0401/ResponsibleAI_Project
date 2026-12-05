@@ -4,5 +4,4 @@ cleaner,cleaner_price,cleaner_package,fl_oz,M2,"Tax-exclusive posted retail pric
 pads,pads_price,pads_package,pad,M3,"Tax-exclusive posted retail price proxy; stock on hand, no separate incremental shipping; not a wholesale quote."
 gloves,gloves_price,gloves_package,glove,M4,"Tax-exclusive posted retail price proxy; stock on hand, no separate incremental shipping; not a wholesale quote."
 towels,towels_price,towels_rolls * towels_sheets_roll,sheet,M5,"Tax-exclusive posted retail price proxy; stock on hand, no separate incremental shipping; not a wholesale quote."
-patch,patch_price,patch_package,patch,M6,"Tax-exclusive posted retail price proxy; stock on hand, no separate incremental shipping; not a wholesale quote."
-compound,compound_price,compound_package,fl_oz,M7,"Tax-exclusive posted retail price proxy; stock on hand, no separate incremental shipping; not a wholesale quote."
+lubricant,lubricant_price,lubricant_package,oz,M8,"Tax-exclusive posted retail price proxy; stock on hand, no separate incremental shipping; not a wholesale quote."

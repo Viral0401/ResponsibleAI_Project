@@ -5,11 +5,11 @@
   "broken_local_markdown_links": [],
   "previously_protected_files_changed": 0,
   "registry_counts": {
-    "A": 35,
-    "B": 18,
-    "C": 60
+    "A": 32,
+    "B": 16,
+    "C": 55
   },
-  "automated_notebook_checks_passed": 65,
+  "automated_notebook_checks_passed": 66,
   "independent_human_review": "pending",
-  "visual_check": "Both PNGs inspected: readable labels, units and explicit non-quote/non-CI titles."
+  "visual_check": "Both PNGs checked again after the HM-B change: labels and units are readable, and the titles say they are not quotes or confidence intervals."
 }
