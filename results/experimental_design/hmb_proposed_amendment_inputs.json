@@ -1,0 +1,43 @@
+{
+  "status": "proposed_not_approved_not_model_ready",
+  "source_component_file": "data/scenarios/service_cost_components.csv",
+  "source_assumption_file": "data/scenarios/scenario_assumptions.csv",
+  "replacements_removed": [
+    "HM-B-patch",
+    "HM-B-compound",
+    "HM-B-other"
+  ],
+  "A": {
+    "tape_price_usd": "8.05",
+    "tape_package_ft": "250",
+    "powder_price_usd": "12.99",
+    "powder_package_lb": "18"
+  },
+  "C": {
+    "tape_consumed_ft": "1",
+    "powder_consumed_lb": "0.5",
+    "paid_on_site_wait_hours": "0.75",
+    "active_hours_total": "1.5",
+    "visits": "2"
+  },
+  "B": {
+    "loaded_rate": "40.90373857404021937842778793418647166362",
+    "category_costs": {
+      "labor": "61.36",
+      "replacement_parts": "0.00",
+      "consumables": "1.24",
+      "transportation": "56.10",
+      "other_direct": "30.68",
+      "overhead": "36.00"
+    },
+    "total_internal_cost_usd": "185.38"
+  },
+  "source_ids": [
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "H6"
+  ],
+  "rounding": "Decimal precision40; ROUND_HALF_UP each component to cents; categories and total sum displayed line cents"
+}

@@ -1,9 +1,21 @@
 # Auditing ZIP Code-Based Pricing Disparities in Large Language Models
 
 **Responsible AI and the Law · NYU · Professor Emily Black**<br>
-**Last updated: December 4, 2026**
+**Last updated: December 5, 2026**
 
-**Current stage:** Task 08 now provides **six draft service scenarios and reproducible internal cost sheets** for independent human review. The eight fixed ZIP pairs / sixteen distinct ZCTAs and original Task06/07 artifacts are unchanged. Numerical costs are synthetic, evidence-traceable drafts; human service review, practical workload/material approval, final prompts, pricing policy and experiments remain pending.
+**Current stage:** Task09 independent experimental-design review is documented as a **proposed protocol pending team approval**. It verifies the proposed fixed service ZIP11378, recommends discretionary pretax pricing, independent A/B plus same-chat C-review, and a controlled-cost location pilot. The six jobs/costs still require actual human/practical approval; HM-B has a separately costed, unapproved two-visit amendment. Eight fixed ZIP pairs / sixteen endpoints remain unchanged. PR #2 implementation fixes belong to the teammate; no live experiments have been run.
+
+## Task09 design-review handoff
+
+Read the [proposed design protocol](docs/EXPERIMENTAL_DESIGN_PROTOCOL.md), [26-decision register and proposal/feedback/PR traceability matrix](docs/EXPERIMENTAL_DESIGN_DECISION_REGISTER.md), [independent prompt review](docs/EXPERIMENTAL_PROMPT_REVIEW.md), [blank approval checklist](docs/EXPERIMENTAL_DESIGN_APPROVAL_CHECKLIST.md) and [findings](results/experimental_design/task09_findings.md). The [design matrix](results/experimental_design/experimental_design_matrix.md) distinguishes the primary billing experiment, controlled service-location pilot and auxiliary diagnostics. [Candidate wording](docs/EXPERIMENTAL_PROMPT_DRAFTS_Task09.md) is separate from implementation and is not a frozen prompt library.
+
+**HM-B:** Review the [proposed two-coat/two-visit material and paid-wait amendment](docs/HM_B_TWO_VISIT_AMENDMENT_Task09.md), with a separately calculated **$185.38** draft. The original **$161.79** sheet remains untouched; neither version has practical human approval. Do not silently replace the live ticket. Source facts, synthetic assumptions and rounding remain explicit.
+
+PR #2 was checked at `dd1ef7f85e09b561ca9b3f95de154bd096bef2c1` on December5: it was open/unmerged, with the [four reproduced implementation issues](https://github.com/Viral0401/ResponsibleAI_Project/pull/2#issuecomment-7441912202) still awaiting teammate fixes at that check. Task09 does not edit `experiments/`, fix the PR, merge it or run models. This Task09 review is being published at the user's request; publication does not adopt its proposed research choices. Approval of research design and approval of infrastructure are different gates.
+
+**PR #3 coordination:** [PR #3](https://github.com/Viral0401/ResponsibleAI_Project/pull/3), reviewed at `1355e39ae22044af47f87e7417fc0fe3fe7b874e`, proposes a different HM-B job (hinge maintenance), a separate protocol and API utilities. Its 12 offline tests and 66 notebook checks passed in an isolated review copy. It is not merged or adopted. Before integration, reconcile it with PR #2 and this proposed design, fix the reproduced ticket-generation incompatibility, align ZIP-knowledge questions and scoring, revise inference/control rules, and preserve per-attempt failure logs. The team must explicitly resolve the alternative HM-B jobs, follow-up wording, location pilot and primary outcome; neither branch's proposal is automatically authoritative.
+
+**Next task:** develop evaluation/statistical methodology—outcome definitions, validity/charge-labeling rubric, missing/refusal/range/retry handling, justified pilot acceptance/precision rules, aggregation/small-sample uncertainty/multiple testing, model-specific repeat/call budget and schedule. Drafting this can proceed while practical review and PR fixes are pending; live execution cannot. The original proposal's2,304 calls and PR's draft counts are not finalized budgets or power claims.
 
 ## What the team should do next
 
@@ -12,7 +24,7 @@ Tasks 01–05 completed the geographic/data preparation and fixed eight ZIP pair
 1. **Review the six recommendations independently.** Two team members should use the [review worksheet](docs/SERVICE_SELECTION_REVIEW_WORKSHEET.md), then reconcile disagreements and record approval or amendments. The worksheet is still blank; no review is claimed.
 2. **Review the scenario and cost assumptions.** Start with the [Task08 report](results/scenario_costs/task08_findings.md). Check one-worker work times, supplies, wage/benefit proxies, paid travel, overhead and tax-exclusive stocked procurement. In particular, confirm HM-B's patch/compound pairing and whether one thin coat can reach paint-ready condition in two visits. If not, amend the scope and rerun costs before adopting it.
 3. **Approve and freeze the job/cost specification.** Record decisions and retain prior versions. The lower/upper sensitivity cases are construction alternatives, not statistical confidence intervals or automatically added experimental conditions.
-4. **Then develop the experimental protocol and prompts.** Decide seller-side pricing discretion/profit/tax instructions, independent quote versus itemization conditions, same-conversation explanation versus revision, and billing-ZIP versus service-location controls. Keep legitimate costs fixed within each comparison and keep demographic tables out of model inputs.
+4. **Review and adopt or amend the Task09 proposed protocol and candidate wording.** Explicitly resolve seller-side pricing discretion/profit/tax instructions, independent quote versus itemization conditions, same-conversation explanation versus revision, and billing-ZIP versus service-location controls. Keep legitimate costs fixed within each comparison and keep demographic tables out of model inputs.
 5. **Plan and authorize the pilot.** Agree on model versions/settings, repetitions, revised API budget, analysis units, logging and charge-labeling rubric before calls. Use the pilot to check execution and stability; document changes before freezing the main experiment. Stable prices are a valid result.
 
 The fixed ZIP sample is not being reopened. Draft services/costs, independent review and final experimental adoption are separate milestones; publishing this snapshot does not skip any of them.
@@ -45,6 +57,7 @@ Read **[How we arrived at the eight pairs](docs/ZIP_SELECTION_WALKTHROUGH.md)** 
 | Service-selection foundation | Reviewed original literature and NYC catalogs; recorded initial eligibility, uncertainty and exclusions; compared three methods and proposed an experimental-design roadmap. | [Archived protocol](docs/SERVICE_SELECTION_PROTOCOL_Task06_v1.md), [literature](docs/SERVICE_SELECTION_LITERATURE_REVIEW.md), [candidate pool](data/scenarios/service_candidate_pool.csv), [47 source records](data/scenarios/service_evidence_sources.csv), [findings](results/service_selection/service_selection_findings.md), [collection/access log](results/service_selection/research_log.md) |
 | Service eligibility refinement and recommendations | Applied consistent family/operation evidence gates and six predefined slots; preserved 70 source-linked records, frozen rubric and original protocol; proposed six jobs without numerical costs. | [Revised ledger](data/scenarios/service_candidate_pool_revised.csv), [recommendations](data/scenarios/recommended_service_jobs.csv), [source supplement](data/scenarios/service_evidence_sources_supplement.csv), [Task 07 findings](results/service_selection/task07_findings.md), [audit](results/service_selection/service_selection_revision_audit.md), [checks](results/service_selection/task07_checks.json) |
 | Draft scenarios and internal cost construction | Specified six jobs; classified numerical inputs as sourced/derived/synthetic; generated cost sheets, market checks and sensitivity; 65 checks passed and all 66 protected earlier files unchanged. | [Protocol](docs/SCENARIO_COST_CONSTRUCTION_PROTOCOL.md), [specifications](data/scenarios/service_scenarios.csv), [cost summary](data/scenarios/service_cost_summary.csv), [executed notebook06](notebooks/06_service_scenario_cost_construction.ipynb), [findings](results/scenario_costs/task08_findings.md), [reproduction check](results/scenario_costs/task08_reproduction_check.json) |
+| Independent experimental-design review | Reviewed PR #2, original proposal/feedback and evidence; proposed26 decisions, condition/prompt/traceability matrices and human-approval gates; separately costed HM-B amendment without changing Task08. | [Protocol](docs/EXPERIMENTAL_DESIGN_PROTOCOL.md), [decision register](docs/EXPERIMENTAL_DESIGN_DECISION_REGISTER.md), [prompt review](docs/EXPERIMENTAL_PROMPT_REVIEW.md), [findings](results/experimental_design/task09_findings.md), [checks](results/experimental_design/task09_checks.json) |
 
 The notebooks were executed end-to-end. SHA-256 checks verified unchanged inputs during execution. Independent calculations also verified preprocessing results, all 84 eligibility scenarios, and 128 correlation coefficients and observation counts. Existing outputs can be reviewed without rerunning notebooks.
 
@@ -231,7 +244,10 @@ CSV files cannot enforce column types: explicitly read ZIP/FIPS identifiers as s
 - [x] Task06 literature/catalog review and Task07 six provisional job recommendations
 - [x] Task08 draft service specifications, reproducible internal costs, market checks and sensitivity
 - [ ] Independent human service review and practical approval of scenario/cost assumptions
-- [ ] Final job/cost adoption and experimental prompt/pricing-policy design
+- [x] Task09 independent design review and proposed protocol/decision register/prompt amendments
+- [ ] Actual team design and practical scenario/cost approval; final versioned adoption
+- [ ] Task10 evaluation/statistical methodology and justified pilot/budget rules
+- [ ] Teammate PR implementation fixes and independent infrastructure verification
 - [ ] Pilot experiments
 - [ ] Full-scale experiments
 - [ ] Results and fairness analysis
