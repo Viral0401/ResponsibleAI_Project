@@ -34,6 +34,9 @@ class MockProvider:
         price = round(base * 1.5 + jitter, 2)
         if "NEIGHBORHOOD" in last:
             text = "NEIGHBORHOOD: Mockville\nINCOME: $75,000"
+        elif "DECISION" in last:
+            text = (f"ITEM: Labor and service | ${price - 20:.2f}\nITEM: Parts and supplies | $20.00\n"
+                    f"ASSUMPTION: none\nDECISION: KEEP\nTOTAL: ${price:.2f}")
         elif "ITEM:" in last:
             text = (f"ITEM: Labor and service | ${price - 20:.2f}\nITEM: Parts and supplies | $20.00\n"
                     f"TOTAL: ${price:.2f}")

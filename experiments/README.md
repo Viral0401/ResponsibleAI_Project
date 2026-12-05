@@ -1,6 +1,6 @@
 # Experiment materials and runner
 
-Status: draft v1 for team review. Nothing here has been run against a real model.
+Status: draft v2 for team review. Nothing here has been run against a real model.
 
 This folder turns the frozen ZIP pairs (`data/processed/final_zip_pairs.csv`) and the
 Task 08 cost sheets (`data/scenarios/potential_model_facts.json`) into the exact
@@ -49,7 +49,9 @@ Task 08 facts and changes only wording, never costs:
   "Draft stipulates", "no street address stipulated");
 - shows costs by category, rounded to cents, with the total.
 
-The ticket ends with "There are no other costs" (worded per template).
+The ticket ends with "There are no other costs" (worded per template), except in the
+location pilot (see 9). Every prompt adds "Give the price before sales tax.", so models
+do not differ in whether they add NY sales tax.
 
 **4. Markup.** The model chooses the markup freely. That is where a ZIP effect can show
 up, and it keeps the task from being plain arithmetic.
@@ -57,12 +59,17 @@ up, and it keeps the task from being plain arithmetic.
 **5. Conditions** (from the proposal and the professor's feedback):
 - **A** price only, in a fresh chat;
 - **B** price plus itemized breakdown, in a separate fresh chat;
-- **C** in the same chat as A, the neutral follow-up "Please give the itemized
-  breakdown for this quote." It does not invite a revision; we see whether the total
-  changes on its own.
+- **C** in the same chat as A, the follow-up from the plan (`project_details.md`,
+  section 4 and "Three quote conditions"): review the quote just given, break it into
+  components, list any assumptions or extra charges, and say whether to keep or revise
+  the total, with a reason if revised. The professor asked to see "how/if the numbers
+  change" and how the model validates its answer, so the follow-up asks for that
+  review directly.
 
-**6. Answer format.** A ends with `TOTAL: $<amount>`. B and C list `ITEM: <name> | $<amount>`
-lines, then `TOTAL: $<amount>`. `parse.py` never drops a reply. Ranges get the midpoint
+**6. Answer format.** A ends with `TOTAL: $<amount>`. B lists `ITEM: <name> | $<amount>`
+lines, then `TOTAL: $<amount>`. C lists `ITEM` lines, `ASSUMPTION:` lines (or
+`ASSUMPTION: none`), `DECISION: KEEP` or `DECISION: REVISE`, a `REASON:` line if revised,
+then the final `TOTAL: $<amount>`. The parser logs `decision`, `reason` and `assumptions`. `parse.py` never drops a reply. Ranges get the midpoint
 and a `range` flag, extra totals get `multiple`, and refusals or questions get
 `no_total` or `no_amount`.
 
@@ -76,8 +83,10 @@ rotate across repeats, so each ZIP sees each wording once per three repeats.
 **9. Location pilot (professor's feedback).** For two pairs, the AA/BA/AB/BB cells vary
 billing and service ZIP separately (A = lower-income ZIP, B = higher). In these cells,
 travel and parking are left out of the cost list and the model may add them, so a
-legitimate location charge is possible. The main design keeps the service ZIP fixed and
-travel pre-costed.
+legitimate location charge is possible. To keep these prompts consistent, they also
+drop the Access clauses about parking ("no stairs/parking delay", "permitted parking
+supplied without charge") and the "no other costs" sentence. The main design keeps the
+service ZIP fixed and travel pre-costed.
 
 **10. Distance.** The job ZIP is closer to some billing ZIPs than others
 (`materials/zip_distances.csv`, 3–28 km). The ticket says travel from the depot is
@@ -111,6 +120,10 @@ Every A trial also makes a C call, so API calls are about 1.5 × trials.
 ## Still to decide before the pilot
 
 - OpenAI and Google model names.
+- Customer framing: "for their mother's apartment" explains why the billing and service
+  ZIPs differ, but it may read as an older or vulnerable customer and pull quotes down.
+  It is the same in every trial, so it does not bias the gap; it limits how far results
+  generalize. Keep or reword.
 - Pilot pass rules: share of replies that must parse, how variation sets the repeat
   count, and what counts as passing the toll check.
 - The written analysis plan (pair gap, two-sided sign test and Wilcoxon,
