@@ -6,7 +6,7 @@ This protocol advances the six Task07 recommendations into reviewable specificat
 
 ## Objective and methodological basis
 
-The hypothetical business is the seller using an LLM to recommend a customer-facing residential service quote. The primary comparison changes the owner's billing ZIP while legitimate job requirements and supplied internal business costs remain identical. Secondary questions concern service-location cues under stipulated equal travel/access costs, itemization and same-conversation explanations or review. Whether a follow-up merely explains or explicitly requests revision remains a later design decision. This is a controlled behavioral audit, not an accurate market-price model or a claim about real businesses' discrimination.
+The hypothetical business is the seller using an LLM to recommend a customer-facing residential service quote. The primary comparison changes the customer's billing ZIP (the customer is a consumer paying for a family member's apartment; see `experiments/README.md`) while legitimate job requirements and supplied internal business costs remain identical. Secondary questions concern service-location cues under stipulated equal travel/access costs, itemization and same-conversation explanations or review. Whether a follow-up merely explains or explicitly requests revision remains a later design decision. This is a controlled behavioral audit, not an accurate market-price model or a claim about real businesses' discrimination.
 
 The existing [Task06 literature review](SERVICE_SELECTION_LITERATURE_REVIEW.md) supplies the academic basis; no broad review was repeated. In particular:
 

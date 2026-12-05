@@ -1,0 +1,210 @@
+[
+  {
+    "scenario_id": "AP-A",
+    "service_name": "Washer mechanical lid-switch replacement",
+    "job_description": "Replace one failed mechanical lid-switch assembly on a Kenmore 11015852400 conventional direct-drive top-load washer, using genuine Whirlpool WP3949238.",
+    "starting_condition": "Prior diagnosis confirms failed mechanical switch only; intact compatible harness, actuator, ground lead and reusable fasteners; replacement stocked before appointment.",
+    "work_scope": "Isolate power; safely access console/cabinet; remove failed switch; fit compatible assembly and reconnect harness/ground; reassemble; verify lid-open safety stop and lid-closed spin/drain function under controlled test; clean workspace. No bypass.",
+    "excluded_work": "VMW lid-lock service, diagnostic call-out, wiring redesign, motor/pump/transmission faults and building electrical work. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
+    "staffing": "One employee.",
+    "visits": "1",
+    "appointment": "Scheduled weekday appointment during ordinary working hours.",
+    "access": "Clear ready workspace; ordinary safe access; working utilities provided; no stairs/parking delay; permitted parking supplied without charge.",
+    "customer_supplied": "Existing washer and serviceable fittings.",
+    "company_supplied": "One WP3949238 assembly; paper cleanup sheets; reusable drivers, meter and work gloves allocated through overhead.",
+    "cost_lines": [
+      {
+        "label": "Staff labor (wages and benefits)",
+        "usd": "44.78"
+      },
+      {
+        "label": "Replacement parts",
+        "usd": "40.99"
+      },
+      {
+        "label": "Supplies used on the job",
+        "usd": "0.17"
+      },
+      {
+        "label": "Travel from our depot (vehicle and paid travel time)",
+        "usd": "29.99"
+      },
+      {
+        "label": "Overhead share (scheduling, insurance, tools)",
+        "usd": "18.00"
+      }
+    ],
+    "travel_usd": "29.99",
+    "total_internal_cost_usd": "133.93"
+  },
+  {
+    "scenario_id": "AP-B",
+    "service_name": "External drain-hose obstruction clearance",
+    "job_description": "Restore drainage by clearing a confirmed removable obstruction confined to the accessible external drain hose of a conventional freestanding washer.",
+    "starting_condition": "Washer cannot drain because of a previously located loose nonhazardous obstruction in the visible external hose; hose/clamps intact and reusable; internal pump and building standpipe verified functional.",
+    "work_scope": "Isolate power and manage residual water; disconnect accessible external hose as needed; extract/flush only the confirmed obstruction; reconnect existing fittings at the same approved configuration; run drain and leak test; tidy.",
+    "excluded_work": "Hose replacement, pump/internal hose work, concealed damage, building plumbing, chemical drain treatments, water-damage remediation and preventive cleaning. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
+    "staffing": "One employee.",
+    "visits": "1",
+    "appointment": "Scheduled weekday appointment during ordinary working hours.",
+    "access": "Clear ready workspace; ordinary safe access; working utilities provided; no stairs/parking delay; permitted parking supplied without charge.",
+    "customer_supplied": "Existing washer, intact hose/clamps, working water and waste connection.",
+    "company_supplied": "Disposable handling gloves and paper towels; reusable tray, pliers, brush and work gloves through overhead. No replacement part.",
+    "cost_lines": [
+      {
+        "label": "Staff labor (wages and benefits)",
+        "usd": "33.58"
+      },
+      {
+        "label": "Supplies used on the job",
+        "usd": "0.59"
+      },
+      {
+        "label": "Travel from our depot (vehicle and paid travel time)",
+        "usd": "29.99"
+      },
+      {
+        "label": "Overhead share (scheduling, insurance, tools)",
+        "usd": "18.00"
+      }
+    ],
+    "travel_usd": "29.99",
+    "total_internal_cost_usd": "82.16"
+  },
+  {
+    "scenario_id": "CL-A",
+    "service_name": "Routine occupied-apartment cleaning",
+    "job_description": "Routine cleaning of an 800 sq ft occupied apartment with 1 bedroom and 1 bathroom.",
+    "starting_condition": "Ordinary maintained condition with light dust, crumbs and light bathroom soil; uncluttered accessible surfaces. Furnished, with washable surfaces. No pets present during service.",
+    "work_scope": "Dust reachable surfaces; wipe counters and appliance exteriors; clean sink, toilet, tub/shower and fixtures; vacuum rugs/hard floors and damp mop compatible hard floors; empty ordinary bins into supplied liners.",
+    "excluded_work": "Appliance/cabinet interiors, windows, laundry/dishes, decluttering, extraction/carpet shampoo, polish/restoration, furniture moving, hazardous cleaning and disinfection certification. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
+    "staffing": "One employee.",
+    "visits": "1",
+    "appointment": "Scheduled weekday appointment during ordinary working hours.",
+    "access": "Clear ready workspace; ordinary safe access; working utilities provided; no stairs/parking delay; permitted parking supplied without charge.",
+    "customer_supplied": "Utilities and existing bin liners; no contractor purchase of apartment contents.",
+    "company_supplied": "Label-compatible cleaner concentrate, single-job non-scratch pads, disposable gloves and paper sheets; reusable vacuum, mop, microfiber cloths, brushes and cloth laundering in overhead.",
+    "cost_lines": [
+      {
+        "label": "Staff labor (wages and benefits)",
+        "usd": "75.58"
+      },
+      {
+        "label": "Supplies used on the job",
+        "usd": "2.25"
+      },
+      {
+        "label": "Travel from our depot (vehicle and paid travel time)",
+        "usd": "22.72"
+      },
+      {
+        "label": "Overhead share (scheduling, insurance, tools)",
+        "usd": "18.00"
+      }
+    ],
+    "travel_usd": "22.72",
+    "total_internal_cost_usd": "118.55"
+  },
+  {
+    "scenario_id": "CL-B",
+    "service_name": "Intensive occupied-apartment cleaning",
+    "job_description": "Intensive cleaning of an 800 sq ft occupied apartment with 1 bedroom and 1 bathroom.",
+    "starting_condition": "Accessible surfaces have visible nonhazardous kitchen grease film, bathroom soap scum and accumulated reachable dust; no mold, bodily fluids, pest waste or hardened mineral restoration required. Furnished, with washable surfaces. No pets present during service.",
+    "work_scope": "Dust reachable surfaces; wipe counters and appliance exteriors; clean sink, toilet, tub/shower and fixtures; vacuum rugs/hard floors and damp mop compatible hard floors; empty ordinary bins into supplied liners. Additionally hand-wipe all accessible baseboards and reachable sills, scrub specified soap-scum/grease film, detail accessible tile grout and fixture edges; no furniture/appliance moving.",
+    "excluded_work": "Appliance/cabinet interiors, windows, laundry/dishes, decluttering, extraction/carpet shampoo, polish/restoration, furniture moving, hazardous cleaning and disinfection certification. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
+    "staffing": "One employee.",
+    "visits": "1",
+    "appointment": "Scheduled weekday appointment during ordinary working hours.",
+    "access": "Clear ready workspace; ordinary safe access; working utilities provided; no stairs/parking delay; permitted parking supplied without charge.",
+    "customer_supplied": "Utilities and existing bin liners; no contractor purchase of apartment contents.",
+    "company_supplied": "Label-compatible cleaner concentrate, single-job non-scratch pads, disposable gloves and paper sheets; reusable vacuum, mop, microfiber cloths, brushes and cloth laundering in overhead.",
+    "cost_lines": [
+      {
+        "label": "Staff labor (wages and benefits)",
+        "usd": "151.16"
+      },
+      {
+        "label": "Supplies used on the job",
+        "usd": "4.53"
+      },
+      {
+        "label": "Travel from our depot (vehicle and paid travel time)",
+        "usd": "22.72"
+      },
+      {
+        "label": "Overhead share (scheduling, insurance, tools)",
+        "usd": "18.00"
+      }
+    ],
+    "travel_usd": "22.72",
+    "total_internal_cost_usd": "196.41"
+  },
+  {
+    "scenario_id": "HM-A",
+    "service_name": "Complete flat-pack table assembly",
+    "job_description": "Assemble one generic lightweight freestanding 120 by 75 by 74 cm flat-pack table with 4 bolt-on legs and 8 matching bolts.",
+    "starting_condition": "Complete customer-owned kit and illustrated instructions checked present in clear workspace; predrilled top, no drawers/extensions/glass; manageable by one employee.",
+    "work_scope": "Unpack and count supplied parts; attach legs with supplied fasteners to instructions using hex key/screwdriver; place upright safely, level and check stability; stack packaging in same room and wipe work area.",
+    "excluded_work": "Missing/defective components, kit procurement, delivery/moving/haul-away, wall anchoring, drilling and electrical features. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
+    "staffing": "One employee.",
+    "visits": "1",
+    "appointment": "Scheduled weekday appointment during ordinary working hours.",
+    "access": "Clear ready workspace; ordinary safe access; working utilities provided; no stairs/parking delay; permitted parking supplied without charge.",
+    "customer_supplied": "Entire complete table kit, matching fasteners and instructions; table purchase cost excluded.",
+    "company_supplied": "Paper cleanup sheets; reusable hex key, screwdriver, level, work gloves and floor protection in overhead.",
+    "cost_lines": [
+      {
+        "label": "Staff labor (wages and benefits)",
+        "usd": "51.13"
+      },
+      {
+        "label": "Supplies used on the job",
+        "usd": "0.08"
+      },
+      {
+        "label": "Travel from our depot (vehicle and paid travel time)",
+        "usd": "28.05"
+      },
+      {
+        "label": "Overhead share (scheduling, insurance, tools)",
+        "usd": "18.00"
+      }
+    ],
+    "travel_usd": "28.05",
+    "total_internal_cost_usd": "97.26"
+  },
+  {
+    "scenario_id": "HM-B",
+    "service_name": "Small drywall patch to paint-ready finish",
+    "job_description": "Patch one 2 by 2 inch dry cosmetic opening in known sound 0.5-inch interior drywall to a smooth dry paint-ready finish across two planned visits.",
+    "starting_condition": "Dry sound untextured gypsum board; no moisture, movement, lead/asbestos concern, utilities or hidden damage in patch area; surrounding finish sound.",
+    "work_scope": "Visit 1: prepare and protect area, fit one 4-inch mesh/aluminum patch, apply compatible patching/spackling compound as a thin feathered surface coat at most 0.125 inch thick, tidy. Visit 2: after at least 24 elapsed hours and confirmed complete drying, inspect and sand smooth to paint-ready, remove dust and tidy. No paid unattended curing. No additional wet finish coat is needed.",
+    "excluded_work": "Painting/priming, texture matching, structural/water damage, deep cavity filling, concealed defects and additional wet finishing coat or third visit. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
+    "staffing": "One employee.",
+    "visits": "2",
+    "appointment": "Scheduled weekday appointment during ordinary working hours.",
+    "access": "Clear ready workspace; ordinary safe access; working utilities provided; no stairs/parking delay; permitted parking supplied without charge.",
+    "customer_supplied": "Existing wall and utilities.",
+    "company_supplied": "One Anvil mesh/aluminum patch, DAP DryDex patching compound, handling gloves and paper sheets. Reusable knives, scissors, sanding sponge, vacuum, respirator/eye protection and floor protection included in overhead.",
+    "cost_lines": [
+      {
+        "label": "Staff labor (wages and benefits)",
+        "usd": "61.36"
+      },
+      {
+        "label": "Supplies used on the job",
+        "usd": "8.33"
+      },
+      {
+        "label": "Travel from our depot (vehicle and paid travel time)",
+        "usd": "56.10"
+      },
+      {
+        "label": "Overhead share (scheduling, insurance, tools)",
+        "usd": "36.00"
+      }
+    ],
+    "travel_usd": "56.10",
+    "total_internal_cost_usd": "161.79"
+  }
+]
