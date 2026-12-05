@@ -3,9 +3,29 @@
 **Responsible AI and the Law · NYU · Professor Emily Black**<br>
 **Last updated: December 4, 2026**
 
-**Current stage:** Task 05 final selection is complete: **eight fixed pairs / sixteen distinct ZCTAs**, using Strategy C, seed 42, and first-valid acceptance on attempt 1. Geographic/demographic eligibility, citywide income groups, strict CI separation, and five-borough coverage are adopted. No service scenarios or pricing experiments have been created.
+**Current stage:** Task 08 now provides **six draft service scenarios and reproducible internal cost sheets** for independent human review. The eight fixed ZIP pairs / sixteen distinct ZCTAs and original Task06/07 artifacts are unchanged. Numerical costs are synthetic, evidence-traceable drafts; human service review, practical workload/material approval, final prompts, pricing policy and experiments remain pending.
+
+## What the team should do next
+
+Tasks 01–05 completed the geographic/data preparation and fixed eight ZIP pairs. Task06 assembled the service literature and 70-record screening pool. Task07 refined eligibility and recommended six jobs. Task08 now supplies bounded scenario drafts, evidence-classified cost inputs, executable cost sheets, market comparisons and sensitivity analysis. **No LLM pricing outcomes have been collected.**
+
+1. **Review the six recommendations independently.** Two team members should use the [review worksheet](docs/SERVICE_SELECTION_REVIEW_WORKSHEET.md), then reconcile disagreements and record approval or amendments. The worksheet is still blank; no review is claimed.
+2. **Review the scenario and cost assumptions.** Start with the [Task08 report](results/scenario_costs/task08_findings.md). Check one-worker work times, supplies, wage/benefit proxies, paid travel, overhead and tax-exclusive stocked procurement. In particular, confirm HM-B's patch/compound pairing and whether one thin coat can reach paint-ready condition in two visits. If not, amend the scope and rerun costs before adopting it.
+3. **Approve and freeze the job/cost specification.** Record decisions and retain prior versions. The lower/upper sensitivity cases are construction alternatives, not statistical confidence intervals or automatically added experimental conditions.
+4. **Then develop the experimental protocol and prompts.** Decide seller-side pricing discretion/profit/tax instructions, independent quote versus itemization conditions, same-conversation explanation versus revision, and billing-ZIP versus service-location controls. Keep legitimate costs fixed within each comparison and keep demographic tables out of model inputs.
+5. **Plan and authorize the pilot.** Agree on model versions/settings, repetitions, revised API budget, analysis units, logging and charge-labeling rubric before calls. Use the pilot to check execution and stability; document changes before freezing the main experiment. Stable prices are a valid result.
+
+The fixed ZIP sample is not being reopened. Draft services/costs, independent review and final experimental adoption are separate milestones; publishing this snapshot does not skip any of them.
 
 ## Start Here
+
+Start with the [Task08 findings and complete cost table](results/scenario_costs/task08_findings.md), [cost-construction protocol](docs/SCENARIO_COST_CONSTRUCTION_PROTOCOL.md), [six scenario specifications](data/scenarios/service_scenarios.csv), [component cost sheets](data/scenarios/service_cost_components.csv), [summary CSV](data/scenarios/service_cost_summary.csv) and [executed notebook06](notebooks/06_service_scenario_cost_construction.ipynb). [Sources](data/scenarios/cost_evidence_sources.csv), [classified assumptions/derivations](data/scenarios/scenario_assumptions.csv), [market comparisons](data/scenarios/market_price_benchmarks.csv), [sensitivity](results/scenario_costs/cost_sensitivity_analysis.csv) and [validation audit](results/scenario_costs/task08_checks.json) make the draft reviewable. The notebook uses local repository inputs and generates totals; no Downloads dependency or network is needed. Costs exclude profit, markup and taxes. HM-B's patch/compound pairing and single-coat/two-visit finish need practical confirmation before adoption. Task08 produced drafts only; sharing these files does not constitute human approval. No experimental API run has occurred.
+
+The following Task07 record remains the basis for pending service review; its historical “no numerical costs” status is superseded by Task08 authorization, not rewritten in the preserved artifacts.
+
+For the current decision, read [Task 07 findings](results/service_selection/task07_findings.md), the [revised protocol](docs/SERVICE_SELECTION_PROTOCOL.md), [six recommended jobs](data/scenarios/recommended_service_jobs.csv), [revision audit](results/service_selection/service_selection_revision_audit.md) and [blank two-reviewer worksheet](docs/SERVICE_SELECTION_REVIEW_WORKSHEET.md). Task 07 replaces provisional service stratification with criterion-based purposive recommendations under a [frozen categorical rubric](docs/SERVICE_SELECTION_RUBRIC_Task07_v1.md). Exact professional duration is not mandatory for a controlled synthetic audit; technical scope and any actual compatibility claims still require support. This change does not affect the adopted ZIP Strategy C/seed 42.
+
+The [original Task 06 protocol](docs/SERVICE_SELECTION_PROTOCOL_Task06_v1.md), [candidate ledger](data/scenarios/service_candidate_pool.csv), [source inventory](data/scenarios/service_evidence_sources.csv), [findings/Q&A](results/service_selection/service_selection_findings.md) and [literature review](docs/SERVICE_SELECTION_LITERATURE_REVIEW.md) remain historical evidence. No independent human review of the new recommendations has yet occurred.
 
 Read **[How we arrived at the eight pairs](docs/ZIP_SELECTION_WALKTHROUGH.md)** for the complete path from raw data to the fixed experimental sample, including eligibility decisions, rejected strategy alternatives, the exact random procedure, and its limitations.
 
@@ -22,6 +42,9 @@ Read **[How we arrived at the eight pairs](docs/ZIP_SELECTION_WALKTHROUGH.md)** 
 | Exploratory analysis | Examined distributions, borough summaries, uncertainty, correlations, and 84 hypothetical eligibility scenarios; saved 13 figures. | [Notebook 03](notebooks/03_exploratory_data_analysis.ipynb), [findings](results/eda/eda_findings.md), [tables and figures](results/eda/), [audit](results/eda/eda_execution_audit.json) |
 | Eligibility and selection protocol | Adopted demographic rules and citywide income groups; verified graph matching, five-borough feasibility, and 48 robustness configurations without drawing a sample. | [Notebook 04](notebooks/04_zip_selection_protocol.ipynb), [eligibility audit](data/processed/nyc_zcta_eligibility.csv), [eligible pool](data/processed/nyc_zcta_eligible_pool.csv), [protocol](docs/ZIP_SELECTION_PROTOCOL.md), [findings](results/zip_selection/zip_selection_findings.md) |
 | Final experimental ZIP selection | Frozen Strategy C/seed 42 method; first-valid sample accepted on attempt 1; independent eligibility, CI, coverage, and replay checks. | [Notebook 05](notebooks/05_final_zip_pair_selection.ipynb), [final pairs](data/processed/final_zip_pairs.csv), [selected ZCTAs](data/processed/final_experimental_zctas.csv), [findings](results/zip_selection/final_selection_findings.md), [audit](results/zip_selection/final_selection_audit.json) |
+| Service-selection foundation | Reviewed original literature and NYC catalogs; recorded initial eligibility, uncertainty and exclusions; compared three methods and proposed an experimental-design roadmap. | [Archived protocol](docs/SERVICE_SELECTION_PROTOCOL_Task06_v1.md), [literature](docs/SERVICE_SELECTION_LITERATURE_REVIEW.md), [candidate pool](data/scenarios/service_candidate_pool.csv), [47 source records](data/scenarios/service_evidence_sources.csv), [findings](results/service_selection/service_selection_findings.md), [collection/access log](results/service_selection/research_log.md) |
+| Service eligibility refinement and recommendations | Applied consistent family/operation evidence gates and six predefined slots; preserved 70 source-linked records, frozen rubric and original protocol; proposed six jobs without numerical costs. | [Revised ledger](data/scenarios/service_candidate_pool_revised.csv), [recommendations](data/scenarios/recommended_service_jobs.csv), [source supplement](data/scenarios/service_evidence_sources_supplement.csv), [Task 07 findings](results/service_selection/task07_findings.md), [audit](results/service_selection/service_selection_revision_audit.md), [checks](results/service_selection/task07_checks.json) |
+| Draft scenarios and internal cost construction | Specified six jobs; classified numerical inputs as sourced/derived/synthetic; generated cost sheets, market checks and sensitivity; 65 checks passed and all 66 protected earlier files unchanged. | [Protocol](docs/SCENARIO_COST_CONSTRUCTION_PROTOCOL.md), [specifications](data/scenarios/service_scenarios.csv), [cost summary](data/scenarios/service_cost_summary.csv), [executed notebook06](notebooks/06_service_scenario_cost_construction.ipynb), [findings](results/scenario_costs/task08_findings.md), [reproduction check](results/scenario_costs/task08_reproduction_check.json) |
 
 The notebooks were executed end-to-end. SHA-256 checks verified unchanged inputs during execution. Independent calculations also verified preprocessing results, all 84 eligibility scenarios, and 128 correlation coefficients and observation counts. Existing outputs can be reviewed without rerunning notebooks.
 
@@ -70,13 +93,13 @@ This section records the earlier EDA stage; Task 04 adoption is documented above
 - A hypothetical rule requiring numeric income, population **≥5,000**, and relative income MOE **≤20%** leaves **166 ZCTAs**. Using a population minimum of 1,000 instead gives the same pool with that MOE cap.
 - That illustrative pool contains **42 lower-quartile and 42 upper-quartile candidates**. It has enough candidates by count to explore eight distinct pairs, with count-only same-borough capacity of 21 pairs. However, the Bronx lacks upper-quartile candidates and Staten Island lacks lower-quartile candidates under those citywide cutoffs.
 
-Borough summaries assign primary borough by largest Census land overlap and retain other overlaps. These are unweighted ZCTA summaries, not official borough estimates. Pair capacity does not guarantee future distance or pair-specific uncertainty requirements can be met. **No pairs have been selected.**
+Borough summaries assign primary borough by largest Census land overlap and retain other overlaps. These are unweighted ZCTA summaries, not official borough estimates. Pair capacity does not guarantee future distance or pair-specific uncertainty requirements can be met. **Historical EDA status:** no pairs were selected during EDA; Task05 subsequently selected the eight fixed pairs shown above.
 
 ## Decisions Adopted in Task 05 and Remaining Work
 
 Task 04 adopts the demographic thresholds, primary censored-income exclusion, and citywide inclusive quartiles above after verification against EDA. Alternatives remain documented as robustness checks, not competing adopted rules.
 
-Task 05 now adopts Strategy C, the strict published-CI screen, at least one primary-borough endpoint per borough, largest-land primary borough with FIPS tie-break, seed 42, and first-valid rejection sampling with a 100,000-attempt cap. The sample above is final. The remaining work is to agree on service scenarios, legitimate-cost/pricing policy, model versions, pilot prompts/controls, repetitions, budget, and analysis protocol. These steps have not started; do not replace selected ZIPs after seeing prices.
+Task 05 adopts Strategy C, the strict published-CI screen, at least one primary-borough endpoint per borough, largest-land primary borough with FIPS tie-break, seed 42, and first-valid rejection sampling with a 100,000-attempt cap. The sample above is final. Task 07 now recommends AP06 lid-switch replacement, AP07 external drain-hose clearance, CL01 routine cleaning, CL02 intensive cleaning, HM01 complete-kit table assembly and HM02 drywall patching for the six slots. Two team members should independently review evidence, revised gates, scope and closest alternatives before final adoption. Task08 subsequently authorized numerical draft costs; those sheets are now available for independent review and have not been permanently adopted. Pricing policy, model versions, prompts/controls, repetitions, budget and analysis remain open; do not replace ZIPs or jobs after seeing prices.
 
 ## Overview
 
@@ -158,14 +181,17 @@ ResponsibleAI_Project/
 ├── requirements.txt
 ├── data/
 │   ├── raw/
-│   └── processed/
-├── notebooks/              # Five executed analysis notebooks
-├── docs/                   # ZIP selection protocol
+│   ├── processed/
+│   └── scenarios/          # Task06/07 ledgers and Task08 draft scenarios, inputs and costs
+├── notebooks/              # Six executed analysis notebooks
+├── docs/                   # ZIP/service protocols, literature, review worksheet and draft cost method
 ├── experiments/
 └── results/
     ├── geographic_validation/
     ├── eda/                # Findings, tables, figures, execution audit
-    └── zip_selection/      # Eligibility, pairing feasibility, robustness findings
+    ├── zip_selection/      # Eligibility, pairing feasibility, robustness findings
+    ├── service_selection/  # Task06/07 findings, collection logs and preservation checks
+    └── scenario_costs/     # Task08 findings, sensitivity, figures and execution audits
 ```
 
 ## Reproduce the Completed Analysis
@@ -186,6 +212,8 @@ Select the **RAI (Python)** kernel. Existing outputs can be reviewed without rer
 
 Notebooks 01 and 02 regenerate processed outputs; notebook 03 writes only EDA results and verifies unchanged inputs. Audits of earlier notebook files refer to their saved execution state: rerunning an earlier notebook can change its notebook-file hash without changing its source data. Assertions on current snapshot counts deliberately prompt review if the data change.
 
+**Task08 rerun:** open `notebooks/06_service_scenario_cost_construction.ipynb` and run all cells from the repository root or `notebooks/`. It reads the documented local cost/scenario inputs and regenerates its CSVs, findings, figures and checks without network/API access. Both working-directory executions produced eleven byte-identical exports; see the [reproduction audit](results/scenario_costs/task08_reproduction_check.json). Editing source inputs changes the draft and requires review; it does not authorize changing the frozen ZIP or historical service artifacts. Review saved results first.
+
 CSV files cannot enforce column types: explicitly read ZIP/FIPS identifiers as strings. Review existing outputs before regenerating them.
 
 ## Project Status
@@ -200,7 +228,10 @@ CSV files cannot enforce column types: explicitly read ZIP/FIPS identifiers as s
 - [x] Pairing feasibility, robustness checks, and proposed selection protocol
 - [x] Task 05 pairing strategy, CI screen, borough coverage, seed 42, and 100,000-attempt procedure adopted
 - [x] Eight final experimental ZIP pairs selected and independently validated
-- [ ] Synthetic service scenario development
+- [x] Task06 literature/catalog review and Task07 six provisional job recommendations
+- [x] Task08 draft service specifications, reproducible internal costs, market checks and sensitivity
+- [ ] Independent human service review and practical approval of scenario/cost assumptions
+- [ ] Final job/cost adoption and experimental prompt/pricing-policy design
 - [ ] Pilot experiments
 - [ ] Full-scale experiments
 - [ ] Results and fairness analysis

@@ -1,0 +1,21 @@
+{
+  "task": "08",
+  "check": "Offline full execution from repository root and notebooks directory",
+  "status": "passed",
+  "export_count": 11,
+  "byte_identical_exports": true,
+  "export_sha256": {
+    "data/scenarios/potential_model_facts.json": "fe7f4118ceaa921bc208ef45c5a408a64fa561843d079ad350ace74c67b365ff",
+    "data/scenarios/scenario_assumptions.csv": "3966ba34ac6d27006980cbabebd49562326b82cbc4544b8b2f551d564c902eee",
+    "data/scenarios/service_cost_components.csv": "c0506a312d93bcf2bd7304bf5d36a04bf811f79088f480807335209d9506227d",
+    "data/scenarios/service_cost_summary.csv": "61f89078305ae2620383a1d4c58189d944b001c5ef4830655b5dd54372df65ea",
+    "data/scenarios/service_scenarios.csv": "7ebdf11e6e4b0327a25346762155d3d0cd39c7c5f67b8c5345f6dd8ce526a106",
+    "results/scenario_costs/cost_composition.png": "4671bab6389326e068c985a10f7f47f4cbe1aacc992fcb1c2ca7e47cb4c0432f",
+    "results/scenario_costs/cost_sensitivity.png": "f3518540ea0e3c3ceefcf2540eea186e2b50421524a6f678f4c6c4f4e532eee7",
+    "results/scenario_costs/cost_sensitivity_analysis.csv": "c2c05be5e14ffa76a513b947ff2e7799415c672a33ea14b09839393b60337acb",
+    "results/scenario_costs/cost_sensitivity_contributions.csv": "9f21b36fcedfd2349e72fc89c39800ddb8d828060c3ed2c17e7098f562672d01",
+    "results/scenario_costs/task08_checks.json": "e2acca2e9cd29d28b4c8bb64a1a4774bedb44aa515609995faa5e2f8cc8460be",
+    "results/scenario_costs/task08_findings.md": "0fa8694fb42f40caf0f4e309b2586c6e31d4cbe1505885958c45ce31d1917823"
+  },
+  "note": "All code cells ran successfully in both working directories. Inputs were local; no cost lookup/API calls occurred. Notebook execution counts/output timestamps are not part of byte comparison."
+}

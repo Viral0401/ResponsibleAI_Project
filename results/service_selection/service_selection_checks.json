@@ -1,0 +1,56 @@
+{
+  "task": "06 evidence review and screening",
+  "date": "2026-12-04",
+  "sources": 47,
+  "candidates": 70,
+  "status_counts": {
+    "excluded": 30,
+    "conditional": 33,
+    "eligible": 7
+  },
+  "category_status_counts": {
+    "apartment_cleaning": {
+      "eligible": 3,
+      "excluded": 7,
+      "conditional": 6
+    },
+    "appliance_repair": {
+      "excluded": 15,
+      "conditional": 20
+    },
+    "handyman": {
+      "eligible": 4,
+      "conditional": 7,
+      "excluded": 8
+    }
+  },
+  "source_ids_resolve": true,
+  "unique_ids": true,
+  "initial_eligible_evidence_fields_checked": true,
+  "conditional_and_exclusion_reasons_present": true,
+  "repository_document_links_resolve": true,
+  "protected_hashes": {
+    "data/processed/final_zip_pairs.csv": "36e1049dfd508036fb86f86fd723d8f07818924442471e8c60cdc19aa03377cc",
+    "data/processed/final_experimental_zctas.csv": "265bb3f425260df08cb39bcadfcaa501f68e38f0f5849839bc1087dbdb488a6b",
+    "docs/ZIP_SELECTION_PROTOCOL.md": "f8d221c185f0f8d564b6b296422caf76ba08730278b7eff71631e5bcd1b0eddf"
+  },
+  "tracked_changes": [
+    "README.md",
+    "project_details.md"
+  ],
+  "all_other_tracked_files_unchanged": true,
+  "service_seed": null,
+  "final_service_selection_performed": false,
+  "cost_sheets_created": false,
+  "experimental_api_calls": false,
+  "commit_or_push_performed": false,
+  "limitations": "Checks verify local consistency and preservation, not independent commercial truth or complete cost calibration.",
+  "output_hashes": {
+    "docs/SERVICE_SELECTION_PROTOCOL.md": "4eda898e6ce98bc56e4d81c5079ca00215fa027e0dc6cc969984f728084e799d",
+    "docs/SERVICE_SELECTION_LITERATURE_REVIEW.md": "1b33ce2964d7c7063d480757d49ae2a0374a6238d8972e5648ea5dbb47b140e9",
+    "results/service_selection/service_selection_findings.md": "ea8348768ac21befbb09d6b0cfde8a44df97267585190e09e57173016c0dad02",
+    "results/service_selection/research_log.md": "e3b2430ed67c97148b6b2392ba4bc77346b36a74c7b5d3b66d30b7c7bc725f12",
+    "data/scenarios/service_candidate_pool.csv": "223681bf47e7b3098ab114e7d3c6d6439c397b06c6aa790206f30c0c026a668f",
+    "data/scenarios/service_evidence_sources.csv": "e15d3b4d783a9baca497ed3c5ee6c6c4bfc36bca85c93bbf70a35a92c210dd23"
+  }
+}

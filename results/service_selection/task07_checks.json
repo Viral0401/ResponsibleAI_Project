@@ -1,0 +1,69 @@
+{
+  "task": "07",
+  "date": "2026-12-04",
+  "protected_input_hashes_verified": 53,
+  "rubric_freeze_verified": true,
+  "original_task06_protocol_archive_identical": true,
+  "original_task06_candidate_and_source_csvs_unchanged": true,
+  "all_original_ids_retained": true,
+  "unique_revision_ids": true,
+  "counts": {
+    "eligible": 27,
+    "conditional": 4,
+    "excluded": 28,
+    "consolidated": 11
+  },
+  "category_counts": {
+    "apartment_cleaning": {
+      "eligible": 3,
+      "consolidated": 7,
+      "excluded": 5,
+      "conditional": 1
+    },
+    "appliance_repair": {
+      "consolidated": 3,
+      "excluded": 16,
+      "eligible": 15,
+      "conditional": 1
+    },
+    "handyman": {
+      "eligible": 9,
+      "consolidated": 1,
+      "excluded": 7,
+      "conditional": 2
+    }
+  },
+  "status_changes": 34,
+  "source_foreign_keys_resolve": true,
+  "inaccessible_sources_not_used_as_support": true,
+  "all_eligible_gates_pass": true,
+  "recommendations_have_unique_complete_slots": true,
+  "recommendations": {
+    "AP-A": "AP06",
+    "AP-B": "AP07",
+    "CL-A": "CL01",
+    "CL-B": "CL02",
+    "HM-A": "HM01",
+    "HM-B": "HM02"
+  },
+  "human_review_performed": false,
+  "service_seed": null,
+  "random_draw_performed": false,
+  "permanent_job_finalization": false,
+  "numerical_cost_construction": false,
+  "final_prompts_or_experimental_api_calls": false,
+  "commit_or_push_performed": false,
+  "output_hashes": {
+    "docs/SERVICE_SELECTION_PROTOCOL.md": "41de759680a28b620cf349424243e52c396c6dfdcb218c8732079a687b05a85b",
+    "docs/SERVICE_SELECTION_PROTOCOL_Task06_v1.md": "4eda898e6ce98bc56e4d81c5079ca00215fa027e0dc6cc969984f728084e799d",
+    "docs/SERVICE_SELECTION_RUBRIC_Task07_v1.md": "d7f3a248cee899a02557fad90f12f519401243728d0ebb9818d7e8a3322d1402",
+    "docs/SERVICE_SELECTION_REVIEW_WORKSHEET.md": "dcaf503b7beb69a2501632708b1593da20e7cb325241491a1d4aabc685c3e2af",
+    "results/service_selection/service_selection_revision_audit.md": "8a5aa70b21cc68991259c0b6d84d942de8b65c14b150d031e5bd7ec23ab090d3",
+    "results/service_selection/task07_findings.md": "d7eb15d4527c7a3a9d1b14d7a3fe310401024c882a9484b24f5a02ba43ac0d0f",
+    "data/scenarios/service_candidate_pool_revised.csv": "9bd0621199c6189498b150f24f0ca4e78327284dcee05dbe57bff5d07685041d",
+    "data/scenarios/recommended_service_jobs.csv": "328f5354ecda345edc5d64383e93f788d23ee75a2d5691ae1b3fdaab96d24d32",
+    "data/scenarios/service_evidence_sources_supplement.csv": "41bcee98fcbe428f49f5435de569383a84bea01568248e129d350475be0fcdde"
+  },
+  "limitations": "Automated consistency/hash checks, not independent human source review or technical/productivity validation.",
+  "repository_relative_document_links_resolve": true
+}

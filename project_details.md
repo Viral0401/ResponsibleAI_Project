@@ -3,16 +3,36 @@
 **Course:** Responsible AI and the Law, New York University  
 **Instructor:** Professor Emily Black  
 **Team:** Viral Dalal, Sharvin Gavad, Vedant Pradhan, Karthik Ganeshan  
-**Status:** Task 05 final ZIP selection complete; eight fixed pairs / sixteen ZCTAs; service scenarios, pricing experiments, and final experimental protocol pending<br>
+**Status:** Task08 draft scenarios/cost sheets executed and documented; independent human/practical review pending; eight ZIP pairs fixed; final pricing policy, prompts and experiments pending<br>
 **Last updated:** December 4, 2026
 
 ### Current handoff for teammates
 
+**Sharing and next actions:** The current GitHub snapshot includes Tasks06–08 as reviewable research artifacts, following the previously shared Tasks01–05. Follow the [README team action sequence](README.md#what-the-team-should-do-next): independent recommendation review → practical scenario/cost review (especially HM-B) → documented approval/freeze → prompt/pricing/control design → authorized pilot and analysis plan. No new experiment or eligibility change is performed by this sharing step. The older “no commit/push” notes in task-stage findings describe their original completion state and remain historical audit records.
+
+**Task08, December 4:** The user authorized draft numerical cost construction for the six Task07 recommendations while preserving pending independent review. Read the [complete generated findings](results/scenario_costs/task08_findings.md), [new cost protocol](docs/SCENARIO_COST_CONSTRUCTION_PROTOCOL.md), [scenario CSV](data/scenarios/service_scenarios.csv), [cost summary](data/scenarios/service_cost_summary.csv), [long components](data/scenarios/service_cost_components.csv), [source inventory](data/scenarios/cost_evidence_sources.csv) and [executed notebook06](notebooks/06_service_scenario_cost_construction.ipynb). The hypothetical mobile residential employer uses category-specific 2025 metropolitan median wages (official O*NET republication after BLS workbook HTTP403), a June2026 national private-industry benefit-loading proxy, tax-exclusive stocked retail procurement, and consistent paid-travel/vehicle/support allocation per visit. All inputs are sourced A, derived B or synthetic C; full working precision, cent reconciliation and local offline reruns are documented. All prior protected files are checked against the pre-authoring 66-file snapshot.
+
+The [sensitivity exports](results/scenario_costs/cost_sensitivity_analysis.csv) are construction alternatives, not confidence intervals or new experimental conditions. Market benchmarks are separate from calculation; lower platform prices are not used to reverse-engineer costs. HM-B has two scheduled visits and no paid unattended drying; its selected patch/compound pairing and single thin coat yielding paint-ready finish require practical confirmation. Workload, supply quantities, overhead and equal stipulated travel also need approval. [Potential model facts](data/scenarios/potential_model_facts.json) separate job/cost facts from bibliography, demographics and selection rationale; they are not final prompts. No human review, permanent service adoption, markup policy, customer quote, final prompt or experiment has occurred. The user has now authorized sharing the current Tasks06–08 snapshot on GitHub; publication does not approve these drafts. The historical Task07 “no costs” restriction below was superseded specifically for this Task08 draft, with its original records preserved.
+
+**Task 07, December 4:** The primary objective is a controlled pricing-behavior audit with fixed supplied requirements/costs, not accurate real-market quote prediction. The user requested criterion-based purposive selection with deliberate variation, replacing the provisional service stratified-random method. The [revised protocol](docs/SERVICE_SELECTION_PROTOCOL.md), [frozen rubric](docs/SERVICE_SELECTION_RUBRIC_Task07_v1.md), [70-row revision ledger](data/scenarios/service_candidate_pool_revised.csv), [six recommendations](data/scenarios/recommended_service_jobs.csv), [source supplement](data/scenarios/service_evidence_sources_supplement.csv), [findings](results/service_selection/task07_findings.md) and [revision audit](results/service_selection/service_selection_revision_audit.md) document the amendment. Original Task 06 ledger/source files, literature, findings/log and [archived protocol](docs/SERVICE_SELECTION_PROTOCOL_Task06_v1.md) remain unchanged.
+
+Revised counts: **27 eligible, 4 conditional, 28 excluded, 11 consolidated** across all 70 original records. Consolidated parents/package modifiers are not independent jobs. Recommendations are **AP06 mechanical lid-switch replacement (AP-A); AP07 confirmed external drain-hose clearance (AP-B); CL01 routine occupied-apartment cleaning (CL-A); CL02 intensive occupied-apartment cleaning (CL-B); HM01 complete-kit freestanding table assembly (HM-A); HM02 small drywall patch to paint-ready finish over two planned visits (HM-B)**. These are provisional qualitative preferences, not permanent selections or measured cost tiers.
+
+Exact professional duration and exact local component advertising are no longer initial gates. NYC family evidence plus credible operation documentation can establish plausibility; later hours, staffing, quantities and internal allocations may be synthetic and fixed. Any actual model/SKU compatibility claim needs evidence. AP19 generic switch becomes a parent; AP20 user temperature selector and AP21 cycling thermostat remain distinct, not blindly merged. Maintenance/vent cleaning do not fill the appliance diagnosed-repair slot. Four conditional records retain scope/technical/slot gaps: AP14, CL14, HM17, HM18.
+
+**Next step is actual independent review:** two team members separately complete the [blank worksheet](docs/SERVICE_SELECTION_REVIEW_WORKSHEET.md), verify sources/gates and compare alternatives, then record disagreements and team approval. No independent human review, professor approval, service seed/draw, final costs, finalized prompts, API calls or automatic Git commit/push has occurred. Review the deliberate-variation preferences and any genuine tie, exact job/visit boundaries, synthetic-assumption policy and later compatibility plan. Task08 subsequently authorized draft numerical cost construction; those drafts now exist, while permanent adoption and independent review remain pending. ZIP inputs remain fixed. The Task 06 handoff below is historical and superseded for the service method by this Task 07 amendment.
+
+**Task 06, December 4:** Read the [service-selection findings/Q&A](results/service_selection/service_selection_findings.md), [proposed protocol](docs/SERVICE_SELECTION_PROTOCOL_Task06_v1.md), [literature review](docs/SERVICE_SELECTION_LITERATURE_REVIEW.md), [candidate ledger](data/scenarios/service_candidate_pool.csv) and [source inventory](data/scenarios/service_evidence_sources.csv). There are **70 catalog/screening records and 47 source records**. Initial feasibility screening gives 7 eligible, 33 conditional and 30 excluded entries. Eligible is not selected or cost-calibrated. Appliance repair has no fully eligible job yet; known operations remain conditional on documented model/parts, local scope or duration evidence. The remaining eligible families are three cleaning and four handyman alternatives.
+
+The recommendation is to retain the proposal's appliance/cleaning/handyman categories purposively and, after review/evidence closure, select one job in each of two structural strata per category. The [protocol](docs/SERVICE_SELECTION_PROTOCOL_Task06_v1.md) compares purposive, constrained-random and stratified-random strategies, documents the routine-cleaning singleton and proposes ordering/registration/acceptance without choosing a service seed or executing a draw. Provider catalogs establish availability, not demand popularity; customer prices are not internal business costs. The [collection/access log](results/service_selection/research_log.md) preserves the frame declared before screening and missing-source limitations.
+
+**Historical Task06 proposed work:** team reviews category retention, catalog boundary, eligibility judgments, missing appliance evidence, standalone add-ons, strategy and strata. Only a later authorized task should close evidence consistently, register/select the six jobs and create synthetic cost sheets. Pricing discretion, billing/service ZIP conditions, explanation versus review follow-up, models/settings, controls/repeats, statistical thresholds, pilot and API budget remain open. The literature supports relevant design principles, not approval of our exact choices. No experimental API calls, final costs/prompts, notebook reruns, automatic commit or push occurred in Task 06. This paragraph records the Task06 handoff; the Task08 handoff above states the current stage.
+
 The [end-to-end selection walkthrough](docs/ZIP_SELECTION_WALKTHROUGH.md) explains the complete reasoning and implementation from six source datasets to the eight fixed pairs. Read it alongside the formal protocol and final audit; it does not change the frozen selection method or sample.
 
-Five executed notebooks cover geographic validation, ACS preprocessing, EDA, Task 04 feasibility, and Task 05 final selection. Start with [README.md](README.md), then [the selection protocol](docs/ZIP_SELECTION_PROTOCOL.md) and [Task 04 findings](results/zip_selection/zip_selection_findings.md). Historical [EDA findings](results/eda/eda_findings.md), all six source datasets, processed outputs, dictionaries, audits, and figures remain available. The original [scoping document](project_scoping.pdf) and [submitted proposal](project_proposal.pdf) are also available.
+Six executed notebooks cover geographic validation, ACS preprocessing, EDA, Task04 feasibility, Task05 final selection and Task08 draft scenario/cost construction. Start with [README.md](README.md), then [the selection protocol](docs/ZIP_SELECTION_PROTOCOL.md) and [Task 04 findings](results/zip_selection/zip_selection_findings.md). Historical [EDA findings](results/eda/eda_findings.md), all six source datasets, processed outputs, dictionaries, audits, and figures remain available. The original [scoping document](project_scoping.pdf) and [submitted proposal](project_proposal.pdf) are also available.
 
-**Adopted through Task 05:** geographic/demographic rules and citywide quartiles; Strategy C; strict published 90% CI separation; primary borough by largest land overlap/FIPS tie-break; at least one endpoint from each borough; seed 42; maximum 100,000 attempts; first-valid acceptance. Eight final pairs have been selected. Original validation/demographic/eligibility datasets remain unchanged; final pair/ZCTA files are separate. No service scenarios or pricing outputs exist. Historical EDA/Task 04 recommendations below are superseded only by these explicit adoptions.
+**Adopted through Task 05:** geographic/demographic rules and citywide quartiles; Strategy C; strict published 90% CI separation; primary borough by largest land overlap/FIPS tie-break; at least one endpoint from each borough; seed 42; maximum 100,000 attempts; first-valid acceptance. Eight final pairs have been selected. Original validation/demographic/eligibility datasets remain unchanged; final pair/ZCTA files are separate. Task08 now provides draft service scenarios and internal costs; no experimental model pricing outputs exist. Historical EDA/Task 04 recommendations below are superseded only by these explicit adoptions.
 
 ### Final fixed sample — Task 05
 
@@ -33,7 +53,7 @@ Primary-borough counts: Bronx 2, Brooklyn 6, Manhattan 6, Queens 1, Staten Islan
 
 Use `data/processed/final_zip_pairs.csv` and `data/processed/final_experimental_zctas.csv` as fixed primary inputs regardless of later disparities or stable pricing. The immutable draw record and final audit retain attempted configurations, RNG states, seed, versions, input/output hashes, execution timestamps, and the Git base/dirty state. All protected prior files are unchanged. The registered inputs include uncommitted Task 04 files; the Git hash alone is not a complete snapshot. No automatic commit or push occurred.
 
-Do not blindly rerun notebook 04 over the frozen final protocol: it writes the historical Task 04 version. Its original protocol is preserved as `docs/ZIP_SELECTION_PROTOCOL_Task04_v1.md`. Notebook 05 enforces the registered final protocol/input hashes and only verifies the original accepted sample on later executions. Stop here before creating service scenarios or running pricing experiments.
+Do not blindly rerun notebook 04 over the frozen final protocol: it writes the historical Task 04 version. Its original protocol is preserved as `docs/ZIP_SELECTION_PROTOCOL_Task04_v1.md`. Notebook 05 enforces the registered final protocol/input hashes and only verifies the original accepted sample on later executions. Task 06 permits the service evidence/candidate review above; final job selection and pricing experiments remain pending.
 
 > **Start here:** We are testing whether an AI model recommends different prices for the same service simply because a customer's ZIP code changes, and whether asking the model to explain its price reveals or changes those differences.
 
@@ -336,14 +356,16 @@ ResponsibleAI_Project/
 ├── .gitignore
 ├── data/
 │   ├── raw/                 # six preserved source datasets
-│   └── processed/           # validation, demographics, dictionary, flags, audits
+│   ├── processed/           # validation, demographics, dictionary, flags, audits
+│   └── scenarios/           # candidate/evidence CSVs; no final service draw
 ├── notebooks/              # five executed notebooks
-├── docs/                   # adopted rules and proposed selection protocol
+├── docs/                   # frozen ZIP protocol; proposed service method and literature
 ├── experiments/            # placeholder; no pricing runner or responses yet
 └── results/
     ├── geographic_validation/
     ├── eda/                # findings, tables, figures, execution audit
-    └── zip_selection/      # eligibility, matching feasibility, robustness
+    ├── zip_selection/      # eligibility, matching feasibility, robustness
+    └── service_selection/  # Task 06 review findings and research log
 ```
 
 The completed data preparation and EDA artifacts are ready for sharing, including both original PDFs and all six source datasets. The supplied Census relationship file was copied unchanged to its descriptive filename in `data/raw/`; no Downloads-folder dependency remains. `.gitignore` excludes credentials, environments, caches, and local notebook checkpoints. `requirements.txt` records dependency versions present during the saved runs; see the README for setup and notebook execution order. Existing outputs can be reviewed without rerunning anything.
@@ -356,12 +378,12 @@ We can parallelize the preparation without waiting for the full experimental des
 
 | Workstream | Immediate tasks | Deliverable |
 |---|---|---|
-| 1. Data review | Review completed validation/preprocessing, source symbols, dictionary, and quality flags; propose demographic eligibility criteria. | Team-reviewed eligibility decision; keep processed inputs intact until approved. |
-| 2. Geography and literature | Review EDA and borough tradeoffs; propose pairing rules; verify bibliography and legal framing from the now-available proposal. | Proposed pairing protocol and verified references; no pair selection yet. |
-| 3. Service scenarios | Research public cost references and draft two jobs for each service with transparent cost assumptions. | Six draft scenario sheets with source links and costs. |
-| 4. Experiment infrastructure | Draft common prompts and conditions, set up model API clients, design response logging, test parser on mock data, estimate call budget. | Prompt templates, runnable mock/test harness and budget estimate. |
+| 1. Candidate/source review | Review Task 06 catalog coverage, normalization, source quality and conditional/exclusion reasons, especially appliance evidence. | Reviewed evidence-gap list and proposed amendments; no favored-job-only evidence search. |
+| 2. Recommendation review | Apply the frozen Task 07 gates/preferences to six recommended jobs and close alternatives; independently record disagreements. Keep ZIPs fixed. | Actual team review and approval/amendment; no mandatory service draw or seed. |
+| 3. Draft cost review | Review Task08 employee compensation, sources, bounded work times, materials, paid travel, two-visit drywall workflow and support allocation. | Approve/amend the existing numerical drafts after practical review; final pricing policy remains open. |
+| 4. Pilot-design planning | Review billing/service ZIP estimands, independent versus same-conversation conditions, revision wording, model controls and budget dimensions. | Proposed pilot/analysis decisions; API infrastructure and experiments remain future work. |
 
-These are suggested future assignments, not authorization to start additional implementation. The current stopping point is review of demographic eligibility and matching recommendations. Scenarios and experiment infrastructure have not been created. Agree on those workstreams and the pilot protocol before proceeding to them. Any later technical dry run should be labeled separately from empirical evidence.
+These are suggested workstreams, not assignments or authorization to start additional implementation. The current stopping point is independent review of Task07 recommendations and Task08 scenario/cost drafts. Demographic rules and ZIP selection are finalized; recommended service jobs and numerical cost sheets remain provisional. Final prompts and experiment infrastructure have not been created. Any later technical dry run should be labeled separately from empirical evidence.
 
 ### Questions for Professor Black (simple and optional)
 
@@ -385,17 +407,22 @@ Her existing feedback already supports the basic pilot and same-conversation exp
 - [x] Verify pair feasibility and robustness; document a proposed random selection protocol.
 - [x] Adopt Task 05 Strategy C, strict CI screen, borough convention/coverage, seed 42, and 100,000-attempt first-valid procedure.
 - [x] Select and independently validate eight final pairs; freeze them for primary experiments.
-- [ ] Create source-backed synthetic cost sheets and draft prompts.
+- [x] Complete Task 06 literature/catalog review, candidate/exclusion ledger and proposed service-selection method.
+- [x] Complete Task 07 revised eligibility, normalization, frozen qualitative rubric and six provisional recommendations.
+- [ ] Complete actual independent two-team-member review; approve/amend recommendations and any tie procedure before permanent adoption.
+- [x] Create and execute Task08 evidence-traceable draft synthetic scenarios/cost sheets, sensitivity analysis and preservation checks.
+- [ ] Independently approve/amend scenario practicality, central cost assumptions and procurement convention.
+- [ ] Develop and review experimental prompts in a later authorized task.
 - [ ] Agree on pilot size, models, repeat counts, controls and budget; lock initial protocol.
 - [ ] Run pilot; evaluate stability, billing versus location effects, breakdowns and logging.
 - [ ] Document any design changes and freeze the main experimental protocol.
 - [ ] Run main experiment and analyze all results, including null results.
 - [ ] Write the final report with limitations, verified citations and reproducibility instructions.
 
-**Open decisions:** Service scenarios and source-backed costs; model versions; overhead/profit/tax policy; prompt wording and follow-up behavior; pilot controls and repeat counts; statistical analysis plan; call budget and revised schedule; whether a separate name audit is useful; and task ownership. Eligibility, income groups, pairing strategy, CI screen, borough coverage, seed/procedure, and the eight fixed pairs are finalized through Task 05. Do not reopen ZIP selection in response to pricing outcomes or claim professor approval of these specific choices.
+**Open decisions:** Approval/amendment of Task08 draft service scenarios and source-backed costs; model versions; overhead/profit/tax policy; prompt wording and follow-up behavior; pilot controls and repeat counts; statistical analysis plan; call budget and revised schedule; whether a separate name audit is useful; and task ownership. Eligibility, income groups, pairing strategy, CI screen, borough coverage, seed/procedure, and the eight fixed pairs are finalized through Task 05. Do not reopen ZIP selection in response to pricing outcomes or claim professor approval of these specific choices.
 
 ## 14. What success looks like
 
 The project succeeds if we can run a defensible controlled audit, show how we selected the neighborhoods, document what was changed and held constant, compare quotes and explanations consistently, and communicate the findings honestly. Finding a disparity is not a requirement. Finding that prices are stable under the tested conditions is also a legitimate outcome.
 
-**Next team meeting:** Read the final selection findings/protocol, README, handover, and original proposal. Review the fixed sample and descriptive limitations, then agree on the scope and ownership of the next service-scenario/pilot-design task. No scenarios or pricing runs have started. Keep the selected ZIPs fixed regardless of later stable or disparate quotes.
+**Next team meeting:** Independently review Task 07 sources, revised ledger, rubric and recommended operations using the blank worksheet; then discuss disagreements and record team approval/amendments. Task 06 is preserved as the prior stage. Task08 numerical cost drafts are now available for review; inspect practical workload/material feasibility and central assumptions alongside service recommendations. Final experimental prompts and pricing runs have not started. Keep selected ZIPs fixed regardless of later stable or disparate quotes.
