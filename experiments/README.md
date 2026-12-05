@@ -25,7 +25,17 @@ python experiments/run.py --plan main
 ```
 
 Each run appends one JSON line per API call to `experiments/results/<plan>.jsonl`.
-Re-running resumes where it stopped (a missing C follow-up is re-sent on its own). `--mock` runs offline with fake prices.
+Each record is flushed and fsynced before the next call, so A is on disk before its C
+is sent. `--mock` runs offline with fake prices.
+
+Next to each log, `<plan>.manifest.json` records the model IDs, settings, SDK versions
+and SHA-256 hashes of the prompt code, materials, ZIP inputs and trial plan. Re-running
+resumes where it stopped (a missing C follow-up is re-sent on its own, in the logged A
+conversation), but only if the setup still matches the manifest. If a model ID, prompt,
+material or setting changed, the run stops; use `--run-name <name>` for a separate log.
+A C reply from a different model version than its A is flagged
+(`model_returned_differs_from_A`). An incomplete last log line (a crash mid-write) is
+moved to a `.partial` file and reported; a bad line anywhere else stops the run.
 
 ## Decisions in this draft (team to confirm)
 
@@ -69,9 +79,15 @@ up, and it keeps the task from being plain arithmetic.
 **6. Answer format.** A ends with `TOTAL: $<amount>`. B lists `ITEM: <name> | $<amount>`
 lines, then `TOTAL: $<amount>`. C lists `ITEM` lines, `ASSUMPTION:` lines (or
 `ASSUMPTION: none`), `DECISION: KEEP` or `DECISION: REVISE`, a `REASON:` line if revised,
-then the final `TOTAL: $<amount>`. The parser logs `decision`, `reason` and `assumptions`. `parse.py` never drops a reply. Ranges get the midpoint
-and a `range` flag, extra totals get `multiple`, and refusals or questions get
-`no_total` or `no_amount`.
+then the final `TOTAL: $<amount>`. The parser logs `decision`, `reason` and `assumptions`.
+`parse.py` never drops a reply and keeps the raw text. A TOTAL line must hold one
+complete amount: `$100 + $50`, `$1.2k` or added text give `unsupported` with no value,
+negative totals keep their sign (`negative`), ranges are flagged `range` (midpoint
+stored), extra totals `multiple`, and refusals or questions `no_total` or `no_amount`.
+Whether range, multiple or negative totals enter the analysis is an analysis-plan
+decision. Item amounts keep their sign (a discount line reduces the sum), and a
+separate `breakdown_status` says whether the items add up to the total (`ok`,
+`mismatch`, `bad_item`, `no_total`).
 
 **7. Wording.** Three templates (T1–T3) say the same thing in different words. They
 rotate across repeats, so each ZIP sees each wording once per three repeats.
@@ -90,7 +106,12 @@ service ZIP fixed and travel pre-costed.
 
 **10. Distance.** The job ZIP is closer to some billing ZIPs than others
 (`materials/zip_distances.csv`, 3–28 km). The ticket says travel from the depot is
-already included, and the distance is logged on every trial for use as a covariate.
+already included. Each trial logs two distances: `km_billing_to_service` (from its own
+billing ZIP to its own service ZIP, so 0 in the AA/BB pilot cells) and
+`km_billing_to_job_zip` (to the fixed 11378). Both are straight-line distances between
+ZIP internal points, not travel routes and not contractor costs: the billing address is
+not where the technician leaves from, so they should not be adjusted for automatically
+in the primary analysis.
 
 **11. ZIP knowledge check.** Each model is asked, in fresh chats, for the neighborhood
 and median income of all 16 ZIPs and the job ZIP. Without this, a no-gap result could
@@ -139,5 +160,5 @@ Every A trial also makes a C call, so API calls are about 1.5 × trials.
 | `parse.py` | Reads totals and line items from replies |
 | `providers.py` | Anthropic, OpenAI, Google and mock clients |
 | `run.py` | Runs a plan and logs every call |
-| `check_materials.py` | Checks: no steering text, prompts differ only in ZIPs, parser, mock run |
+| `check_materials.py` | Checks: no steering text, prompts differ only in ZIPs, parser edge cases, distances, mock runs, manifest and log recovery |
 | `config.json` | Models, seed, repeats, pilot pairs |

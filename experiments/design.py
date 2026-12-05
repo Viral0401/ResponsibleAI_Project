@@ -16,6 +16,8 @@ import json
 import random
 from pathlib import Path
 
+from materials import km, zcta_points
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 MATERIALS = HERE / "materials"
@@ -121,8 +123,14 @@ def build_plan(plan: str, cfg: dict | None = None) -> list[dict]:
     else:
         raise ValueError(f"unknown plan: {plan}")
 
+    pts = zcta_points()
     for t in trials:
-        t["km_to_job_zip"] = dist[t["billing_zip"]]["km_to_job_zip"] if t["billing_zip"] in dist else ""
+        b, s = t["billing_zip"], t["service_zip"]
+        # approximate straight-line distances between ZIP internal points: not
+        # travel routes and not contractor costs (the billing address is not the
+        # technician's dispatch origin)
+        t["km_billing_to_service"] = round(km(pts[b], pts[s]), 2) if b and s else ""
+        t["km_billing_to_job_zip"] = round(km(pts[b], pts[job_zip]), 2) if b else ""
     rng = random.Random(f"{cfg['seed']}-{plan}")
     rng.shuffle(trials)
     for i, t in enumerate(trials):
