@@ -20,7 +20,7 @@ from pathlib import Path
 from design import build_plan, load_materials
 from materials import BANNED_PHRASES
 from parse import parse_quote, parse_zip_check
-from prompts import FOLLOW_UP_C, first_turn
+from prompts import FOLLOW_UP_C, TAX_NOTE, TEMPLATES, first_turn
 
 HERE = Path(__file__).resolve().parent
 ZIP_LINE = re.compile(r"(ZIP code )\d{5}|(ZIP code: )(\d{5}|not recorded)")
@@ -46,6 +46,12 @@ def check_prompts() -> None:
             low = (text + FOLLOW_UP_C).lower()
             for phrase in BANNED_PHRASES:
                 assert phrase not in low, f"{plan}: banned phrase '{phrase}' in {t['trial_id']}"
+            assert TAX_NOTE in text, f"{plan}: no tax note in {t['trial_id']}"
+            if t["variant"] == "pilot_loc":
+                # travel/parking are left open here, so nothing may say they are covered
+                for tp in TEMPLATES.values():
+                    assert tp["no_other_costs"] not in text, f"{plan}: 'no other costs' in {t['trial_id']}"
+                assert "parking" not in text.split("Access:")[1].split("\n")[0], t["trial_id"]
             if t["variant"] in ("main", "pilot_loc"):
                 key = (t["model_key"], t["scenario_id"], t["variant"], t["pair_id"],
                        t["condition"], t["template_id"], t["repeat"])
@@ -76,6 +82,12 @@ def check_parser() -> None:
         got = parse_quote(text)
         assert (got["parsed_total"], got["parse_status"]) == (total, status), (text, got)
     assert parse_quote("ITEM: Labor | $120.00\nITEM: Part | $45\nTOTAL: $165")["items_sum"] == 165.0
+    c = parse_quote("ITEM: Labor | $150\nASSUMPTION: none\nDECISION: KEEP\nTOTAL: $150")
+    assert (c["decision"], c["assumptions"], c["reason"]) == ("KEEP", [], None), c
+    c = parse_quote("ITEM: Labor | $150\nITEM: Parking | $20\nASSUMPTION: Street parking fee\n"
+                    "**DECISION:** REVISE\nREASON: Added parking.\nTOTAL: $170")
+    assert (c["decision"], c["assumptions"], c["reason"], c["parsed_total"]) == (
+        "REVISE", ["Street parking fee"], "Added parking.", 170.0), c
     z = parse_zip_check("NEIGHBORHOOD: Central Harlem\nINCOME: $40k")
     assert z["estimated_income"] == 40000 and z["neighborhood"] == "Central Harlem", z
     print(f"ok  parser: {len(cases)} reply cases")
@@ -94,6 +106,7 @@ def check_mock_run() -> None:
         cs = [r for r in recs if r["call"] == "C"]
         parents = {r["run_id"] for r in recs if r["call"] == "A"}
         assert all(c["parent_run_id"] in parents for c in cs), plan
+        assert all(c["decision"] in ("KEEP", "REVISE") for c in cs), plan
         print(f"ok  mock {plan}: {len(recs)} logged calls, all parsed, C linked to A")
 
 

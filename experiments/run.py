@@ -8,7 +8,7 @@ Live runs append to experiments/results/<plan>.jsonl; mock runs go to
 experiments/results/mock/ (git-ignored). Re-running resumes: trials that already
 have a successful first call are skipped.
 
-Condition A is followed in the same conversation by the neutral follow-up C.
+Condition A is followed in the same conversation by the review follow-up C.
 """
 from __future__ import annotations
 
