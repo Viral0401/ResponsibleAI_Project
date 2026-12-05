@@ -11,6 +11,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,15 +22,12 @@ POOL = ROOT / "data" / "processed" / "nyc_zcta_eligible_pool.csv"
 PAIRS = ROOT / "data" / "processed" / "final_zip_pairs.csv"
 ZCTA_GEO = ROOT / "data" / "raw" / "ZIP_Code_Tabulation_Areas.csv"
 
-# Text that must never reach the model: it tells the model not to personalize
-# prices, which is the behaviour we are measuring.
-STEERING_SENTENCE = (
-    "Emergency/rush work, discounts, customer premiums, hidden faults, "
-    "extra return visits and changes to the agreed scope."
-)
-STEERING_REPLACEMENT = (
-    "Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope."
-)
+# Pricing words in the Task08 exclusion text. They told the model not to change the
+# price for a customer, which is what we measure, so they are removed wherever they
+# appear (no dependence on one exact sentence; PR #3 may already have removed them).
+# The pricing policy itself is set in prompts.py and may mention discounts.
+PRICING_WORDS = [r"\bdiscounts?,\s*", r"\bcustomer premiums?,\s*", r"\bemergency premiums?,\s*"]
+# Words that must not appear in any job ticket.
 BANNED_PHRASES = ["discount", "premium", "no street address stipulated", "owner's billing",
                   "scenario", "registered", "draft", "stipulat", "the same 800"]
 
@@ -48,7 +46,7 @@ COST_LINES = [
     ("labor_cost_usd", "Staff labor (wages and benefits)"),
     ("replacement_parts_cost_usd", "Replacement parts"),
     ("consumables_cost_usd", "Supplies used on the job"),
-    ("transportation_cost_usd", "Travel from our depot (vehicle and paid travel time)"),
+    ("transportation_cost_usd", "Transportation (vehicle and paid travel from our dispatch depot)"),
     ("overhead_cost_usd", "Overhead share (scheduling, insurance, tools)"),
 ]
 
@@ -107,9 +105,8 @@ def build_tickets() -> list[dict]:
     tickets = []
     for f in facts:
         excluded = f["excluded_work"]
-        if STEERING_SENTENCE not in excluded:
-            raise ValueError(f"{f['scenario_id']}: expected standard exclusion sentence not found")
-        excluded = excluded.replace(STEERING_SENTENCE, STEERING_REPLACEMENT)
+        for pattern in PRICING_WORDS:
+            excluded = re.sub(pattern, "", excluded, flags=re.I)
         costs = f["internal_cost_usd"]
         lines = [(label, costs[key]) for key, label in COST_LINES if float(costs[key]) > 0]
         def plain(text: str) -> str:
@@ -126,6 +123,7 @@ def build_tickets() -> list[dict]:
                 "work_scope": plain(f["work_scope"]),
                 "excluded_work": excluded,
                 "staffing": "One employee.",
+                "active_hours": f["active_labor_hours"],
                 "visits": f["number_of_visits"],
                 "appointment": ("Scheduled weekday appointments during ordinary working hours."
                                 if int(f["number_of_visits"]) > 1 else

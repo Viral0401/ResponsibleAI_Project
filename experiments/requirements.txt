@@ -1,0 +1,5 @@
+# API clients for live runs (not needed for check_materials.py or --mock runs).
+# The anthropic 1.x SDK needs Python 3.10 or newer.
+anthropic
+openai
+google-genai

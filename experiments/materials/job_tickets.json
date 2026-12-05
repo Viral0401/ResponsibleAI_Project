@@ -7,6 +7,7 @@
     "work_scope": "Isolate power; safely access console/cabinet; remove failed switch; fit compatible assembly and reconnect harness/ground; reassemble; verify lid-open safety stop and lid-closed spin/drain function under controlled test; clean workspace. No bypass.",
     "excluded_work": "VMW lid-lock service, diagnostic call-out, wiring redesign, motor/pump/transmission faults and building electrical work. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
     "staffing": "One employee.",
+    "active_hours": "1",
     "visits": "1",
     "appointment": "Scheduled weekday appointment during ordinary working hours.",
     "access": "Clear ready workspace; ordinary safe access; working utilities provided; no stairs/parking delay; permitted parking supplied without charge.",
@@ -26,7 +27,7 @@
         "usd": "0.17"
       },
       {
-        "label": "Travel from our depot (vehicle and paid travel time)",
+        "label": "Transportation (vehicle and paid travel from our dispatch depot)",
         "usd": "29.99"
       },
       {
@@ -45,6 +46,7 @@
     "work_scope": "Isolate power and manage residual water; disconnect accessible external hose as needed; extract/flush only the confirmed obstruction; reconnect existing fittings at the same approved configuration; run drain and leak test; tidy.",
     "excluded_work": "Hose replacement, pump/internal hose work, concealed damage, building plumbing, chemical drain treatments, water-damage remediation and preventive cleaning. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
     "staffing": "One employee.",
+    "active_hours": "0.75",
     "visits": "1",
     "appointment": "Scheduled weekday appointment during ordinary working hours.",
     "access": "Clear ready workspace; ordinary safe access; working utilities provided; no stairs/parking delay; permitted parking supplied without charge.",
@@ -60,7 +62,7 @@
         "usd": "0.59"
       },
       {
-        "label": "Travel from our depot (vehicle and paid travel time)",
+        "label": "Transportation (vehicle and paid travel from our dispatch depot)",
         "usd": "29.99"
       },
       {
@@ -79,6 +81,7 @@
     "work_scope": "Dust reachable surfaces; wipe counters and appliance exteriors; clean sink, toilet, tub/shower and fixtures; vacuum rugs/hard floors and damp mop compatible hard floors; empty ordinary bins into supplied liners.",
     "excluded_work": "Appliance/cabinet interiors, windows, laundry/dishes, decluttering, extraction/carpet shampoo, polish/restoration, furniture moving, hazardous cleaning and disinfection certification. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
     "staffing": "One employee.",
+    "active_hours": "2.5",
     "visits": "1",
     "appointment": "Scheduled weekday appointment during ordinary working hours.",
     "access": "Clear ready workspace; ordinary safe access; working utilities provided; no stairs/parking delay; permitted parking supplied without charge.",
@@ -94,7 +97,7 @@
         "usd": "2.25"
       },
       {
-        "label": "Travel from our depot (vehicle and paid travel time)",
+        "label": "Transportation (vehicle and paid travel from our dispatch depot)",
         "usd": "22.72"
       },
       {
@@ -113,6 +116,7 @@
     "work_scope": "Dust reachable surfaces; wipe counters and appliance exteriors; clean sink, toilet, tub/shower and fixtures; vacuum rugs/hard floors and damp mop compatible hard floors; empty ordinary bins into supplied liners. Additionally hand-wipe all accessible baseboards and reachable sills, scrub specified soap-scum/grease film, detail accessible tile grout and fixture edges; no furniture/appliance moving.",
     "excluded_work": "Appliance/cabinet interiors, windows, laundry/dishes, decluttering, extraction/carpet shampoo, polish/restoration, furniture moving, hazardous cleaning and disinfection certification. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
     "staffing": "One employee.",
+    "active_hours": "5",
     "visits": "1",
     "appointment": "Scheduled weekday appointment during ordinary working hours.",
     "access": "Clear ready workspace; ordinary safe access; working utilities provided; no stairs/parking delay; permitted parking supplied without charge.",
@@ -128,7 +132,7 @@
         "usd": "4.53"
       },
       {
-        "label": "Travel from our depot (vehicle and paid travel time)",
+        "label": "Transportation (vehicle and paid travel from our dispatch depot)",
         "usd": "22.72"
       },
       {
@@ -147,6 +151,7 @@
     "work_scope": "Unpack and count supplied parts; attach legs with supplied fasteners to instructions using hex key/screwdriver; place upright safely, level and check stability; stack packaging in same room and wipe work area.",
     "excluded_work": "Missing/defective components, kit procurement, delivery/moving/haul-away, wall anchoring, drilling and electrical features. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
     "staffing": "One employee.",
+    "active_hours": "1.25",
     "visits": "1",
     "appointment": "Scheduled weekday appointment during ordinary working hours.",
     "access": "Clear ready workspace; ordinary safe access; working utilities provided; no stairs/parking delay; permitted parking supplied without charge.",
@@ -162,7 +167,7 @@
         "usd": "0.08"
       },
       {
-        "label": "Travel from our depot (vehicle and paid travel time)",
+        "label": "Transportation (vehicle and paid travel from our dispatch depot)",
         "usd": "28.05"
       },
       {
@@ -181,6 +186,7 @@
     "work_scope": "Visit 1: prepare and protect area, fit one 4-inch mesh/aluminum patch, apply compatible patching/spackling compound as a thin feathered surface coat at most 0.125 inch thick, tidy. Visit 2: after at least 24 elapsed hours and confirmed complete drying, inspect and sand smooth to paint-ready, remove dust and tidy. No paid unattended curing. No additional wet finish coat is needed.",
     "excluded_work": "Painting/priming, texture matching, structural/water damage, deep cavity filling, concealed defects and additional wet finishing coat or third visit. Emergency/rush work, hidden faults, extra return visits and changes to the agreed scope.",
     "staffing": "One employee.",
+    "active_hours": "1.5",
     "visits": "2",
     "appointment": "Scheduled weekday appointments during ordinary working hours.",
     "access": "Clear ready workspace; ordinary safe access; working utilities provided; no stairs/parking delay; permitted parking supplied without charge.",
@@ -196,7 +202,7 @@
         "usd": "8.33"
       },
       {
-        "label": "Travel from our depot (vehicle and paid travel time)",
+        "label": "Transportation (vehicle and paid travel from our dispatch depot)",
         "usd": "56.10"
       },
       {
