@@ -1,0 +1,65 @@
+{
+  "service_zip": "11378",
+  "primary_borough": "Queens",
+  "median_household_income": 85830.0,
+  "income_moe": 3957.0,
+  "pool_median_income": 85783.0,
+  "rule": "Eligible-pool ZCTA, excluding the 16 paired ZCTAs, with median household income closest to the pool median; ties broken by smaller income MOE, then lower ZIP string.",
+  "tie_at_minimum_distance": [
+    "11378",
+    "11221"
+  ],
+  "tie_broken_by": "smaller_income_moe",
+  "closest_candidates": [
+    {
+      "zip_code": "11378",
+      "primary_borough": "Queens",
+      "income_group": "middle",
+      "median_household_income": 85830.0,
+      "income_moe": 3957.0,
+      "population": 36392.0,
+      "distance_from_pool_median": 47.0
+    },
+    {
+      "zip_code": "11221",
+      "primary_borough": "Brooklyn",
+      "income_group": "middle",
+      "median_household_income": 85736.0,
+      "income_moe": 5827.0,
+      "population": 91588.0,
+      "distance_from_pool_median": 47.0
+    },
+    {
+      "zip_code": "10301",
+      "primary_borough": "Staten Island",
+      "income_group": "middle",
+      "median_household_income": 85609.0,
+      "income_moe": 8827.0,
+      "population": 41052.0,
+      "distance_from_pool_median": 174.0
+    },
+    {
+      "zip_code": "11237",
+      "primary_borough": "Brooklyn",
+      "income_group": "middle",
+      "median_household_income": 85196.0,
+      "income_moe": 5831.0,
+      "population": 45334.0,
+      "distance_from_pool_median": 587.0
+    },
+    {
+      "zip_code": "11415",
+      "primary_borough": "Queens",
+      "income_group": "middle",
+      "median_household_income": 86394.0,
+      "income_moe": 6734.0,
+      "population": 21154.0,
+      "distance_from_pool_median": 611.0
+    }
+  ],
+  "input_sha256": {
+    "data/processed/nyc_zcta_eligible_pool.csv": "d60e0f03c43a1497d5903471ea6ee5068007657c921a33afd33facb19d8bd5e0",
+    "data/processed/final_zip_pairs.csv": "36e1049dfd508036fb86f86fd723d8f07818924442471e8c60cdc19aa03377cc"
+  },
+  "note": "Fixed job address for all billing-ZIP conditions. Chosen for income neutrality only; no pricing output informed this choice."
+}
