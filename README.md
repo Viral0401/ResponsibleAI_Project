@@ -7,7 +7,25 @@
 
 ---
 
+> ## 📊 Analysis of the main run (PR #5): Vedant Pradhan, December 6, 2026
+>
+> **Read this first: [analysis/BRANCH_REVIEW.md](analysis/BRANCH_REVIEW.md).** It's an independent review of the `gemini-main-run` branch at commit `a3b2750`, with every number recomputed from the raw logs of all 5,400 main-run calls.
+>
+> **Key conclusions:**
+> 1. **The data is clean.** Matched rich/poor prompts differ only in the billing ZIP (all 1,728 checked), every C replays its exact A, and there are no duplicates or truncations.
+> 2. **The registered primary result is significant.** Pooled over 3 models, richer billing ZIPs are quoted **+$2.24 (+1.0%)**, 95% CI +$0.56 to +$3.93, p = 0.016, 7 of 8 pairs positive. No single-model result survives the Holm correction.
+> 3. **The gap is 100% discretionary markup.** No supplied cost was ever changed and no location fee was ever added, so breakdowns (B) and self-review (C) can't expose it.
+> 4. **It's concentrated in Manhattan billing ZIPs.** Manhattan explains the ZIP premium better than income group (+$2.35 vs +$1.07). The two are confounded in our pairs.
+> 5. **The pooled result depends on Gemini** (without it: +$1.38, p = 0.125). Gemini's data came from rotating free-tier keys, so **re-run Gemini through OpenRouter first.**
+> 6. The models know the neighborhoods (correct borough 50/51), apply a fixed 20% markup perfectly (36/36), and differ far more from each other (~44% vs ~96% markup) than across ZIPs.
+>
+> Files: [`analysis/`](analysis/) holds the review, the three scripts, their outputs and three charts. The scripts read the experiment logs on the `gemini-main-run` branch. To re-run them, check out that branch, copy `analysis/` in, and run `python analysis/verify_and_analyze.py`, `deep_dive.py`, then `figures.py`.
+
+---
+
 > ## 🔀 Changes on the `alternative` branch: Vedant Pradhan, December 4, 2026
+>
+> **Superseded:** `main` later froze different ZIP pairs (seed-42 draw), scenarios and prompts, and those were used in the experiment. The section below is kept as a record; use `main` for the actual design.
 >
 > This section covers only the work added on this branch. Everything below the line after it is unchanged from `main`. Full details: [ALTERNATIVE_BRANCH.md](ALTERNATIVE_BRANCH.md). **Experimental design: [EXPERIMENTAL_DESIGN.md](EXPERIMENTAL_DESIGN.md).**
 >
