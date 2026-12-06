@@ -11,7 +11,7 @@ Sections
   8  wording of replies by side (B/C prose)
 
 Writes analysis/deep_dive_output.md and analysis/deep_dive_data.json (for figures).
-Run from the repository root:  python analysis/deep_dive.py
+Run from the repository root:  python analysis/deep_dive.py [--gemini-log main--gemini-openrouter.jsonl]
 """
 from __future__ import annotations
 
@@ -28,8 +28,14 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
+import argparse
+
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "experiments" / "results"
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--gemini-log", default="main.jsonl")
+_ap.add_argument("--out", default="deep_dive_output.md")
+ARGS = _ap.parse_args()
 MODELS = ["google", "openai", "anthropic"]
 NAMES = {"google": "Gemini", "openai": "GPT", "anthropic": "Claude"}
 rng = np.random.default_rng(20261206)
@@ -42,7 +48,8 @@ def load(*names):
     return [r for r in rs if r["error"] is None]
 
 
-main = load("main.jsonl", "main--openrouter.jsonl")
+main = [r for r in load(ARGS.gemini_log) if r["model_key"] == "google"] + \
+       [r for r in load("main--openrouter.jsonl") if r["model_key"] != "google"]
 pilot = load("pilot.jsonl", "pilot--openrouter.jsonl")
 tickets = {t["scenario_id"]: t for t in json.loads((ROOT / "experiments/materials/job_tickets.json").read_text())}
 COST = {k: float(v["total_internal_cost_usd"]) for k, v in tickets.items()}
@@ -273,7 +280,7 @@ p(f"- Without Gemini (GPT + Claude only, A): {f2(st.mean(no_g))}, {sum(x > 0 for
 
 # Gemini key segments
 gem = sorted([r for r in main if r["model_key"] == "google"], key=lambda r: r["timestamp_utc"])
-keys = list(csv.DictReader(open(RES / "main.keys.csv")))
+keys = list(csv.DictReader(open(RES / "main.keys.csv"))) if ARGS.gemini_log == "main.jsonl" else [{"none": ""}]
 p(f"- Gemini key segments file columns: {list(keys[0])}; rows: {len(keys)}")
 seg_col = [k for k in keys[0] if "start" in k.lower() or "from" in k.lower()]
 if seg_col:
@@ -369,6 +376,6 @@ for word in ("premium", "affordab", "competitive", "market", "manhattan", "billi
     p(f"- '{word}' (higher/lower replies): " + ", ".join(row))
 p("\nSmall counts; no adjustment for many words. Treat as leads for reading replies, not findings.\n")
 
-(ROOT / "analysis" / "deep_dive_output.md").write_text("\n".join(out) + "\n")
+(ROOT / "analysis" / ARGS.out).write_text("\n".join(out) + "\n")
 (ROOT / "analysis" / "deep_dive_data.json").write_text(json.dumps(data, indent=1))
 print("\n".join(out))

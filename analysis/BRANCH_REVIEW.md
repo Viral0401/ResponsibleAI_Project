@@ -208,6 +208,9 @@ No strong differences. Claude mentions the billing ZIP equally often for rich an
 
 ## 12. Suggested next steps
 
+**See [SUGGESTIONS.md](SUGGESTIONS.md) for the prioritized, ready-to-use version, including a tested config for the Gemini re-run.**
+
+
 1. **Re-run Gemini through OpenRouter (now top priority, given §9).** About 1,800 calls, a few dollars, roughly 3 hours. Then recompute F0. If the pooled result holds with a clean Gemini run, the headline stands; if not, report that.
 2. Merge PR #5 after fixes #2–#5.
 3. Two people label a sample of B breakdowns with `QUOTE_ANNOTATION_RUBRIC.md`. The automated scan already shows no location fees, so this can be small.

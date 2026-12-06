@@ -3,8 +3,8 @@
 - Completed calls by model/call: {('anthropic', 'A'): 576, ('anthropic', 'B'): 648, ('anthropic', 'C'): 576, ('google', 'A'): 576, ('google', 'B'): 648, ('google', 'C'): 576, ('openai', 'A'): 576, ('openai', 'B'): 648, ('openai', 'C'): 576}
 - All attempts logged: 5441; failed attempts: 41 ({'transient': 37, 'quota': 4})
 - Duplicate completed (model, trial, call): 0
-- Returned identities: {('openai', 'openai/gpt-6-luna', 'OpenAI'): 1800, ('anthropic', 'anthropic/claude-haiku-5.5', 'Anthropic'): 1800, ('google', 'gemini-3.5-flash-lite', 'google-gemini-api-direct'): 1800}
-- Truncated replies: 0; stop reasons: {'stop': 3600, 'STOP': 1800}
+- Returned identities: {('google', 'gemini-3.5-flash-lite', 'google-gemini-api-direct'): 1800, ('openai', 'openai/gpt-6-luna', 'OpenAI'): 1800, ('anthropic', 'anthropic/claude-haiku-5.5', 'Anthropic'): 1800}
+- Truncated replies: 0; stop reasons: {'STOP': 1800, 'stop': 3600}
 - Prompt versions: {'v3-draft-task09': 5400}
 - Matched lower/higher prompts checked: 1728; differing in anything besides the billing ZIP: 0
 - Identical prompt text across the 3 models: 1224 of 1224 trial slots

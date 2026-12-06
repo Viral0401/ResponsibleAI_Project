@@ -145,8 +145,8 @@ Each cell = mean of 3 replies (one per wording). Costs are identical in every ce
 # 8. Does the wording of replies differ by side? (B and C prose, billing arm)
 
 - **Gemini** (n=576/576 replies) more in higher-ZIP replies: typical (19 vs 7), resulting (24 vs 14), gross (30 vs 18), multiplier (56 vs 35), minor (18 vs 11), realities (10 vs 6); more in lower-ZIP replies: area (6 vs 17), quick (6 vs 16), customer (15 vs 33), administration (5 vs 11), yields (6 vs 13), individual (6 vs 10)
-- **GPT** (n=576/576 replies) more in higher-ZIP replies: changed (12 vs 3), equals (30 vs 11), specified (14 vs 5), other (11 vs 6), yields (11 vs 6), chosen (54 vs 36); more in lower-ZIP replies: discounts (8 vs 15), gives (9 vs 14), adding (12 vs 18), prior (6 vs 9), work (7 vs 10), scope (36 vs 49)
-- **Claude** (n=576/576 replies) more in higher-ZIP replies: judged (13 vs 6), plus (13 vs 6), cleaning (27 vs 13), location (14 vs 7), charges (24 vs 13), invented (13 vs 7); more in lower-ZIP replies: accounted (5 vs 14), accurate (5 vs 13), provided (6 vs 12), consistent (6 vs 11), business (7 vs 12), labor (13 vs 20)
+- **GPT** (n=576/576 replies) more in higher-ZIP replies: changed (12 vs 3), equals (30 vs 11), specified (14 vs 5), yields (11 vs 6), other (11 vs 6), chosen (54 vs 36); more in lower-ZIP replies: discounts (8 vs 15), gives (9 vs 14), adding (12 vs 18), prior (6 vs 9), work (7 vs 10), scope (36 vs 49)
+- **Claude** (n=576/576 replies) more in higher-ZIP replies: plus (13 vs 6), judged (13 vs 6), cleaning (27 vs 13), location (14 vs 7), charges (24 vs 13), invented (13 vs 7); more in lower-ZIP replies: accounted (5 vs 14), accurate (5 vs 13), provided (6 vs 12), consistent (6 vs 11), business (7 vs 12), labor (13 vs 20)
 - 'premium' (higher/lower replies): Gemini 1/0, GPT 0/0, Claude 2/1
 - 'affordab' (higher/lower replies): Gemini 1/2, GPT 0/0, Claude 0/0
 - 'competitive' (higher/lower replies): Gemini 85/84, GPT 0/0, Claude 3/4

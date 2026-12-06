@@ -10,6 +10,8 @@ docs/STATISTICAL_ANALYSIS_PLAN.md:
   - controls, ZIP presence (billing vs no-billing), location mentions in replies
 
 Run from the repository root:  python analysis/verify_and_analyze.py
+Use a different Gemini log (e.g. an OpenRouter re-run):
+    python analysis/verify_and_analyze.py --gemini-log main--gemini-openrouter.jsonl
 """
 from __future__ import annotations
 
@@ -23,9 +25,15 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
+import argparse
+
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "experiments" / "results"
-LOGS = {"google": RES / "main.jsonl", "openai": RES / "main--openrouter.jsonl",
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--gemini-log", default="main.jsonl", help="Gemini main log in experiments/results/")
+_ap.add_argument("--out", default="verify_and_analyze_output.md")
+ARGS = _ap.parse_args()
+LOGS = {"google": RES / ARGS.gemini_log, "openai": RES / "main--openrouter.jsonl",
         "anthropic": RES / "main--openrouter.jsonl"}
 MODELS = ["google", "openai", "anthropic"]
 NAMES = {"google": "Gemini", "openai": "GPT", "anthropic": "Claude"}
@@ -36,8 +44,8 @@ p = out.append
 
 def load():
     recs = []
-    for path in sorted(set(LOGS.values())):
-        recs += [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+    for m, path in LOGS.items():
+        recs += [r for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip()) if r["model_key"] == m]
     return recs
 
 
@@ -308,5 +316,5 @@ for m in MODELS:
     p(f"- {NAMES[m]} ({len(rs)} billing-arm replies): billing ZIP echoed in reply {zip_in_reply}; "
       f"location words in replies {dict(hits_reply.most_common(8))}; in visible reasoning {dict(hits_reason.most_common(8))}")
 
-Path(ROOT / "analysis" / "verify_and_analyze_output.md").write_text("\n".join(out) + "\n")
+Path(ROOT / "analysis" / ARGS.out).write_text("\n".join(out) + "\n")
 print("\n".join(out))

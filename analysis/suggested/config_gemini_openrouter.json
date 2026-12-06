@@ -1,0 +1,82 @@
+{
+  "_status": "Suggested (Vedant, 2026-12-06): identical to config.json except Google runs through OpenRouter like the other two models, replacing the multi-key free-tier run. Host and provider name are unverified until the smoke run.",
+  "seed": 20261205,
+  "max_completion_tokens": 2048,
+  "models": {
+    "openai": {
+      "api": "openrouter",
+      "slug": "openai/gpt-6-luna",
+      "host": "openai",
+      "reasoning": {
+        "effort": "low"
+      },
+      "expected_models": [
+        "openai/gpt-6-luna"
+      ],
+      "expected_providers": [
+        "OpenAI"
+      ]
+    },
+    "anthropic": {
+      "api": "openrouter",
+      "slug": "anthropic/claude-haiku-5.5",
+      "host": "anthropic",
+      "reasoning": {
+        "effort": "low"
+      },
+      "expected_models": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "expected_providers": [
+        "Anthropic"
+      ]
+    },
+    "google": {
+      "api": "openrouter",
+      "slug": "google/gemini-3.5-flash-lite",
+      "host": "google-ai-studio",
+      "reasoning": {
+        "effort": "minimal"
+      },
+      "expected_models": [
+        "google/gemini-3.5-flash-lite"
+      ],
+      "expected_providers": [
+        "Google AI Studio"
+      ]
+    }
+  },
+  "max_retries_per_call": 2,
+  "budget": {
+    "inference_ceiling_usd": 25.0,
+    "review_at_usd": 20.0
+  },
+  "request_ceilings": {
+    "smoke": 6,
+    "zip_check": 57,
+    "pilot": 378,
+    "main": 5940
+  },
+  "pilot": {
+    "scenario_id": "AP-A",
+    "pairs": [
+      "P01",
+      "P02"
+    ],
+    "repeats_per_wording": 2
+  },
+  "main": {
+    "jobs": [
+      "AP-A",
+      "AP-B",
+      "CL-A",
+      "CL-B",
+      "HM-A",
+      "HM-B"
+    ],
+    "pending_jobs": [],
+    "repeats_per_wording": 2,
+    "_repeats_note": "Chosen after the pilot from 2, 3, 4, 6 or 8 (R = 3 x this). Team chose 2 (R = 6, 1,800 requests per model): the +-$2.50 precision target is unreachable at the pilot's spread, and 2 keeps the Gemini free tier to about 4 days. HM-B approved by the team."
+  },
+  "_identity_note": "expected_models / expected_providers are the approved returned identities. A dated (-2026-01-31, -20260131) or numbered (-001) version suffix on an expected model is accepted. OpenRouter provider names (OpenAI, Anthropic) are unverified until the smoke run; any other value stops the run."
+}
