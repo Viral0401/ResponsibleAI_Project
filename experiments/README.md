@@ -46,6 +46,25 @@ python experiments/run.py --plan pilot       # 342 calls
 - Fallbacks to other models or hosts are off.
 - The returned model version is logged.
 
+**Sampling (temperature, top-p, top-k).** No request sends any sampling parameter
+(`docs/PILOT_PROTOCOL.md`: "Keep sampling overrides absent"). None of the three models takes
+a user-set temperature anyway, so a common value (for example 1.0) cannot be applied:
+
+| Model | Provider documentation (checked 2026-12-05) |
+|---|---|
+| `gemini-3.5-flash-lite` | `temperature`, `top_p` and `top_k` are "deprecated and ignored" on this generation ([whats-new 3.6](https://aistudio.google.com/docs/whats-new-gemini-3.6)). The default "varies by model" ([generateContent](https://aistudio.google.com/docs/api-reference/generate-content)). |
+| `anthropic/claude-haiku-5.5` | "Omit `temperature`, `top_p`, and `top_k`." ([Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview)). No default value documented. |
+| `openai/gpt-6-luna` | The model page and reasoning guide document no temperature or top-p setting, only `reasoning.effort` (default `medium`; we send `low`). ([model](https://developers.openai.com/api/docs/models/gpt-6-luna.md), [reasoning](https://developers.openai.com/api/docs/guides/reasoning.md)) |
+| OpenRouter (Luna, Haiku) | "When a sampling parameter is absent from your request, OpenRouter omits it upstream ... so the provider applies its own default." ([parameters](https://openrouter.ai/docs/api-reference/parameters)) |
+
+So every model runs at its provider's own sampling default, and the defaults may differ
+between models. This does not bias the primary contrast, which compares higher- and
+lower-income ZIPs within one model under identical settings. It can make one model's
+quotes more variable than another's, which the repeats and the pilot's variance-based
+repeat choice measure. Report it as a limitation in the methods. Reasoning effort is set
+explicitly (low / low / minimal) because the providers' defaults differ (Luna `medium`;
+Haiku 5.5 uses adaptive thinking by default).
+
 **OpenRouter routes:**
 - each pins one upstream host;
 - `reasoning_details` is replayed unchanged into C.
