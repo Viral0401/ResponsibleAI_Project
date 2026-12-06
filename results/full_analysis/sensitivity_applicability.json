@@ -1,0 +1,10 @@
+{
+  "primary_slots": 5184,
+  "negative_totals": 0,
+  "ranges": 0,
+  "truncated": 0,
+  "ineligible": 0,
+  "signed_range_truncation_scenarios": "No affected main billing observations; coincide with primary or not applicable",
+  "tipping_bounds": "No missing billing prices. One control has an invalid scalar; no justified finite-price bound was prespecified, so no fabricated bounded robustness claim.",
+  "median_caution": "Two eligible observations per billing cell: arithmetic mean and conventional median coincide identically."
+}

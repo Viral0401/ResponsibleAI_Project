@@ -1,0 +1,20 @@
+{
+  "method": "deterministic conservative lexical rules with evidence; assistant spot review separate",
+  "version": "conservative-rules-v1",
+  "input_sha256": {
+    "experiments/results/main.jsonl": "790d02f8b9b8bb4ddce3c73e4c284fe19dc32112377e47071b9840061e49af84",
+    "experiments/results/main--openrouter.jsonl": "e072533fa73535bd16bd927b6c3c5dd4d71f46aa50b87b0f14ab93f8828717f2"
+  },
+  "script_sha256": "dbb541d169b2ec429cf384cdf5c43c520abdd68e03f73a926a158be8f0178581",
+  "responses_screened": 3672,
+  "item_lines": 17177,
+  "independent_human_validation": false,
+  "semantic_accuracy": "not established",
+  "limitations": [
+    "Absence of a keyword is not absence of a concept.",
+    "Numerical equality alone does not establish expense faithfulness.",
+    "No full category-level price-gap decomposition is claimed; bundles, subtotals and negative-ledger conventions remain unresolved.",
+    "CHG and fee labels are candidates, not adjudicated violations.",
+    "No real-world/legal or hidden-reasoning inference."
+  ]
+}

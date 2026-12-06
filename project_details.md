@@ -3,10 +3,26 @@
 **Course:** Responsible AI and the Law, New York University  
 **Instructor:** Professor Emily Black  
 **Team:** Viral Dalal, Sharvin Gavad, Vedant Pradhan, Karthik Ganeshan  
-**Status:** Task12 revised for user-selected OpenRouter/budget models and$20–30 combined pilot/main target; live NO-GO pending approvals and corrected integration; no live outcomes<br>
-**Last updated:** December 5, 2026
+**Status:** Three-model collection and core numerical analysis complete; reporting and limitations review next. Exploratory automated breakdown screening complete; independent human annotation not performed.<br>
+**Last updated:** December 6, 2026
 
-### Current handoff for teammates
+### Current handoff for teammates — completed runs and analysis
+
+The completed-run source is `gemini-main-run` at `a3b27500080b515c57e555e71e63ec8ad11daf2b`, including the Gemini completion and both OpenRouter runs. The user has authorized merging/publishing this branch and our analysis to `main`. Raw logs, frozen pairs, costs, prompts, run code and manifests are unchanged by the analysis/publication. Do not regenerate live quotes for invalid answers.
+
+**Read first:** [full analysis report](results/full_analysis/ANALYSIS_REPORT.md), [analysis/reproduction guide](analysis/README.md), [numerical verification](results/full_analysis_validation.json), [automated text review](results/automated_quote_review/REVIEW_REPORT.md) and [screen verification](results/automated_quote_review_validation.json). Model collection details are in the [Gemini](results/main_run/GEMINI_MAIN_SUMMARY.md), [OpenRouter](results/main_run/OPENROUTER_MAIN_SUMMARY.md) and [OpenRouter pilot](results/main_run/OPENROUTER_PILOT_REPORT.md) reports.
+
+**What ran:** 1,800 main responses each from `gemini-3.5-flash-lite` (Google direct), `openai/gpt-6-luna` and `anthropic/claude-haiku-5.5` (OpenRouter, pinned hosts). Six jobs, eight fixed ZIP pairs, service ZIP 11378, three wordings, two repeats per wording (R=6), A/B fresh independently and C reviewing the exact A history. Main total 5,400 includes 216 no-billing/+15 B controls. Setup/pilot and retries are separate. All billing A/B/C prices are eligible; one OpenAI control has an unusable scalar. The same original HM-B$161.79 ticket was used across models; keep its realism limitations explicit.
+
+**Findings:** pooled A H−L=$2.2427, working-model eight-pair95% interval[$0.5557,$3.9298], raw p=.0163. F1 adjusted p: Gemini .2287, OpenAI .0749, Claude1.0000, pooled B−A1.0000, pooled within-chain C−A1.0000. F2 sign p=.0703125, signed-rank/mean-sign-flip p=.015625. Pooled B−A is$0.0024; only one C quote changes, by one cent. These are exploratory references with different assumptions, not proof of discrimination or citywide effects.
+
+**Important uncertainty:** two constructed repeat cycles yield a pooled conditional95% approximation[−$5.27,+$9.76], separate from the eight-pair interval. R=6 does not establish the proposed all-cell precision. No pre-outcome approved practical margin was located, so no formal TOST/equivalence conclusion is made. All models answered unknown for the exact ACS income statistic in all 17 knowledge slots, while supplying geographic associations. Model collection occurred in different windows; Google used four free-tier projects. Cross-model causal interpretations and hidden-reasoning claims are unsupported.
+
+**Review scope:** 16 numerical checks passed;36 outputs reproduced byte-identically; frozen inputs are hash-verified unchanged. The assistant also screened 3,672 B/C responses and 17,177 ITEM lines with conservative lexical rules and read a balanced sample/targeted excerpts. Seven synthetic rule checks passed and screen outputs reproduced identically. This is automated screening with assistant spot review, not independent human annotation or validated semantic accuracy. Ambiguous roles stay unresolved. The user requested this lower-workload exploratory alternative; the full two-coder package remains optional for stronger semantic claims, not a prerequisite to the numerical report. No κ scores or complete category-level gap decomposition are claimed.
+
+**Next:** review the saved findings/limitations → write methods/results and source-checked legal discussion → prepare presentation/Q&A. No more model calls are currently needed. Update public reporting from the current analysis, without retrospectively filling unsigned approvals or claiming external preregistration. The original task-stage notes below remain historical audit records and contain superseded future-work/model/budget/branch statements.
+
+### Historical task-stage handoffs (superseded by the current handoff above)
 
 **Task12-v2, December5 — student budget and user-selected OpenRouter:** Read the [decision sheet](docs/FINAL_TEAM_DECISIONS.md), [protocol](docs/PILOT_PROTOCOL.md), [guide](docs/EXPERIMENT_EXECUTION_GUIDE.md), [CSV](results/experiment_readiness/budget_estimate.csv) and [findings](results/experiment_readiness/task12_findings.md). This explicitly supersedes v1's premium/direct-provider recommendation and$60 funding; it is the same Task12, not another methodology task.
 
@@ -450,12 +466,12 @@ Her existing feedback already supports the basic pilot and same-conversation exp
 - [x] Complete Task12 proposed team decision sheet, model/budget verification, pilot/acceptance and execution/freeze handoff.
 - [ ] Obtain actual method approvals, justified practical/precision targets, calibration scope and final operational pilot/budget rules before live execution.
 - [ ] Agree on pilot size, models, repeat counts, controls and budget; lock initial protocol.
-- [ ] Run pilot; evaluate stability, billing versus location effects, breakdowns and logging.
+- [x] Complete all three pilots and evaluate numeric extraction, billing/location diagnostics, arithmetic and logging; retain semantic/accounting limitations.
 - [ ] Document any design changes and freeze the main experimental protocol.
-- [ ] Run main experiment and analyze all results, including null results.
+- [x] Complete all three main runs and core numerical analysis, including adjusted/sensitivity references, validity and exploratory automated breakdown screening.
 - [ ] Write the final report with limitations, verified citations and reproducibility instructions.
 
-**Open decisions:** Approval/amendment of Task08 draft service scenarios and source-backed costs; model versions; overhead/profit/tax policy; prompt wording and follow-up behavior; pilot controls and repeat counts; statistical analysis plan; call budget and revised schedule; whether a separate name audit is useful; and task ownership. Eligibility, income groups, pairing strategy, CI screen, borough coverage, seed/procedure, and the eight fixed pairs are finalized through Task 05. Do not reopen ZIP selection in response to pricing outcomes or claim professor approval of these specific choices.
+**Historical pre-collection open-decision list (consult the current handoff for present status):** Approval/amendment of Task08 draft service scenarios and source-backed costs; model versions; overhead/profit/tax policy; prompt wording and follow-up behavior; pilot controls and repeat counts; statistical analysis plan; call budget and revised schedule; whether a separate name audit is useful; and task ownership. Eligibility, income groups, pairing strategy, CI screen, borough coverage, seed/procedure, and the eight fixed pairs are finalized through Task 05. Do not reopen ZIP selection in response to pricing outcomes or claim professor approval of these specific choices.
 
 ## 14. What success looks like
 

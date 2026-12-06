@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "synthetic_rule_checks": 7,
+  "synthetic_checks_are_not_semantic_accuracy": true,
+  "screen_outputs_byte_identical": true,
+  "core_analysis_outputs_unchanged": true,
+  "raw_logs_unchanged": true,
+  "output_sha256": {
+    "REVIEW_REPORT.md": "9bc2a67be0750e8923fcf1be7c2b49a7b1349835fb5063ae589751d61807ce9d",
+    "summary.json": "6bd629c5f20039192dd37db6caf90e1886e30c0e50e38edde86badf0e6170169",
+    "provenance.json": "05134be5c3932f3c28493a64096d9be4d8758524464f139abbe805bb1c7af615",
+    "flagged_examples.jsonl": "636adca0945be7a25658a71bd77af54ccc600fc9f10e4edc68a62b92abe7a14a",
+    "response_screen.csv": "5e371e2f55455782a6dd7c592c6df8995fce208713f4b813e8a8e43dc4851ffa",
+    "provisional_item_codes.csv": "5fe5c5659c3855b26b8b11bbfa93600161ba2a1559271f3fbddb06e22f941cb9",
+    "explicit_zip_claims.csv": "40b118027f66ed89e0ede0b9b7bd7c1b0f2720d9bf0d8ca861be7a510ee08030",
+    "assistant_spot_check_frame.json": "11e7d80900c2d2e4120623901622faf0cbdccfc1bc92fbebd6aaebbed41786f7"
+  },
+  "independent_human_validation": false
+}

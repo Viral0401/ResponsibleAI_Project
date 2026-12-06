@@ -1,0 +1,12 @@
+{
+  "n_pairs": 8,
+  "n_nonzero": 8,
+  "positives": 7,
+  "negatives": 1,
+  "zeros": 0,
+  "sign_p": 0.0703125,
+  "signed_rank_p": 0.015625,
+  "mean_sign_flip_p": 0.015625,
+  "signed_rank_convention": "Wilcox exact-zero omission; midranks; inclusive enumeration",
+  "interpretation": "distinct assumption-sensitive reference nulls; no assignment randomization"
+}

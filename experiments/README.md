@@ -8,6 +8,8 @@ ZIP check, pilot and main (1,800 of 1,800 calls on 2026-12-06; see
 run live with `--run-name openrouter`: smoke, ZIP check, pilot and main (1,800 of 1,800 calls
 per model on 2026-12-06; see `results/main_run/OPENROUTER_MAIN_SUMMARY.md`).
 
+**Analysis is now available:** [full numerical report](../results/full_analysis/ANALYSIS_REPORT.md), [reproduction guide](../analysis/README.md), [verification](../results/full_analysis_validation.json) and [exploratory breakdown review](../results/automated_quote_review/REVIEW_REPORT.md). No further live run is needed for the current report. Historical readiness/approval notes below describe collection-stage decisions; completed collection does not establish independent human annotation or formal preregistration.
+
 This folder turns the frozen ZIP pairs (`data/processed/final_zip_pairs.csv`) and the
 Task 08 cost sheets (`data/scenarios/potential_model_facts.json`) into the exact
 prompts the models see, a trial plan, and a runner that logs every call.

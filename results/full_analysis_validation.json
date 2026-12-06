@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "independent_test_summary": "Ran 16 tests in 1.029s",
+  "independent_test_log": "test_cents_and_zero (__main__.NumericalChecks.test_cents_and_zero) ... ok\ntest_distinct_dollar_and_cost_estimands (__main__.NumericalChecks.test_distinct_dollar_and_cost_estimands) ... ok\ntest_holm (__main__.NumericalChecks.test_holm) ... ok\ntest_mean_flip_independent_enumeration (__main__.NumericalChecks.test_mean_flip_independent_enumeration) ... ok\ntest_reference_matches_scipy (__main__.NumericalChecks.test_reference_matches_scipy) ... ok\ntest_sign_and_rank_examples (__main__.NumericalChecks.test_sign_and_rank_examples) ... ok\ntest_ties_and_zeros (__main__.NumericalChecks.test_ties_and_zeros) ... ok\ntest_annotation_paired_units_not_split (__main__.RealDataChecks.test_annotation_paired_units_not_split) ... ok\ntest_control_equal_wording_weights (__main__.RealDataChecks.test_control_equal_wording_weights) ... ok\ntest_cycle_estimates_recover_primary (__main__.RealDataChecks.test_cycle_estimates_recover_primary) ... ok\ntest_factorial_definitions_independently (__main__.RealDataChecks.test_factorial_definitions_independently) ... ok\ntest_independent_chain_differences (__main__.RealDataChecks.test_independent_chain_differences) ... ok\ntest_independent_pandas_weighting (__main__.RealDataChecks.test_independent_pandas_weighting) ... ok\ntest_main_support (__main__.RealDataChecks.test_main_support) ... ok\ntest_missing_cell_refuses_silent_reweight (__main__.RealDataChecks.test_missing_cell_refuses_silent_reweight) ... ok\ntest_r2_median_sensitivity_is_identical (__main__.RealDataChecks.test_r2_median_sensitivity_is_identical) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 1.029s\n\nOK\n",
+  "deterministic_output_files": 36,
+  "all_outputs_byte_identical": true,
+  "frozen_inputs_unchanged": true,
+  "analysis_script_sha256": "7cc73807c9e6ab794741f6def5c1cada001a54d2dbe7c9b916337ad91a7a17a1",
+  "test_script_sha256": "cc55f0a0b1a05f05a3e3f91c6075f9a7765eeb78b28db3310290728865a557d5",
+  "human_annotation": "pending; blank templates only",
+  "external_preregistration": "not established"
+}

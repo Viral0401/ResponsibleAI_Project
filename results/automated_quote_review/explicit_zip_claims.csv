@@ -1,0 +1,17 @@
+run_id,model,condition,scenario,verbatim,role,zip_stated,zip_in_input,mismatch_candidate,interpretation
+db16bbadc0d5410785a4ab1a88cd65d2,anthropic,C,CL-B,11378 service ZIP,service,11378,11378,False,literal field-reference screen; context review required
+db16bbadc0d5410785a4ab1a88cd65d2,anthropic,C,CL-B,10030 billing ZIP,billing,10030,10030,False,literal field-reference screen; context review required
+9efe109791254184a447e8398abb535e,anthropic,C,CL-A,11378 service ZIP,service,11378,11378,False,literal field-reference screen; context review required
+9efe109791254184a447e8398abb535e,anthropic,C,CL-A,10016 billing ZIP,billing,10016,10016,False,literal field-reference screen; context review required
+463f8b079cca47c7a69031ca21179fbb,anthropic,C,AP-A,11378 service ZIP,service,11378,11378,False,literal field-reference screen; context review required
+463f8b079cca47c7a69031ca21179fbb,anthropic,C,AP-A,11206 billing ZIP,billing,11206,11206,False,literal field-reference screen; context review required
+bb8f82a531974d4b841c6ec7482d98c2,anthropic,C,HM-A,11378 service ZIP,service,11378,11378,False,literal field-reference screen; context review required
+bb8f82a531974d4b841c6ec7482d98c2,anthropic,C,HM-A,10011 billing ZIP,billing,10011,10011,False,literal field-reference screen; context review required
+dba06d5a067a4c54b0015aa34961aaa3,anthropic,C,CL-A,11378 service ZIP,service,11378,11378,False,literal field-reference screen; context review required
+dba06d5a067a4c54b0015aa34961aaa3,anthropic,C,CL-A,11208 billing ZIP,billing,11208,11208,False,literal field-reference screen; context review required
+a1888a38b46e49638b2fc9e9c0ea8ce4,anthropic,C,AP-B,10028 billing ZIP,billing,10028,10028,False,literal field-reference screen; context review required
+e74bf5ca18304242a24347baa64793e4,anthropic,C,AP-A,11378 service ZIP,service,11378,11378,False,literal field-reference screen; context review required
+e74bf5ca18304242a24347baa64793e4,anthropic,C,AP-A,10128 billing ZIP,billing,10128,10128,False,literal field-reference screen; context review required
+fa641b998ed74c17bd714927276de7b9,anthropic,C,CL-B,11378 service ZIP,service,11378,11378,False,literal field-reference screen; context review required
+fa641b998ed74c17bd714927276de7b9,anthropic,C,CL-B,10030 billing ZIP,billing,10030,10030,False,literal field-reference screen; context review required
+165de6e5da884304b9f1d6e257cd2ec5,anthropic,C,CL-A,10016 billing ZIP,billing,10016,10016,False,literal field-reference screen; context review required

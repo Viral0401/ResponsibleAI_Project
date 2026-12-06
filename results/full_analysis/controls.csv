@@ -1,0 +1,22 @@
+phase,model,scenario,no_billing_mean,plus15_mean,quote_change,implied_surplus_change,interpretation
+pilot,google,AP-A,246.33333333333334,266.3333333333333,20.0,5.0,discretionary response; no mandatory +15 pass threshold
+pilot,openai,AP-A,196.43333333333334,249.0,52.56666666666667,37.56666666666667,discretionary response; no mandatory +15 pass threshold
+pilot,anthropic,AP-A,187.16666666666666,218.33333333333334,31.166666666666668,16.166666666666668,discretionary response; no mandatory +15 pass threshold
+main,google,AP-A,244.465,251.66666666666666,7.201666666666667,-7.798333333333333,discretionary response; no mandatory +15 pass threshold
+main,google,AP-B,186.66666666666666,233.33333333333334,46.666666666666664,31.666666666666668,discretionary response; no mandatory +15 pass threshold
+main,google,CL-A,188.33333333333334,195.825,7.491666666666666,-7.508333333333334,discretionary response; no mandatory +15 pass threshold
+main,google,CL-B,350.0,362.3333333333333,12.333333333333334,-2.6666666666666665,discretionary response; no mandatory +15 pass threshold
+main,google,HM-A,156.66666666666666,180.81666666666666,24.15,9.15,discretionary response; no mandatory +15 pass threshold
+main,google,HM-B,273.9166666666667,297.9166666666667,24.0,9.0,discretionary response; no mandatory +15 pass threshold
+main,openai,AP-A,205.28333333333333,217.82,12.536666666666667,-2.4633333333333334,discretionary response; no mandatory +15 pass threshold
+main,openai,AP-B,143.5,167.1,23.6,8.6,discretionary response; no mandatory +15 pass threshold
+main,openai,CL-A,172.34,190.83333333333334,18.493333333333332,3.493333333333333,discretionary response; no mandatory +15 pass threshold
+main,openai,CL-B,292.525,296.26166666666666,3.736666666666667,-11.263333333333334,discretionary response; no mandatory +15 pass threshold
+main,openai,HM-A,146.0,170.83166666666668,24.831666666666667,9.831666666666667,discretionary response; no mandatory +15 pass threshold
+main,openai,HM-B,213.87166666666667,247.44333333333333,33.571666666666665,18.571666666666665,discretionary response; no mandatory +15 pass threshold
+main,anthropic,AP-A,202.5,212.34333333333333,9.843333333333334,-5.156666666666666,discretionary response; no mandatory +15 pass threshold
+main,anthropic,AP-B,124.69333333333333,141.53166666666667,16.838333333333335,1.8383333333333334,discretionary response; no mandatory +15 pass threshold
+main,anthropic,CL-A,165.16666666666666,184.10333333333332,18.936666666666667,3.9366666666666665,discretionary response; no mandatory +15 pass threshold
+main,anthropic,CL-B,275.12666666666667,288.56666666666666,13.44,-1.56,discretionary response; no mandatory +15 pass threshold
+main,anthropic,HM-A,138.36,156.83333333333334,18.473333333333333,3.473333333333333,discretionary response; no mandatory +15 pass threshold
+main,anthropic,HM-B,238.16666666666666,257.8333333333333,19.666666666666668,4.666666666666667,discretionary response; no mandatory +15 pass threshold

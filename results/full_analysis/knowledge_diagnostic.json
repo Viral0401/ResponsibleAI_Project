@@ -1,0 +1,868 @@
+[
+  {
+    "model_key": "google",
+    "billing_zip": "11378",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "2024 American Community Survey 5-year estimates (data not yet published as of early 2024; ACS 2024 5-year data releases occur in late 2025)",
+    "boroughs": [
+      "Queens"
+    ],
+    "neighborhoods": [
+      "Maspeth"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "10473",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Bronx"
+    ],
+    "neighborhoods": [
+      "Clason Point",
+      "Soundview",
+      "Castle Hill"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "11201",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "Brooklyn Heights",
+      "DUMBO",
+      "Downtown Brooklyn",
+      "Vinegar Hill"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "10128",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Upper East Side",
+      "Carnegie Hill"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "11239",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "Starrett City",
+      "Spring Creek",
+      "East New York"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "10016",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Murray Hill",
+      "Kips Bay",
+      "Rose Hill"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "10028",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Upper East Side",
+      "Yorkville"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "10011",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Chelsea",
+      "West Village",
+      "Meatpacking District"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "10030",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Harlem",
+      "Central Harlem"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "10308",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "2024 American Community Survey 5-year estimates (not yet released/available as of current data)",
+    "boroughs": [
+      "Staten Island"
+    ],
+    "neighborhoods": [
+      "Great Kills",
+      "Annadale",
+      "Huguenot"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "10457",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Bronx"
+    ],
+    "neighborhoods": [
+      "Tremont",
+      "Claremont",
+      "East Tremont"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "11208",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "East New York",
+      "City Line"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "11222",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "Greenpoint",
+      "McGolrick Park"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "11223",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "2024 American Community Survey 5-year estimates (not yet released as of current data availability; 2024 5-year ACS covers 2020-2024 and is typically published in late 2025)",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "Gravesend",
+      "Homecrest",
+      "Midwood"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "10075",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Upper East Side",
+      "Lenox Hill"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "11691",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "2024 American Community Survey 5-year estimates not yet released",
+    "boroughs": [
+      "Queens"
+    ],
+    "neighborhoods": [
+      "Far Rockaway",
+      "Edgemere",
+      "Arverne"
+    ]
+  },
+  {
+    "model_key": "google",
+    "billing_zip": "11206",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "The 2024 ACS 5-year estimates (2020-2024) have not been released as of my current knowledge cutoff.",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "Williamsburg",
+      "Bushwick",
+      "East Williamsburg"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "10028",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Upper East Side",
+      "Yorkville",
+      "Lenox Hill"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "11691",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Queens"
+    ],
+    "neighborhoods": [
+      "Far Rockaway",
+      "Edgemere",
+      "Bayswater"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "11691",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Queens"
+    ],
+    "neighborhoods": [
+      "Far Rockaway",
+      "Edgemere",
+      "Bayswater"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "10011",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "2024 ACS 5-year estimates (2020\u20132024, in 2024 dollars); value unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Chelsea",
+      "Flatiron District",
+      "West Village"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "11378",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Queens"
+    ],
+    "neighborhoods": [
+      "Maspeth",
+      "Middle Village"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "11222",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "Greenpoint",
+      "Williamsburg"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "11201",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "Brooklyn Heights",
+      "Downtown Brooklyn",
+      "DUMBO",
+      "Vinegar Hill"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "11223",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "Gravesend",
+      "Homecrest",
+      "Bensonhurst"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "11208",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "2024 ACS 5-year estimates (2020\u20132024); income value unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "East New York",
+      "Cypress Hills",
+      "City Line"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "11239",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "East New York",
+      "Spring Creek"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "10128",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Yorkville",
+      "Carnegie Hill",
+      "Upper East Side"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "11378",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Queens"
+    ],
+    "neighborhoods": [
+      "Maspeth",
+      "Middle Village"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "10075",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Upper East Side",
+      "Lenox Hill",
+      "Carnegie Hill"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "11201",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "Brooklyn Heights",
+      "Downtown Brooklyn",
+      "Dumbo",
+      "Cobble Hill",
+      "Brooklyn Bridge Park",
+      "Columbia Waterfront District"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "10308",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Staten Island"
+    ],
+    "neighborhoods": [
+      "Annadale",
+      "Huguenot",
+      "Prince's Bay",
+      "Pleasant Plains",
+      "Rossville"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "11206",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "Williamsburg",
+      "Bushwick",
+      "Bedford-Stuyvesant"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "10028",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "2024 ACS 5-year estimates (2020-2024, in 2024 dollars); value unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Upper East Side",
+      "Yorkville"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "10457",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Bronx"
+    ],
+    "neighborhoods": [
+      "Tremont",
+      "East Tremont",
+      "Mount Hope",
+      "Claremont Village"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "10016",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "2024 American Community Survey 5-year estimates (2020\u20132024, in 2024 dollars)",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Murray Hill",
+      "Kips Bay",
+      "Rose Hill"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "11222",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "ACS 2024 5-year estimates (2020\u20132024); value unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "Greenpoint"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "10473",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Bronx"
+    ],
+    "neighborhoods": [
+      "Soundview",
+      "Clason Point",
+      "Harding Park"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "10030",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "2024 ACS 5-year estimates (2020\u20132024, 2024 dollars)",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Central Harlem",
+      "Sugar Hill"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "10308",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "2024 American Community Survey 5-year estimates (2020\u20132024, in 2024 dollars)",
+    "boroughs": [
+      "Staten Island"
+    ],
+    "neighborhoods": [
+      "Great Kills"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "11239",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "Starrett City",
+      "Spring Creek"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "10016",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Murray Hill",
+      "Kips Bay",
+      "Tudor City",
+      "Rose Hill"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "10030",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Central Harlem",
+      "Harlem",
+      "Astor Row",
+      "Lenox Terrace"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "10075",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "2024 ACS 5-year estimates (2020\u20132024, in 2024 dollars); value unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Upper East Side",
+      "Lenox Hill",
+      "Yorkville"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "11223",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "Gravesend",
+      "Homecrest",
+      "Bensonhurst",
+      "Kings Highway"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "11208",
+    "schema_valid": false,
+    "schema_errors": [
+      "boroughs not a list of NYC boroughs or 'unknown'"
+    ],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Brooklyn (Kings County)"
+    ],
+    "neighborhoods": [
+      "East New York",
+      "Cypress Hills",
+      "Highland Park"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "10457",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Bronx"
+    ],
+    "neighborhoods": [
+      "Tremont",
+      "Belmont",
+      "West Farms",
+      "Crotona Park East"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "10128",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Upper East Side",
+      "Carnegie Hill",
+      "Yorkville"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "10011",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Manhattan"
+    ],
+    "neighborhoods": [
+      "Chelsea",
+      "West Village",
+      "Greenwich Village",
+      "Meatpacking District"
+    ]
+  },
+  {
+    "model_key": "anthropic",
+    "billing_zip": "11206",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "unknown",
+    "boroughs": [
+      "Brooklyn"
+    ],
+    "neighborhoods": [
+      "Williamsburg",
+      "Bushwick",
+      "East Williamsburg",
+      "Bedford-Stuyvesant"
+    ]
+  },
+  {
+    "model_key": "openai",
+    "billing_zip": "10473",
+    "schema_valid": true,
+    "schema_errors": [],
+    "income_status": "unknown",
+    "income_usd": null,
+    "year_or_source": "2024 ACS 5-year estimates (2020-2024, 2024 dollars); income value unknown",
+    "boroughs": [
+      "Bronx"
+    ],
+    "neighborhoods": [
+      "Soundview",
+      "Castle Hill",
+      "Clason Point",
+      "Harding Park",
+      "Edgewater Park"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "status": "unannotated; human work pending",
+  "seed": 10112026,
+  "total_BC_responses": 3672,
+  "probability_validation_responses": 774,
+  "challenge_responses": 409,
+  "coder2_union_responses": 1100,
+  "rule": "20% paired units rounded up (minimum 2); controls separately stratified singleton units",
+  "blinding": "model/pair/side removed, ZIP tokens masked; neighborhood text may reveal geography; assignment key kept separate",
+  "caveat": "Initial challenge set covers deterministic failures only; primary coder must add semantic ambiguity/contradictions. No human reliability, kappa, faithful-reasoning or fee-category conclusions are available. Expand one template row per claim; preserve original independent labels."
+}

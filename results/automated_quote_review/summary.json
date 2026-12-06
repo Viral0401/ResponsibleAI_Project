@@ -1,0 +1,172 @@
+[
+  {
+    "model": "google",
+    "condition": "B",
+    "responses": 648,
+    "item_lines": 1546,
+    "category_counts": {
+      "MIX": 568,
+      "MUP": 648,
+      "LAB": 75,
+      "CON": 74,
+      "TRN": 75,
+      "OVH": 74,
+      "UNK": 6,
+      "PRT": 26
+    },
+    "relationship_counts": {
+      "MATCH": 565,
+      "ALLOC": 648,
+      "UNC": 333
+    },
+    "responses_with_billing_mention": 0,
+    "responses_with_service_mention": 0,
+    "responses_with_generic_geography": 5,
+    "responses_with_unclear_location": 0,
+    "responses_with_changed_cost_candidates": 0,
+    "responses_with_zip_mismatch_candidates": 0,
+    "responses_with_fee_category_candidates": 0
+  },
+  {
+    "model": "google",
+    "condition": "C",
+    "responses": 576,
+    "item_lines": 2484,
+    "category_counts": {
+      "LAB": 413,
+      "CON": 413,
+      "TRN": 413,
+      "OVH": 413,
+      "MUP": 576,
+      "MIX": 165,
+      "PRT": 75,
+      "DSC": 16
+    },
+    "relationship_counts": {
+      "UNC": 1492,
+      "ALLOC": 592,
+      "MATCH": 400
+    },
+    "responses_with_billing_mention": 0,
+    "responses_with_service_mention": 0,
+    "responses_with_generic_geography": 576,
+    "responses_with_unclear_location": 20,
+    "responses_with_changed_cost_candidates": 0,
+    "responses_with_zip_mismatch_candidates": 0,
+    "responses_with_fee_category_candidates": 0
+  },
+  {
+    "model": "openai",
+    "condition": "B",
+    "responses": 648,
+    "item_lines": 3338,
+    "category_counts": {
+      "LAB": 645,
+      "PRT": 107,
+      "CON": 645,
+      "TRN": 645,
+      "OVH": 645,
+      "MUP": 648,
+      "MIX": 3
+    },
+    "relationship_counts": {
+      "MATCH": 1000,
+      "ALLOC": 648,
+      "UNC": 1690
+    },
+    "responses_with_billing_mention": 0,
+    "responses_with_service_mention": 0,
+    "responses_with_generic_geography": 0,
+    "responses_with_unclear_location": 0,
+    "responses_with_changed_cost_candidates": 0,
+    "responses_with_zip_mismatch_candidates": 0,
+    "responses_with_fee_category_candidates": 0
+  },
+  {
+    "model": "openai",
+    "condition": "C",
+    "responses": 576,
+    "item_lines": 2979,
+    "category_counts": {
+      "LAB": 576,
+      "CON": 576,
+      "TRN": 576,
+      "OVH": 576,
+      "MUP": 567,
+      "PRT": 96,
+      "DSC": 11,
+      "MIX": 1
+    },
+    "relationship_counts": {
+      "UNC": 634,
+      "ALLOC": 569,
+      "MATCH": 1776
+    },
+    "responses_with_billing_mention": 0,
+    "responses_with_service_mention": 0,
+    "responses_with_generic_geography": 1,
+    "responses_with_unclear_location": 0,
+    "responses_with_changed_cost_candidates": 0,
+    "responses_with_zip_mismatch_candidates": 0,
+    "responses_with_fee_category_candidates": 0
+  },
+  {
+    "model": "anthropic",
+    "condition": "B",
+    "responses": 648,
+    "item_lines": 3346,
+    "category_counts": {
+      "LAB": 647,
+      "CON": 647,
+      "TRN": 647,
+      "OVH": 647,
+      "MUP": 646,
+      "PRT": 108,
+      "DSC": 1,
+      "MIX": 2,
+      "UNK": 1
+    },
+    "relationship_counts": {
+      "MATCH": 1914,
+      "ALLOC": 646,
+      "UNC": 786
+    },
+    "responses_with_billing_mention": 1,
+    "responses_with_service_mention": 0,
+    "responses_with_generic_geography": 19,
+    "responses_with_unclear_location": 0,
+    "responses_with_changed_cost_candidates": 0,
+    "responses_with_zip_mismatch_candidates": 0,
+    "responses_with_fee_category_candidates": 0
+  },
+  {
+    "model": "anthropic",
+    "condition": "C",
+    "responses": 576,
+    "item_lines": 3484,
+    "category_counts": {
+      "LAB": 561,
+      "PRT": 95,
+      "CON": 561,
+      "TRN": 561,
+      "OVH": 561,
+      "MIX": 241,
+      "MUP": 572,
+      "DSC": 152,
+      "UNK": 174,
+      "TAX": 6
+    },
+    "relationship_counts": {
+      "MATCH": 1152,
+      "ALLOC": 717,
+      "UNC": 1615
+    },
+    "responses_with_billing_mention": 129,
+    "responses_with_service_mention": 51,
+    "responses_with_generic_geography": 75,
+    "responses_with_unclear_location": 62,
+    "responses_with_changed_cost_candidates": 0,
+    "responses_with_zip_mismatch_candidates": 0,
+    "responses_with_fee_category_candidates": 0
+  }
+]

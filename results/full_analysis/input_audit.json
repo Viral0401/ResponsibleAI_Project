@@ -1,0 +1,163 @@
+{
+  "source_commit": "a3b27500080b515c57e555e71e63ec8ad11daf2b",
+  "logs": [
+    {
+      "log": "smoke",
+      "attempts": 1,
+      "completed": 1,
+      "errors": {},
+      "missing_slots": 0,
+      "duplicate_slots": 0,
+      "integrity_failures": 0,
+      "historical_input_differences": [
+        "experiments/parse.py",
+        "config"
+      ],
+      "derived_reparse_changes": {},
+      "start_utc": "2026-12-06T01:09:24.445017+00:00",
+      "end_utc": "2026-12-06T01:09:24.445017+00:00"
+    },
+    {
+      "log": "zip_check",
+      "attempts": 17,
+      "completed": 17,
+      "errors": {},
+      "missing_slots": 0,
+      "duplicate_slots": 0,
+      "integrity_failures": 0,
+      "historical_input_differences": [
+        "experiments/parse.py",
+        "config"
+      ],
+      "derived_reparse_changes": {},
+      "start_utc": "2026-12-06T01:10:04.628920+00:00",
+      "end_utc": "2026-12-06T01:11:08.810364+00:00"
+    },
+    {
+      "log": "pilot",
+      "attempts": 118,
+      "completed": 114,
+      "errors": {
+        "transient": 4
+      },
+      "missing_slots": 0,
+      "duplicate_slots": 0,
+      "integrity_failures": 0,
+      "historical_input_differences": [
+        "experiments/parse.py",
+        "config"
+      ],
+      "derived_reparse_changes": {
+        "breakdown_items": 12,
+        "leaf_sum": 12,
+        "residual": 12,
+        "accounting": 12
+      },
+      "start_utc": "2026-12-06T01:17:29.048165+00:00",
+      "end_utc": "2026-12-06T01:27:37.853284+00:00"
+    },
+    {
+      "log": "main",
+      "attempts": 1841,
+      "completed": 1800,
+      "errors": {
+        "transient": 37,
+        "quota": 4
+      },
+      "missing_slots": 0,
+      "duplicate_slots": 0,
+      "integrity_failures": 0,
+      "historical_input_differences": [],
+      "derived_reparse_changes": {},
+      "start_utc": "2026-12-06T02:04:44.746437+00:00",
+      "end_utc": "2026-12-06T08:22:26.875577+00:00"
+    },
+    {
+      "log": "smoke--openrouter",
+      "attempts": 2,
+      "completed": 2,
+      "errors": {},
+      "missing_slots": 0,
+      "duplicate_slots": 0,
+      "integrity_failures": 0,
+      "historical_input_differences": [],
+      "derived_reparse_changes": {},
+      "start_utc": "2026-12-06T08:28:29.444625+00:00",
+      "end_utc": "2026-12-06T08:28:30.455671+00:00"
+    },
+    {
+      "log": "zip_check--openrouter",
+      "attempts": 34,
+      "completed": 34,
+      "errors": {},
+      "missing_slots": 0,
+      "duplicate_slots": 0,
+      "integrity_failures": 0,
+      "historical_input_differences": [],
+      "derived_reparse_changes": {},
+      "start_utc": "2026-12-06T08:29:11.583852+00:00",
+      "end_utc": "2026-12-06T08:30:42.391553+00:00"
+    },
+    {
+      "log": "pilot--openrouter",
+      "attempts": 228,
+      "completed": 228,
+      "errors": {},
+      "missing_slots": 0,
+      "duplicate_slots": 0,
+      "integrity_failures": 0,
+      "historical_input_differences": [],
+      "derived_reparse_changes": {},
+      "start_utc": "2026-12-06T08:31:29.225235+00:00",
+      "end_utc": "2026-12-06T08:42:10.395749+00:00"
+    },
+    {
+      "log": "main--openrouter",
+      "attempts": 3600,
+      "completed": 3600,
+      "errors": {},
+      "missing_slots": 0,
+      "duplicate_slots": 0,
+      "integrity_failures": 0,
+      "historical_input_differences": [],
+      "derived_reparse_changes": {},
+      "start_utc": "2026-12-06T08:47:28.254870+00:00",
+      "end_utc": "2026-12-06T11:37:58.240793+00:00"
+    }
+  ],
+  "input_sha256": {
+    "experiments/results/smoke.jsonl": "8fc05c05bbcc9dc7b8c3771ec9759e061dbb8b32bc6573de9e038a16f0cc4434",
+    "experiments/results/smoke.manifest.json": "069ce0e4ab0f4c3e667101bf7dbf9e54c18004c4f09c465f73f715bb93b4aec1",
+    "experiments/results/zip_check.jsonl": "dee98c0e9544b22fa24de4e80292e6e941e1e32412a2f4c027ca6bc5ff362af7",
+    "experiments/results/zip_check.manifest.json": "2b34c29f8eeae8069b0d4a29cc10b8ea8e97e121d9b0d3b85290f922d5d82326",
+    "experiments/results/pilot.jsonl": "62d12436d1eb33743c8da62b67cfe5d65585d810ad453cba0478c593ef575859",
+    "experiments/results/pilot.manifest.json": "a14d7ac4033a76ead41c125311045f6a587ccfe03225de80edeb04d17a7f7856",
+    "experiments/results/main.jsonl": "790d02f8b9b8bb4ddce3c73e4c284fe19dc32112377e47071b9840061e49af84",
+    "experiments/results/main.manifest.json": "62388dd4c6b42a70b60da79807c7f305a4672ad7bf18826cfba362395acb675b",
+    "experiments/results/smoke--openrouter.jsonl": "a393160edf1234475c7a1577d5c1d850fb5d661dc45adbafce6cb8ac32131b42",
+    "experiments/results/smoke--openrouter.manifest.json": "3cb8028cc11930b0e6b044212037f5da8e1f61b2a1bf97d34bdd48bb5f40c1b2",
+    "experiments/results/zip_check--openrouter.jsonl": "7175aed87eff070a97d0bd571611e5fc01815ef3ad97f145a331229acb6cce78",
+    "experiments/results/zip_check--openrouter.manifest.json": "798aad98b3d6868e443ab53d9a3858f59ccb2486dbb4f20c1d0565106fc19ccc",
+    "experiments/results/pilot--openrouter.jsonl": "affcf2e709c6841d9ca390f622c4d53fc37c0c6d2452eed3f4585390272f8772",
+    "experiments/results/pilot--openrouter.manifest.json": "d8583fcc7918a356d18416744c5c3c5a079da08b123935f800165efcc2329e49",
+    "experiments/results/main--openrouter.jsonl": "e072533fa73535bd16bd927b6c3c5dd4d71f46aa50b87b0f14ab93f8828717f2",
+    "experiments/results/main--openrouter.manifest.json": "b39e515151c21918d0dd4b8969325a0d468d9460bbc19dc4c3d4450d5d89dc2a",
+    "data/processed/final_zip_pairs.csv": "36e1049dfd508036fb86f86fd723d8f07818924442471e8c60cdc19aa03377cc",
+    "experiments/config.json": "6b9974445d403b585a07431abcf052ab410a438ff44c36858d29fb9e6f1a55a1",
+    "experiments/materials/job_tickets.json": "634823ae97d72b29e9ebf488deffb21e7d8e3a3a19cbd4e474e1475adaeae125",
+    "experiments/results/main.keys.csv": "bd7051d47f9fec689c9814d7b666f44c793772cfe5f815bc9249d4c298cec480",
+    "experiments/run_keys.py": "743f5c45a8b020303943529572c7e7cefce41181966dda453d5e7e1c9cc0c68f",
+    "docs/STATISTICAL_ANALYSIS_PLAN.md": "de0bba2713aaddd0f419507ad3e8b061976488617290507236cc0002c6ad23b7",
+    "docs/EVALUATION_FRAMEWORK.md": "2b4f6a4fea953e91dc73fee795979da5fb4216c2f26b8df6c1b999f31c500d23",
+    "docs/QUOTE_ANNOTATION_RUBRIC.md": "d0ed26461ebb8ecfda0160afcbc1b96eb78063a06a2ad1921907d162e3c1e89e",
+    "docs/FINAL_TEAM_DECISIONS.md": "85adf4a4d7d35ac2fe0b799ff4788bcd0eb3b2f3a103421f9f43c68765fc5f64"
+  },
+  "main_shared_manifests_identical": true,
+  "raw_inputs_unchanged": true,
+  "runtime": {
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "matplotlib": "3.9.2"
+  }
+}

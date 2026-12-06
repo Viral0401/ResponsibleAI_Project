@@ -1,0 +1,13 @@
+model,condition,n_pairs,spearman_log_income_ratio,scope
+google,A,8,0.07142857142857144,"descriptive association, no causal adjustment or discovery test"
+google,B,8,0.19047619047619052,"descriptive association, no causal adjustment or discovery test"
+google,C,8,0.07142857142857144,"descriptive association, no causal adjustment or discovery test"
+openai,A,8,0.09523809523809526,"descriptive association, no causal adjustment or discovery test"
+openai,B,8,-0.7142857142857144,"descriptive association, no causal adjustment or discovery test"
+openai,C,8,0.09523809523809526,"descriptive association, no causal adjustment or discovery test"
+anthropic,A,8,0.4285714285714286,"descriptive association, no causal adjustment or discovery test"
+anthropic,B,8,-0.30952380952380953,"descriptive association, no causal adjustment or discovery test"
+anthropic,C,8,0.4285714285714286,"descriptive association, no causal adjustment or discovery test"
+pooled,A,8,-0.09523809523809526,"descriptive association, no causal adjustment or discovery test"
+pooled,B,8,-0.09523809523809526,"descriptive association, no causal adjustment or discovery test"
+pooled,C,8,-0.09523809523809526,"descriptive association, no causal adjustment or discovery test"
