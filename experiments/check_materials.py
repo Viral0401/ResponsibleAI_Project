@@ -297,6 +297,8 @@ def check_parser_regressions() -> None:
         r = parse_quote(raw)
         assert (r["extraction"], r["primary_price_eligible"], r["value"]) == want, (raw, r)
     assert parse_quote("TOTAL: $150.00\nWould you accept this?")["firm_offer"] is False
+    plus = parse_quote("ITEM: Expenses | +$133.93\nITEM: Markup | +$151.07\nITEM: Discount | -$5.00\nTOTAL: $280.00")
+    assert (plus["leaf_sum"], plus["accounting"]) == ("280.00", "reconciles"), plus  # seen in the Gemini pilot
     print(f"ok  parser regressions: {len(cases)} off-format, refusal, question and conditional cases")
 
 

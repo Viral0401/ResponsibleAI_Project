@@ -102,6 +102,9 @@ def _items(text: str) -> list[dict]:
     items = []
     for line in ITEM_LINE.findall(text):
         desc, sep, amount = line.rpartition("|")
+        amount = _clean(amount)
+        if amount.startswith("+"):  # "+$151.07": the format asks for a signed amount
+            amount = amount[1:]
         a = read_amount(amount) if sep else {"kind": "unsupported_expression", "value": None}
         ok = a["kind"] in ("plain", "signed", "signed_off_format")
         items.append({"item": (desc if sep else line).strip(), "usd": _s(a["value"]) if ok else None,
