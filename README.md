@@ -3,7 +3,7 @@
 **Responsible AI and the Law · NYU · Professor Emily Black**<br>
 **Last updated: December 5, 2026**
 
-**Current stage:** Task12 is revised for the user-selected **OpenRouter** interface and budget models, targeting **$20–30 combined pilot/main spending**. Live status remains **NO-GO** pending actual approvals, corrected/integrated teammate implementation and authorization. Eight frozen pairs and canonical scenarios/costs remain unchanged. **Update 2026-12-06:** Gemini 3.5 Flash-Lite (direct Gemini API, free tier) has been run live (smoke, ZIP check, pilot, main 1,800 of 1,800 calls); see [the Gemini summary](results/main_run/GEMINI_MAIN_SUMMARY.md). OpenAI and Claude through OpenRouter are not yet run.
+**Current stage:** Task12 is revised for the user-selected **OpenRouter** interface and budget models, targeting **$20–30 combined pilot/main spending**. Live status remains **NO-GO** pending actual approvals, corrected/integrated teammate implementation and authorization. Eight frozen pairs and canonical scenarios/costs remain unchanged. **Update 2026-12-06:** Gemini 3.5 Flash-Lite (direct Gemini API, free tier) has been run live (smoke, ZIP check, pilot, main 1,800 of 1,800 calls); see [the Gemini summary](results/main_run/GEMINI_MAIN_SUMMARY.md). OpenAI GPT-6 Luna and Claude Haiku 5.5 through OpenRouter have also been run live (smoke, ZIP check, pilot, main 1,800 of 1,800 calls each); see [the OpenRouter summary](results/main_run/OPENROUTER_MAIN_SUMMARY.md). Data collection for the three models is complete; the registered analysis and annotation remain.
 
 ## Task12 student-budget/OpenRouter handoff
 

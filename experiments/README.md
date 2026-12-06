@@ -4,8 +4,9 @@ Status: draft v3 for team review. It follows the proposed Task09–12 design on 
 (`docs/FINAL_TEAM_DECISIONS.md`, `docs/PILOT_PROTOCOL.md`), with one exception: Google
 runs through the Gemini API free tier (see Models). Gemini has been run live: smoke,
 ZIP check, pilot and main (1,800 of 1,800 calls on 2026-12-06; see
-`results/main_run/GEMINI_MAIN_SUMMARY.md`). OpenAI and Claude through OpenRouter have not
-been run yet.
+`results/main_run/GEMINI_MAIN_SUMMARY.md`). OpenAI and Claude through OpenRouter have been
+run live with `--run-name openrouter`: smoke, ZIP check, pilot and main (1,800 of 1,800 calls
+per model on 2026-12-06; see `results/main_run/OPENROUTER_MAIN_SUMMARY.md`).
 
 This folder turns the frozen ZIP pairs (`data/processed/final_zip_pairs.csv`) and the
 Task 08 cost sheets (`data/scenarios/potential_model_facts.json`) into the exact
@@ -79,9 +80,8 @@ Haiku 5.5 uses adaptive thinking by default).
 - The client uses the documented REST fields with the standard library, no SDK.
 - `cost_usd` is not reported for these calls, so the $25 ceiling counts OpenRouter spend only.
 
-**Status.** The Gemini route was confirmed live by its smoke run (2026-12-06). The OpenRouter
-route has not been called with a real key; its smoke run must confirm the returned model and
-provider names before its pilot.
+**Status.** Both routes were confirmed live by their smoke runs (2026-12-06). The OpenRouter
+smoke run returned the provider names `OpenAI` and `Anthropic`, matching `config.json`.
 
 **Gemini main collection across 4 projects.** The main run used 4 AI Studio free-tier projects
 (one per teammate), one after another, through `run_keys.py`: same model, settings and code,
@@ -185,8 +185,7 @@ package to the set dry-run tested on 2026-12-05.
 (exact, or with a dated or numbered version suffix) and `expected_providers` in `config.json`.
 A C reply must also come from the same model and provider as its A. Otherwise the reply is kept
 with `error_kind` `identity` and the run stops before any further request. The OpenRouter
-provider names (`OpenAI`, `Anthropic`) are unverified until the smoke run; if the smoke run
-stops on them, the team approves the real names in `config.json` and starts a new `--run-name`.
+provider names (`OpenAI`, `Anthropic`) were confirmed by the smoke run.
 
 **Resume rules:**
 - A re-run only appends to a log whose manifest matches. Otherwise use `--run-name`.

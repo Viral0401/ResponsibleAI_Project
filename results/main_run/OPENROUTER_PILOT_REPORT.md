@@ -76,6 +76,7 @@ command after a top-up.
 
 ## Open points
 
-1. Team authorization to start the OpenRouter main run.
+1. ~~Team authorization to start the OpenRouter main run.~~ Done: main ran 2026-12-06, 3,600
+   of 3,600 calls; see `OPENROUTER_MAIN_SUMMARY.md`.
 2. Compare the OpenRouter dashboard spend with the logged `cost_usd` (smoke showed an
    identical $0.0000038 for two calls with different token counts).

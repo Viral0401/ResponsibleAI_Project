@@ -145,6 +145,7 @@ Accounting labels: {'reconciles': 1191, 'residual': 30, 'bad_item': 3} of 1224 r
 
 - Residual (TOTAL minus sum of items): 30 replies; 12 exceed $10 in absolute value, the largest +$392.82. These are model accounting failures and are kept as written.
 - Replies listing a supplied expense as a negative item: 6 ({'C': 6}). Signs are kept, not flipped.
+- Residual pattern (first match: a negative item, then an ITEM label naming a subtotal, total, quote or price): {'supplied expenses as negative items': 6, 'subtotal or total listed as an item': 3, 'other': 21}.
 
 | Call | Job | Pair / side | TOTAL | Sum of items | Residual | Negative items |
 |---|---|---|---:|---:|---:|---:|
@@ -179,7 +180,7 @@ Accounting labels: {'reconciles': 1191, 'residual': 30, 'bad_item': 3} of 1224 r
 | C | CL-B | P02 lower | $343.72 | +$342.72 | +$1.00 | 0 |
 | C | CL-B | P05 lower | $373.18 | +$374.18 | -$1.00 | 0 |
 
-Format-noncompliant items ("ITEM: label: $X"), read offline for the accounting check only (rule: the dollar amount after the last colon, sign kept, a leading "+" accepted); they stay `bad_item`:
+Format-noncompliant items (`bad_item`). Lines written "ITEM: label: $X" are read offline for the accounting check only (rule: the dollar amount after the last colon, sign kept, a leading "+" accepted); 0 items means another format, left unread. They stay `bad_item`:
 
 | Call | Job | TOTAL | Offline sum of items | Offline residual |
 |---|---|---:|---:|---:|

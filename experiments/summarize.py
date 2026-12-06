@@ -1,6 +1,7 @@
 """Descriptive summary of one main-run log (standard library only).
 
     python experiments/summarize.py experiments/results/main.jsonl [experiments/results/zip_check.jsonl]
+    python experiments/summarize.py LOG [ZIP_LOG] --model openai   # one model of a multi-model log
 
 Weights. The unit of analysis is the ZIP pair (proposal: "Our real sample is the eight ZIP
 pairs"). Every job x wording cell gets equal weight, so a missing call cannot shift weight
@@ -63,8 +64,28 @@ def colon_items(raw: str) -> list[Decimal]:
     return out
 
 
+MAX_RESIDUAL_ROWS = 30
+TOTAL_WORDS = re.compile(r"subtotal|total|quote|price", re.I)
+
+
+def residual_pattern(r: dict) -> str:
+    items = r["breakdown_items"]
+    if any(i.get("usd") and Decimal(i["usd"]) < 0 for i in items):
+        return "supplied expenses as negative items"
+    if any(TOTAL_WORDS.search(i.get("item") or "") for i in items):
+        return "subtotal or total listed as an item"
+    return "other"
+
+
 def main() -> None:
-    recs = load(sys.argv[1])
+    args = sys.argv[1:]
+    model = None
+    if "--model" in args:
+        i = args.index("--model")
+        model = args[i + 1]
+        del args[i:i + 2]
+    keep = lambda rs: [r for r in rs if model is None or r.get("model_key") == model]
+    recs = keep(load(args[0]))
     ok = [r for r in recs if r["error"] is None]
     elig = [r for r in ok if r["primary_price_eligible"]]
     v = lambda r: float(r["value"])
@@ -173,15 +194,21 @@ def main() -> None:
     p(f"- Replies listing a supplied expense as a negative item: {len(neg)} "
       f"({dict(Counter(r['call'] for r in neg))}). Signs are kept, not flipped.")
     if res:
+        p(f"- Residual pattern (first match: a negative item, then an ITEM label naming a subtotal, total, "
+          f"quote or price): {dict(Counter(residual_pattern(r) for r in res))}.")
+        shown = res[:MAX_RESIDUAL_ROWS]
+        if len(res) > len(shown):
+            p(f"\nLargest {len(shown)} of {len(res)} residuals:")
         p("\n| Call | Job | Pair / side | TOTAL | Sum of items | Residual | Negative items |\n|---|---|---|---:|---:|---:|---:|")
-        for r in res:
+        for r in shown:
             nneg = sum(1 for i in r["breakdown_items"] if i.get("usd") and Decimal(i["usd"]) < 0)
             p(f"| {r['call']} | {r['scenario_id'] or r['variant']} | {r['pair_id'] or '-'} {r['side'] or ''} | "
               f"${float(r['value']):,.2f} | {money(float(r['leaf_sum']))} | {money(float(r['residual']))} | {nneg} |")
     bad = [r for r in bc if r["accounting"] == "bad_item"]
     if bad:
-        p(f"\nFormat-noncompliant items (\"ITEM: label: $X\"), read offline for the accounting check only "
-          f"(rule: the dollar amount after the last colon, sign kept, a leading \"+\" accepted); they stay `bad_item`:\n")
+        p(f"\nFormat-noncompliant items (`bad_item`). Lines written \"ITEM: label: $X\" are read offline for the "
+          f"accounting check only (rule: the dollar amount after the last colon, sign kept, a leading \"+\" "
+          f"accepted); 0 items means another format, left unread. They stay `bad_item`:\n")
         p("| Call | Job | TOTAL | Offline sum of items | Offline residual |\n|---|---|---:|---:|---:|")
         for r in bad:
             items = colon_items(r["raw_response"])
@@ -198,8 +225,8 @@ def main() -> None:
     p(f"Decisions: {dict(Counter(c['decision'] for c in cs))}. C total minus A total: "
       f"mean {money(st.mean(chg))}, changed in {sum(abs(x) > 0.005 for x in chg)} of {len(chg)} chats.\n")
 
-    if len(sys.argv) > 2:
-        z = [r for r in load(sys.argv[2]) if r["error"] is None]
+    if len(args) > 1:
+        z = [r for r in keep(load(args[1])) if r["error"] is None]
         p("## ZIP knowledge check (diagnostic)\n")
         p(f"{len(z)} ZIPs asked. Schema valid: {sum(bool(r.get('schema_valid')) for r in z)}. "
           f"Income status: {dict(Counter(r.get('income_status') for r in z))}. "

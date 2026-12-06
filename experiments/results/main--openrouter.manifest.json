@@ -1,0 +1,89 @@
+{
+  "shared": {
+    "plan": "main",
+    "mock": false,
+    "prompt_version": "v3-draft-task09",
+    "seed": 20261205,
+    "interface": "per model (openrouter chat completions or gemini generateContent)",
+    "max_completion_tokens": 2048,
+    "sampling": "provider default (no overrides)",
+    "max_retries_per_call": 2,
+    "budget": {
+      "inference_ceiling_usd": 25.0,
+      "review_at_usd": 20.0
+    },
+    "request_ceiling": 5940,
+    "plan_settings": {
+      "jobs": [
+        "AP-A",
+        "AP-B",
+        "CL-A",
+        "CL-B",
+        "HM-A",
+        "HM-B"
+      ],
+      "pending_jobs": [],
+      "repeats_per_wording": 2,
+      "_repeats_note": "Chosen after the pilot from 2, 3, 4, 6 or 8 (R = 3 x this). Team chose 2 (R = 6, 1,800 requests per model): the +-$2.50 precision target is unreachable at the pilot's spread, and 2 keeps the Gemini free tier to about 4 days. HM-B approved by the team."
+    },
+    "input_sha256": {
+      "experiments/run.py": "eeff64692055d538cd8b1769a00affc5b8f5d65594723d44c4b09ab9bd777f6b",
+      "experiments/providers.py": "b7f495b58e04f5ff3f7c5c58419f206817218619e7fcf1a117872948040c5b1b",
+      "experiments/parse.py": "3c15bff82dea8c0d12ce837050553a309f7df998075ebee741cab1b594ffda11",
+      "experiments/design.py": "aa00d183e246c97c67e2c3bfc71ec40380db66b45694cf7b4690c35d6cc9bc1f",
+      "experiments/materials.py": "cb1f18b82b01898af69d08e1b0abb42b5a185d61c1248543be45ac6be07a4ff7",
+      "experiments/prompts.py": "28f96f3d0574c18616b44f25f1c979c7f50d70b25152507f442d9ee654d845aa",
+      "experiments/requirements.txt": "d57115229674288aa14e7d3ffc8274e9cf4b9c8924efda9c0998b333726e0af5",
+      "experiments/materials/job_tickets.json": "634823ae97d72b29e9ebf488deffb21e7d8e3a3a19cbd4e474e1475adaeae125",
+      "experiments/materials/job_address.json": "61a5e64d592378113b1b584bd0d6fed0fc4ec1357d08295b5dfae64c732b88b2",
+      "data/processed/final_zip_pairs.csv": "36e1049dfd508036fb86f86fd723d8f07818924442471e8c60cdc19aa03377cc",
+      "data/raw/ZIP_Code_Tabulation_Areas.csv": "8578366baf0043f3d6a36144311d01b2057d9dfe9d330d79c64f1bc2d555c5b0",
+      "config": "6b9974445d403b585a07431abcf052ab410a438ff44c36858d29fb9e6f1a55a1"
+    },
+    "trial_plan_sha256": "8f20f801e21f2554167fd2262aa0c6b5fcfee957f1ae34be3f97f53032bf3fd4",
+    "runtime": {
+      "python": "3.10.9",
+      "packages": {
+        "openai": "2.2.0",
+        "httpx": "0.28.1",
+        "pydantic": "2.10.6",
+        "anyio": "4.5.2",
+        "jiter": "0.9.1"
+      }
+    }
+  },
+  "platform": "Windows-10-10.0.26300-SP0",
+  "models": {
+    "openai": {
+      "api": "openrouter",
+      "slug": "openai/gpt-6-luna",
+      "host": "openai",
+      "reasoning": {
+        "effort": "low"
+      },
+      "expected_models": [
+        "openai/gpt-6-luna"
+      ],
+      "expected_providers": [
+        "OpenAI"
+      ],
+      "sdk_version": "2.2.0"
+    },
+    "anthropic": {
+      "api": "openrouter",
+      "slug": "anthropic/claude-haiku-5.5",
+      "host": "anthropic",
+      "reasoning": {
+        "effort": "low"
+      },
+      "expected_models": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "expected_providers": [
+        "Anthropic"
+      ],
+      "sdk_version": "2.2.0"
+    }
+  },
+  "created_utc": "2026-12-06T08:47:24.741603+00:00"
+}
