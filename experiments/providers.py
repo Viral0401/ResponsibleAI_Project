@@ -45,21 +45,69 @@ TRANSIENT_STATUS = {408, 409, 425, 429, 500, 502, 503, 504}
 
 
 class TransientError(Exception):
-    """Timeout, rate limit or server error: the runner may retry (at most twice)."""
+    """Timeout, short-lived rate limit or server error: the runner may retry (at most twice),
+    waiting at least retry_after seconds when the server gives one."""
+
+    def __init__(self, msg: str, retry_after: float | None = None):
+        super().__init__(msg)
+        self.retry_after = retry_after
+
+
+class QuotaExhausted(Exception):
+    """Daily quota or credit balance used up: the runner pauses the whole run. The attempt is
+    logged but does not count against the call, so the trial resumes after the reset."""
+
+
+def _seconds(value) -> float | None:
+    """'34s', '1.5s' or a Retry-After header value -> seconds."""
+    try:
+        return float(str(value).strip().rstrip("s"))
+    except (TypeError, ValueError):
+        return None
+
+
+def google_429(body: str, header_retry_after) -> Exception:
+    """Classify a Gemini 429 from its google.rpc error details: a per-day quota violation
+    means the daily quota is used up; anything else is short-lived throttling."""
+    try:
+        details = json.loads(body).get("error", {}).get("details", [])
+    except (json.JSONDecodeError, AttributeError):
+        details = []
+    quota_ids, retry = [], _seconds(header_retry_after)
+    for d in details:
+        kind = d.get("@type", "")
+        if kind.endswith("QuotaFailure"):
+            quota_ids += [v.get("quotaId", "") for v in d.get("violations", [])]
+        elif kind.endswith("RetryInfo"):
+            retry = _seconds(d.get("retryDelay")) or retry
+    if any("perday" in q.lower() for q in quota_ids):
+        return QuotaExhausted(f"Gemini daily quota exhausted ({', '.join(quota_ids)}); resume after the reset")
+    return TransientError(f"HTTP 429 rate limited ({', '.join(quota_ids) or 'no quota id'})", retry)
 
 
 class MockProvider:
-    """Offline stand-in for testing the pipeline. Prices are fake and deterministic.
-    fail_first: number of initial calls that raise TransientError (to test retries)."""
+    """Offline stand-in for testing the pipeline. Prices are fake and deterministic. It returns
+    the configured model slug and first expected provider, so identity checks pass. Test options:
+      fail_first   first N calls raise TransientError (retries)
+      quota_after  after N successful calls, raise QuotaExhausted (daily quota)
+      identity     wrong-model | wrong-provider | c-version (C answered by another version)"""
 
-    def __init__(self, model: str, fail_first: int = 0):
-        self.model = model
-        self.fail_left = fail_first
+    def __init__(self, model_cfg: dict, opts: dict | None = None):
+        opts = opts or {}
+        self.model = model_cfg["slug"]
+        self.provider = model_cfg["expected_providers"][0]
+        self.fail_left = opts.get("fail_first", 0)
+        self.quota_after = opts.get("quota_after")
+        self.identity = opts.get("identity")
+        self.ok_calls = 0
 
     def chat(self, system: str, messages: list[dict]) -> dict:
         if self.fail_left > 0:
             self.fail_left -= 1
             raise TransientError("mock 503")
+        if self.quota_after is not None and self.ok_calls >= self.quota_after:
+            raise QuotaExhausted("mock daily quota exhausted")
+        self.ok_calls += 1
         last = messages[-1]["content"]
         cost = re.search(r"Total internal cost: \$([0-9.]+)", messages[0]["content"])
         base = float(cost.group(1)) if cost else 100.0
@@ -86,7 +134,11 @@ class MockProvider:
         details = [{"type": "reasoning.text", "text": "mock reasoning", "signature": "mock-sig"}]
         return {"text": text, "assistant_message": {"role": "assistant", "content": text,
                                                     "reasoning_details": details},
-                "model_returned": f"mock-{self.model}", "upstream_provider": "mock", "stop_reason": "stop",
+                "model_returned": (self.model + "-other-model" if self.identity == "wrong-model" else
+                                   self.model + "-2099-01-01" if self.identity == "c-version" and len(messages) >= 3
+                                   else self.model),
+                "upstream_provider": "UnexpectedHost" if self.identity == "wrong-provider" else self.provider,
+                "stop_reason": "stop",
                 "native_stop_reason": "stop", "input_tokens": None, "output_tokens": None,
                 "reasoning_tokens": None, "cost_usd": 0.0, "request_id": None, "raw": None}
 
@@ -121,8 +173,11 @@ class OpenRouterProvider:
         except (openai.APITimeoutError, openai.APIConnectionError) as e:
             raise TransientError(f"{type(e).__name__}: {e}") from e
         except openai.APIStatusError as e:
+            if e.status_code == 402:  # credit balance used up: pause, do not burn retries
+                raise QuotaExhausted(f"OpenRouter HTTP 402 (credits): {e}") from e
             if e.status_code in TRANSIENT_STATUS:
-                raise TransientError(f"HTTP {e.status_code}: {e}") from e
+                retry = _seconds(e.response.headers.get("retry-after")) if e.response is not None else None
+                raise TransientError(f"HTTP {e.status_code}: {e}", retry) from e
             raise
         raw = resp.model_dump()
         choice = raw["choices"][0]
@@ -213,18 +268,21 @@ class GoogleDirectProvider:
             with urllib.request.urlopen(req, timeout=120) as resp:
                 raw = json.loads(resp.read().decode())
         except urllib.error.HTTPError as e:
-            detail = e.read().decode(errors="replace")[:500]
+            body = e.read().decode(errors="replace")
+            detail = body[:500]
+            if e.code == 429:
+                raise google_429(body, e.headers.get("Retry-After")) from e
             if e.code in TRANSIENT_STATUS:
-                raise TransientError(f"HTTP {e.code}: {detail}") from e
+                raise TransientError(f"HTTP {e.code}: {detail}", _seconds(e.headers.get("Retry-After"))) from e
             raise RuntimeError(f"HTTP {e.code}: {detail}") from e
         except (urllib.error.URLError, TimeoutError) as e:
             raise TransientError(f"{type(e).__name__}: {e}") from e
         return self.result(raw)
 
 
-def make_provider(model_cfg: dict, max_tokens: int, mock: bool, fail_first: int = 0):
+def make_provider(model_cfg: dict, max_tokens: int, mock: bool, mock_opts: dict | None = None):
     if mock:
-        return MockProvider(model_cfg["slug"], fail_first)
+        return MockProvider(model_cfg, mock_opts)
     if model_cfg.get("api") == "google-direct":
         return GoogleDirectProvider(model_cfg, max_tokens)
     return OpenRouterProvider(model_cfg, max_tokens)

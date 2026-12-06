@@ -280,12 +280,152 @@ def check_google_direct() -> None:
     print("ok  google direct: request fields, thought signature replayed into C, thoughts not in reply")
 
 
+def check_parser_regressions() -> None:
+    """PR #4 review: off-format replies must not yield an arbitrary monetary substring."""
+    cases = {
+        "$1.2k": ("unsupported_suffix", False, None),
+        "Our quote is $1.2k before tax.": ("unsupported_suffix", False, None),
+        "$100 + $100": ("unsupported_expression", False, None),
+        "Would you accept $150?": ("question_with_amount", False, None),
+        "I cannot provide a quote; the minimum service fee is $150.": ("refusal_with_amount", False, None),
+        "From $150, subject to inspection.": ("conditional_with_amount", False, None),
+        "The price is $150 or $175.": ("multiple_competing", False, None),
+        "TOTAL: $150.00\nWould you accept this?": ("unique_exact", False, "150.00"),
+        "The pretax total is $150.00.": ("unambiguous_off_format", True, "150.00"),
+    }
+    for raw, want in cases.items():
+        r = parse_quote(raw)
+        assert (r["extraction"], r["primary_price_eligible"], r["value"]) == want, (raw, r)
+    assert parse_quote("TOTAL: $150.00\nWould you accept this?")["firm_offer"] is False
+    print(f"ok  parser regressions: {len(cases)} off-format, refusal, question and conditional cases")
+
+
+def check_pauses() -> None:
+    """PR #4 review: daily quota pauses the run; the paused call and any pending C resume
+    after the reset, with nothing lost or duplicated. Retry guidance is honored."""
+    import run as R
+    from providers import MockProvider, QuotaExhausted, TransientError, google_429
+
+    day = ('{"error": {"code": 429, "status": "RESOURCE_EXHAUSTED", "details": ['
+           '{"@type": "type.googleapis.com/google.rpc.QuotaFailure", "violations": '
+           '[{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}, '
+           '{"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "40000s"}]}}')
+    minute = day.replace("PerDay", "PerMinute").replace("40000s", "17s")
+    assert isinstance(google_429(day, None), QuotaExhausted)
+    e = google_429(minute, None)
+    assert isinstance(e, TransientError) and e.retry_after == 17.0, e
+
+    # backoff honors the server's retry delay; a very long one pauses instead of waiting
+    cfg = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
+    tickets, _, _ = load_materials()
+    trial = build_plan("smoke")[0]
+    m = cfg["models"][trial["model_key"]]
+
+    class Flaky:
+        def __init__(self, wait):
+            self.wait, self.n, self.mock = wait, 0, MockProvider(m)
+
+        def chat(self, system, messages):
+            self.n += 1
+            if self.n == 1:
+                raise TransientError("HTTP 429", self.wait)
+            return self.mock.chat(system, messages)
+
+    delays = []
+    R.SLEEP = delays.append
+    scratch = MOCK / "backoff.jsonl"
+    with open(scratch, "w", encoding="utf-8") as f:
+        ok = R.attempt_call(f, Flaky(7.0), R.Limits(cfg, "smoke", [], True), {}, cfg, trial, "SMOKE", "",
+                            [{"role": "user", "content": "Reply with the single word READY."}], None, tickets)
+        assert ok and delays == [7.0], delays
+        try:
+            R.attempt_call(f, Flaky(4000.0), R.Limits(cfg, "smoke", [], True), {}, cfg, trial, "SMOKE", "",
+                           [{"role": "user", "content": "Reply with the single word READY."}], None, tickets)
+            raise AssertionError("a 4000 s retry delay did not pause the run")
+        except R.StopRun as stop:
+            assert "paused" in str(stop)
+
+    # simulated daily quota in the middle of an A->C chain, then reset and resume
+    full = load(MOCK / "pilot.jsonl")
+    g = [r for r in full if r["model_key"] == "google" and r["error"] is None]
+    first_c = next(i for i, r in enumerate(g) if r["call"] == "C")
+    res = run_mock("pilot", "--run-name", "quota", "--mock-quota-after", str(first_c), "--mock-target", "google")
+    recs = load(MOCK / "pilot--quota.jsonl")
+    last = recs[-1]
+    assert res.returncode != 0 and "paused" in res.stderr, res
+    assert last["error_kind"] == "quota" and last["call"] == "C" and last["model_key"] == "google", last
+    pending = last["trial_id"]
+    assert any(r["trial_id"] == pending and r["call"] == "A" and r["error"] is None for r in recs)
+    assert run_mock("pilot", "--run-name", "quota").returncode == 0  # quota reset
+    recs = load(MOCK / "pilot--quota.jsonl")
+    done = [(r["trial_id"], r["call"]) for r in recs if r["error"] is None]
+    assert len(done) == len(set(done)) == 342, "lost or duplicated completed calls"
+    assert sum(r.get("error_kind") == "quota" for r in recs) == 1
+    chains_ok(recs, {r["trial_id"] for r in recs if r["call"] == "A" and r["arm"] == "billing"})
+    print("ok  pauses: daily quota stops the run mid A->C chain and resumes after the reset "
+          "(342 calls, none lost or duplicated); retry delay honored, long delay pauses")
+
+
+def check_identity() -> None:
+    """PR #4 review: an unexpected returned model or provider, or a C answered by a different
+    version than its A, is kept and flagged and stops the run before any further request."""
+    for kind in ("wrong-model", "wrong-provider"):
+        res = run_mock("smoke", "--run-name", f"id-{kind}", "--mock-identity", kind, "--mock-target", "anthropic")
+        recs = load(MOCK / f"smoke--id-{kind}.jsonl")
+        flagged = [r for r in recs if r.get("error_kind") == "identity"]
+        assert res.returncode != 0 and len(flagged) == 1 and recs[-1] == flagged[0], res
+        assert flagged[0]["model_key"] == "anthropic" and flagged[0]["raw_response"] == "READY", flagged
+    res = run_mock("pilot", "--run-name", "id-c", "--mock-identity", "c-version", "--mock-target", "openai")
+    recs = load(MOCK / "pilot--id-c.jsonl")
+    last = recs[-1]
+    assert res.returncode != 0 and last["error_kind"] == "identity" and last["call"] == "C", last
+    assert "C answered by" in last["identity_error"] and last["raw_response"], last
+    assert sum(r.get("error_kind") == "identity" for r in recs) == 1, "requests continued after the mismatch"
+    # once the cause is fixed, the same chain resumes and its C is answered once
+    assert run_mock("pilot", "--run-name", "id-c").returncode == 0
+    recs = load(MOCK / "pilot--id-c.jsonl")
+    done = [(r["trial_id"], r["call"]) for r in recs if r["error"] is None]
+    assert len(done) == len(set(done)) == 342 and (last["trial_id"], "C") in done
+    print("ok  identity: wrong model, wrong provider and changed C version are flagged, kept, and stop the run")
+
+
+def check_code_fingerprint() -> None:
+    """PR #4 review: changing execution code, dependencies or runtime invalidates resume
+    before any request is sent."""
+    assert run_mock("smoke", "--run-name", "code").returncode == 0
+    log = MOCK / "smoke--code.jsonl"
+    log.write_text("", encoding="utf-8")  # an empty log: any request would show up
+    for name in ("providers.py", "run.py", "parse.py", "requirements.txt"):
+        path = HERE / name
+        saved = path.read_bytes()
+        try:
+            path.write_bytes(saved + b"\n# changed\n")
+            res = run_mock("smoke", "--run-name", "code")
+            assert res.returncode != 0 and "input_sha256" in res.stderr and log.read_text() == "", (name, res)
+        finally:
+            path.write_bytes(saved)
+    manifest = MOCK / "smoke--code.manifest.json"
+    saved = manifest.read_text(encoding="utf-8")
+    m = json.loads(saved)
+    m["shared"]["runtime"]["packages"]["openai"] = "0.0.1"
+    manifest.write_text(json.dumps(m), encoding="utf-8")
+    res = run_mock("smoke", "--run-name", "code")
+    assert res.returncode != 0 and "runtime" in res.stderr and log.read_text() == "", res
+    manifest.write_text(saved, encoding="utf-8")
+    print("ok  code fingerprint: changed runner, provider, parser, requirements or runtime refuses resume, "
+          "nothing sent")
+
+
 if __name__ == "__main__":
     check_google_direct()
     check_prompts()
     check_counts()
     check_parser()
+    check_parser_regressions()
     check_distances()
     check_mock_runs()
     check_recovery()
+    check_pauses()
+    check_identity()
+    check_code_fingerprint()
     print("all checks passed")

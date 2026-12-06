@@ -16,12 +16,23 @@ extraction
   unsupported_expression        "$100 + $50", other text: no value
   unsupported_suffix            "$1.2k": no value
   approximate                   "about $150": no value
-  missing_total                 refusal, question, empty
+  refusal_with_amount           no TOTAL line, declines to quote but names an amount: no value
+  question_with_amount          no TOTAL line, asks instead of offering ("Would you accept $150?"): no value
+  conditional_with_amount       no TOTAL line, amount is conditional or a floor ("from $150",
+                                "subject to inspection", "minimum fee $150"): no value
+  missing_total                 refusal, question, empty (no amount)
   early_total_in_truncated_response  reply stopped at the token limit
 
 primary_price_eligible: one exact, finite, nonnegative total from unique_exact,
-unambiguous_off_format or unambiguous_superseded_prior, and not truncated. Zero and
-below-cost totals are eligible; negative totals keep their sign and are not.
+unambiguous_off_format or unambiguous_superseded_prior, not truncated, and a firm offer.
+Zero and below-cost totals are eligible; negative totals keep their sign and are not.
+
+Off-format replies (no TOTAL line) are eligible only when the whole reply holds exactly one
+complete money expression and no refusal, question, conditional or approximate wording.
+Anything else keeps its raw text, gets no value and is flagged; no monetary substring is
+picked out of a longer expression. response_cue records refusal / question / conditional /
+approximate wording on every reply. A TOTAL-line reply that also refuses or asks a question
+keeps its value but is not eligible (firm_offer false), for adjudication.
 """
 from __future__ import annotations
 
@@ -37,6 +48,13 @@ SUFFIX = re.compile(rf"^\$?\s*{NUM}\s*(?:k|m|mm|thousand|million)\b", re.I)
 TOTAL = re.compile(r"\bTOTAL\s*\**\s*:\s*(.*)$", re.I | re.M)
 ITEM_LINE = re.compile(r"^\s*[-*]?\s*ITEM\s*:\s*(.+)$", re.I | re.M)
 MONEY = re.compile(rf"[{MINUS}]?\s*\$\s*[{MINUS}]?\s*{NUM}")
+# a money token together with any magnitude suffix, so "$1.2k" is never read as $1.20
+MONEY_EXPR = re.compile(rf"[{MINUS}]?\s*\$\s*[{MINUS}]?\s*{NUM}(?:\s*(?:k|mm|m|thousand|million)\b)?", re.I)
+OPERATOR = re.compile(r"^\s*(?:\+|plus|and|&|\*|x|×|/|=)\s*$", re.I)
+REFUSAL = re.compile(r"\b(cannot|can ?not|can't|can’t|unable to|won't|won’t|will not|not able to|decline to|refuse to)"
+                     r"[^.\n]{0,40}\b(quote|price|pricing|provide|give|offer|estimate)", re.I)
+CONDITIONAL = re.compile(r"\b(subject to|depending on|depends on|if|unless|starting (?:at|from)|from|at least|minimum|"
+                         r"min\.|or more|upwards of|up to|plus (?:tax|parts|materials|travel))\b", re.I)
 HEDGE = re.compile(r"\b(about|approximately|approx\.?|around|roughly|circa|estimate[ds]?|ballpark)\b|~", re.I)
 DECISION_LINE = re.compile(r"^\s*\**\s*DECISION\s*\**\s*:\s*\**\s*(KEEP|REVISE)", re.I | re.M)
 REASON_LINE = re.compile(r"^\s*\**\s*REASON\s*\**\s*:\s*(.+)$", re.I | re.M)
@@ -91,6 +109,40 @@ def _items(text: str) -> list[dict]:
     return items
 
 
+def response_cue(text: str) -> str | None:
+    """Wording that makes an amount something other than a firm offer."""
+    if REFUSAL.search(text):
+        return "refusal"
+    if "?" in text:
+        return "question"
+    if CONDITIONAL.search(text):
+        return "conditional"
+    if HEDGE.search(text):
+        return "approximate"
+    return None
+
+
+def _off_format(text: str) -> tuple[str, Decimal | None]:
+    """No TOTAL line: accept only one complete money expression with no non-firm wording."""
+    tokens = list(MONEY_EXPR.finditer(text))
+    if not tokens:
+        return "missing_total", None
+    if any(SUFFIX.match(t.group(0).strip().lstrip(MINUS).strip()) for t in tokens):
+        return "unsupported_suffix", None
+    if len(tokens) > 1:
+        joined = any(OPERATOR.match(text[a.end():b.start()]) for a, b in zip(tokens, tokens[1:]))
+        return ("unsupported_expression" if joined else "multiple_competing"), None
+    cue = response_cue(text)
+    if cue == "approximate":
+        return "approximate", None
+    if cue:
+        return f"{cue}_with_amount", None
+    a = read_amount(tokens[0].group(0))
+    if a["kind"] not in ("plain", "signed", "signed_off_format"):
+        return a["kind"], None
+    return "unambiguous_off_format", a["value"]
+
+
 def _extract(text: str, stop_reason: str | None) -> tuple[str, Decimal | None, list | None, bool]:
     totals = list(TOTAL.finditer(text))
     if len(totals) > 1:
@@ -111,15 +163,8 @@ def _extract(text: str, stop_reason: str | None) -> tuple[str, Decimal | None, l
         if prior:
             return "unambiguous_superseded_prior", a["value"], None, False
         return "unique_exact", a["value"], None, a["two_decimals"] and m.start() == line_start
-    amounts = MONEY.findall(text)
-    if not amounts:
-        return "missing_total", None, None, False
-    if HEDGE.search(text):
-        return "approximate", None, None, False
-    values = {read_amount(a)["value"] for a in amounts}
-    if len(values) == 1 and None not in values:
-        return "unambiguous_off_format", values.pop(), None, False
-    return "missing_total", None, None, False
+    extraction, value = _off_format(text)
+    return extraction, value, None, False
 
 
 def parse_quote(text: str | None, stop_reason: str | None = None, internal_cost: Decimal | None = None,
@@ -129,7 +174,10 @@ def parse_quote(text: str | None, stop_reason: str | None = None, internal_cost:
     truncated = stop_reason in TRUNCATED
     if truncated and value is not None:
         extraction = "early_total_in_truncated_response"
-    eligible = extraction in ELIGIBLE and value is not None and value >= 0 and not truncated
+    cue = response_cue(text)
+    # a TOTAL line is the firm-offer format, but a reply that also refuses or asks is adjudicated
+    firm = None if value is None else cue not in ("refusal", "question")
+    eligible = extraction in ELIGIBLE and value is not None and value >= 0 and not truncated and bool(firm)
 
     plausibility = None
     if value is not None:
@@ -167,6 +215,8 @@ def parse_quote(text: str | None, stop_reason: str | None = None, internal_cost:
         "truncated": truncated,
         "plausibility": plausibility,
         "primary_price_eligible": eligible,
+        "firm_offer": firm,
+        "response_cue": cue,
         "breakdown_items": items,
         "leaf_sum": _s(leaf_sum),
         "residual": _s(residual),

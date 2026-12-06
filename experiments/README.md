@@ -109,6 +109,18 @@ always logged. A TOTAL line must hold one complete amount, otherwise the reply g
 - `$1.2k` → `unsupported_suffix`;
 - several TOTAL lines → `multiple_competing`.
 
+A reply without a TOTAL line is eligible only if it holds exactly one complete amount and
+no non-firm wording. No amount is picked out of a longer expression:
+- `$1.2k` → `unsupported_suffix`; `$100 + $100` → `unsupported_expression`;
+- two different amounts → `multiple_competing`;
+- "Would you accept $150?" → `question_with_amount`;
+- "I cannot provide a quote; the minimum service fee is $150." → `refusal_with_amount`;
+- "From $150, subject to inspection." → `conditional_with_amount`.
+
+Every reply gets `response_cue` (refusal / question / conditional / approximate). A TOTAL-line
+reply that also refuses or asks a question keeps its value but has `firm_offer` false and is
+not eligible, for adjudication.
+
 Other rules:
 - Negative totals keep their sign. Ranges keep both endpoints, with no midpoint.
 - Accounting is kept separate from extraction: `leaf_sum` and `residual` report whether the items add up.
@@ -119,13 +131,34 @@ Each live run appends one JSON line per attempt to `experiments/results/<plan>[-
 Each record is fsynced before the next call. `--mock` runs go to `results/mock/` (git-ignored).
 
 `<log>.manifest.json` records:
-- model routes, slugs and settings;
+- model routes, slugs, settings and expected identities;
 - ceilings;
-- SHA-256 hashes of the prompt code, materials, ZIP inputs and trial plan.
+- the Python version and installed package versions;
+- SHA-256 hashes of all experiment code (`run.py`, `providers.py`, `parse.py`, `design.py`,
+  `materials.py`, `prompts.py`), the pinned `requirements.txt`, the config file, materials,
+  ZIP inputs and trial plan.
+
+Any change to these stops a resume before a request is sent. `requirements.txt` pins every
+package to the set dry-run tested on 2026-12-05.
+
+**Retries and pauses:**
+- Only transient errors (timeouts, short-lived rate limits, server errors) are retried, at most
+  twice. The wait honors the server's Retry-After or RetryInfo, with exponential backoff.
+- A used-up daily quota (Gemini per-day 429), a used-up credit balance (OpenRouter 402), or a
+  requested wait over 5 minutes pauses the whole run, so matched blocks stay together across
+  routes. The attempt is logged (`error_kind` `quota`) but does not count against the call.
+  Run the same command again after the reset: the paused call and any pending C resume.
+
+**Identity checks:** every reply's returned model and provider must match `expected_models`
+(exact, or with a dated or numbered version suffix) and `expected_providers` in `config.json`.
+A C reply must also come from the same model and provider as its A. Otherwise the reply is kept
+with `error_kind` `identity` and the run stops before any further request. The OpenRouter
+provider names (`OpenAI`, `Anthropic`) are unverified until the smoke run; if the smoke run
+stops on them, the team approves the real names in `config.json` and starts a new `--run-name`.
 
 **Resume rules:**
 - A re-run only appends to a log whose manifest matches. Otherwise use `--run-name`.
-- Only transient errors are retried, at most twice, and every attempt is logged.
+- Every attempt is logged.
 - A missing C is re-sent in the logged A conversation, and only under the same model.
 - An incomplete last line is moved to a `.partial` file; a bad line anywhere else stops the run.
 - A missing API key stops the run before anything is written.
@@ -144,5 +177,5 @@ routes or contractor costs, so they should not be adjusted for automatically.
 | `parse.py` | Task10 reply parsing |
 | `providers.py` | OpenRouter client, direct Gemini client, offline mock |
 | `run.py` | Runs a plan and logs every attempt |
-| `check_materials.py` | Offline checks: prompts, plan sizes, parser, distances, Gemini request format, mock runs, retries, ceilings, manifest, recovery |
+| `check_materials.py` | Offline checks: prompts, plan sizes, parser and its regressions, distances, Gemini request format, mock runs, retries, ceilings, manifest, recovery, quota pause and resume, identity stops, code fingerprint |
 | `config.json` | Models, routes, token cap, retries, ceilings, pilot settings |
