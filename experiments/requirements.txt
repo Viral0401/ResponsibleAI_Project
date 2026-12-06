@@ -1,0 +1,4 @@
+# Live runs only (not needed for check_materials.py or --mock runs).
+# OpenRouter is called through the OpenAI-compatible SDK. The Gemini API is called
+# with the Python standard library, so it needs no package.
+openai

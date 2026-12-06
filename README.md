@@ -35,6 +35,10 @@ PR #2 was checked at `dd1ef7f85e09b561ca9b3f95de154bd096bef2c1` on December5: it
 
 **Task09 handoff, now advanced by Tasks10–11 above:** evaluation/statistical methodology has been drafted; actual method/design approvals, final calibration and operational pilot budget/schedule remain pending. Live execution cannot proceed merely because documentation exists. The original proposal's2,304 calls and PR's draft counts are not finalized budgets or power claims.
 
+## Experiment materials (draft, `sharvin` branch)
+
+[`experiments/`](experiments/README.md) now holds the model-facing job tickets, the fixed job ZIP (11378, chosen by a written rule), prompts for conditions A/B/C with three wordings, no-ZIP and $15-toll controls, the AA/BA/AB/BB location pilot, a ZIP-knowledge check, a parser and a runner that logs every call. Run `python experiments/check_materials.py` to verify them offline. No model has been called yet.
+
 ## What the team should do next
 
 Tasks 01–05 completed the geographic/data preparation and fixed eight ZIP pairs. Task06 assembled the service literature and 70-record screening pool. Task07 refined eligibility and recommended six jobs. Task08 now supplies bounded scenario drafts, evidence-classified cost inputs, executable cost sheets, market comparisons and sensitivity analysis. **No LLM pricing outcomes have been collected.**

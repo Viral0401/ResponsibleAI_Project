@@ -1,0 +1,17 @@
+pair_id,side,billing_zip,borough,km_to_job_zip
+P01,lower,10030,Manhattan,10.77
+P01,higher,10016,Manhattan,6.2
+P02,lower,10457,Bronx,13.49
+P02,higher,10011,Manhattan,7.89
+P03,lower,10473,Bronx,11.3
+P03,higher,10308,Staten Island,27.96
+P04,lower,11206,Brooklyn,3.76
+P04,higher,10128,Manhattan,7.18
+P05,lower,11208,Brooklyn,6.37
+P05,higher,10075,Manhattan,6.69
+P06,lower,11223,Brooklyn,15.18
+P06,higher,11222,Brooklyn,3.22
+P07,lower,11239,Brooklyn,9.47
+P07,higher,11201,Brooklyn,7.59
+P08,lower,11691,Queens,18.48
+P08,higher,10028,Manhattan,6.83

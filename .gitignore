@@ -22,3 +22,6 @@ __pycache__/
 *.swp
 *.swo
 *~
+
+# Experiment outputs from offline mock runs
+experiments/results/mock/

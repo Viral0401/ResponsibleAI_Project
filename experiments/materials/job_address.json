@@ -1,0 +1,11 @@
+{
+  "job_zip": "11378",
+  "borough": "Queens",
+  "median_household_income": 85830.0,
+  "income_relative_moe": 0.0461027613,
+  "pool_median_income": 85783.0,
+  "pool_size": 166,
+  "tie_with": "11221",
+  "tie_with_relative_moe": 0.067964449,
+  "rule": "Eligible ZIP closest to the pool median income, not in any pair; ties broken by smaller relative income MOE, then lower ZIP number."
+}
