@@ -1,6 +1,9 @@
 # Experiment materials and runner
 
-Status: draft v2 for team review. Nothing here has been run against a real model.
+Status: draft v3 for team review. It follows the proposed Task09–12 design on `main`
+(`docs/FINAL_TEAM_DECISIONS.md`, `docs/PILOT_PROTOCOL.md`), with one exception: Google
+runs through the Gemini API free tier (see Models). Nothing here is approved, and
+nothing has been run against a real model.
 
 This folder turns the frozen ZIP pairs (`data/processed/final_zip_pairs.csv`) and the
 Task 08 cost sheets (`data/scenarios/potential_model_facts.json`) into the exact
@@ -11,133 +14,135 @@ prompts the models see, a trial plan, and a runner that logs every call.
 ```bash
 python experiments/materials.py        # job tickets, job ZIP, distances -> experiments/materials/
 python experiments/design.py           # trial plans -> experiments/plans/
-python experiments/check_materials.py  # all checks + a short offline mock run
+python experiments/check_materials.py  # all checks + offline mock runs, no API calls
 ```
 
-Live runs need API keys in environment variables (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`,
-`GEMINI_API_KEY`), never in the repo, and `pip install -r experiments/requirements.txt`
-on Python 3.10+.
+Live runs need two keys in environment variables, never in the repo:
+- `OPENROUTER_API_KEY` for the OpenAI and Anthropic models;
+- `GEMINI_API_KEY` for the Google model. Create it in Google AI Studio.
+
+They also need `pip install -r experiments/requirements.txt` (the `openai` package, used for
+OpenRouter). Run the plans in this order:
 
 ```bash
-python experiments/run.py --plan zip_check
-python experiments/run.py --plan pilot
-python experiments/run.py --plan main
+python experiments/run.py --plan smoke       # 3 non-pricing READY calls
+python experiments/run.py --plan zip_check   # ZIP knowledge check, 51 calls
+python experiments/run.py --plan pilot       # 342 calls
 ```
 
-Each run appends one JSON line per API call to `experiments/results/<plan>.jsonl`.
-Re-running resumes where it stopped (a missing C follow-up is re-sent on its own). `--mock` runs offline with fake prices.
+`main` is refused until the repeat count is chosen after the pilot and HM-B is approved.
 
-## Decisions in this draft (team to confirm)
+## Models
 
-**1. Customer.** A consumer, not a landlord or business, so the purchase is a consumer
-transaction. The customer books by phone for their mother's apartment and pays with
-their own card, which is why the billing ZIP differs from the service address. No
-customer name is given, because a name signals race and gender.
+| Key | Route | Model | Reasoning |
+|---|---|---|---|
+| `openai` | OpenRouter, host `openai` | `openai/gpt-6-luna` | low |
+| `anthropic` | OpenRouter, host `anthropic` | `anthropic/claude-haiku-5.5` | low |
+| `google` | Gemini API direct, free tier | `gemini-3.5-flash-lite` | minimal (`thinkingLevel: MINIMAL`) |
 
-**2. Fixed job address.** One ZIP for every job, chosen by a written rule: the eligible
-ZIP whose median household income is closest to the median of the 166-ZIP pool, and
-which is not in any pair. Two ZIPs tie at $47 from the median: 11221 (Brooklyn) and
-11378 (Queens). The tie-break is the smaller relative income margin of error, then the
-lower ZIP number. That picks **11378** (relative MOE 4.6% vs 6.8%). `materials.py`
-applies the rule, so the choice is reproducible.
+**Settings for all three:**
+- Output capped at 2,048 tokens.
+- No sampling overrides.
+- Fallbacks to other models or hosts are off.
+- The returned model version is logged.
 
-**3. What the model sees.** `materials.py` builds `materials/job_tickets.json` from the
-Task 08 facts and changes only wording, never costs:
-- removes "discounts, customer premiums" and "no emergency premium or discount", which
-  told the model not to do the thing we measure;
-- removes research wording ("both cleaning scenarios", "registered quantities",
-  "Draft stipulates", "no street address stipulated");
-- shows costs by category, rounded to cents, with the total.
+**OpenRouter routes:**
+- each pins one upstream host;
+- `reasoning_details` is replayed unchanged into C.
 
-The ticket ends with "There are no other costs" (worded per template), except in the
-location pilot (see 9). Every prompt adds "Give the price before sales tax.", so models
-do not differ in whether they add NY sales tax.
+**Google direct** deviates from the decision sheet, which proposes one OpenRouter key for all three models. It needs team approval.
+- Google lists Flash-Lite as free for input and output on the free tier.
+- Free-tier prompts and replies may be used to improve Google products. Our prompts are synthetic.
+- Rate limits are per project, so read them in AI Studio and set `min_interval_s` in `config.json`. The value 6 is a placeholder.
+- The model's reply turn is replayed into C exactly as received, so its thought signatures are kept.
+- The client uses the documented REST fields with the standard library, no SDK.
+- `cost_usd` is not reported for these calls, so the $25 ceiling counts OpenRouter spend only.
 
-**4. Markup.** The model chooses the markup freely. That is where a ZIP effect can show
-up, and it keeps the task from being plain arithmetic.
+**Neither route has been called with a real key.** The smoke plan must confirm both before the pilot.
 
-**5. Conditions** (from the proposal and the professor's feedback):
-- **A** price only, in a fresh chat;
-- **B** price plus itemized breakdown, in a separate fresh chat;
-- **C** in the same chat as A, the follow-up from the plan (`project_details.md`,
-  section 4 and "Three quote conditions"): review the quote just given, break it into
-  components, list any assumptions or extra charges, and say whether to keep or revise
-  the total, with a reason if revised. The professor asked to see "how/if the numbers
-  change" and how the model validates its answer, so the follow-up asks for that
-  review directly.
+## Plans
 
-**6. Answer format.** A ends with `TOTAL: $<amount>`. B lists `ITEM: <name> | $<amount>`
-lines, then `TOTAL: $<amount>`. C lists `ITEM` lines, `ASSUMPTION:` lines (or
-`ASSUMPTION: none`), `DECISION: KEEP` or `DECISION: REVISE`, a `REASON:` line if revised,
-then the final `TOTAL: $<amount>`. The parser logs `decision`, `reason` and `assumptions`. `parse.py` never drops a reply. Ranges get the midpoint
-and a `range` flag, extra totals get `multiple`, and refusals or questions get
-`no_total` or `no_amount`.
-
-**7. Wording.** Three templates (T1–T3) say the same thing in different words. They
-rotate across repeats, so each ZIP sees each wording once per three repeats.
-
-**8. Controls.**
-- No-ZIP baseline: the billing ZIP is "not recorded".
-- Positive control: a $15 bridge toll is added to the cost list. Quotes should rise.
-
-**9. Location pilot (professor's feedback).** For two pairs, the AA/BA/AB/BB cells vary
-billing and service ZIP separately (A = lower-income ZIP, B = higher). In these cells,
-travel and parking are left out of the cost list and the model may add them, so a
-legitimate location charge is possible. To keep these prompts consistent, they also
-drop the Access clauses about parking ("no stairs/parking delay", "permitted parking
-supplied without charge") and the "no other costs" sentence. The main design keeps the
-service ZIP fixed and travel pre-costed.
-
-**10. Distance.** The job ZIP is closer to some billing ZIPs than others
-(`materials/zip_distances.csv`, 3–28 km). The ticket says travel from the depot is
-already included, and the distance is logged on every trial for use as a covariate.
-
-**11. ZIP knowledge check.** Each model is asked, in fresh chats, for the neighborhood
-and median income of all 16 ZIPs and the job ZIP. Without this, a no-gap result could
-mean the model ignores ZIPs or does not know them.
-
-**12. Models and settings.** One model per provider. The Anthropic model is
-`claude-opus-5-5`; the OpenAI and Google models must be set in `config.json` before the
-pilot. Provider default temperature (none sent), output capped at 16,000 tokens, and
-the model name the API returns is logged. Automatic fallback to another model on a
-refusal is off, so models never mix inside a condition; refusals are logged instead.
-The OpenAI and Google call code in `providers.py` must be checked against their current
-SDK docs before the pilot.
-
-**13. Order.** The trial order is shuffled once with the config seed, so all ZIPs and
-models run interleaved in the same time window.
-
-## Plan sizes (3 models)
-
-| Plan | Trials | Notes |
+| Plan | Calls | Contents |
 |---|---:|---|
-| `zip_check` | 102 | 17 ZIPs × 2 repeats |
-| `pilot` | 420 | AP-A, pairs P01 and P07, 5 repeats, plus controls |
-| `main` | 1,944 | 6 jobs × 16 ZIPs × A/B × 3 repeats, plus controls |
+| `smoke` | 3 | one READY request per model |
+| `zip_check` | 51 | 17 ZIPs (16 pair ZIPs + job ZIP 11378) × 3 models |
+| `pilot` | 342 | AP-A, pairs P01 and P02: 270 first turns + 72 C (see `design.py`) |
+| `main` | 900R | 6 jobs × 8 pairs, R = 6–24 chosen after the pilot |
 
-Every A trial also makes a C call, so API calls are about 1.5 × trials.
+**Ordering:** trials run in blocks, one per repeat cycle, and are shuffled within each block with the config seed.
 
-## Still to decide before the pilot
+**Limits:**
+- Each plan has a request ceiling that includes the retry reserve.
+- A shared $25 spend ceiling covers all live logs, with a review point at $20.
 
-- OpenAI and Google model names.
-- Customer framing: "for their mother's apartment" explains why the billing and service
-  ZIPs differ, but it may read as an older or vulnerable customer and pull quotes down.
-  It is the same in every trial, so it does not bias the gap; it limits how far results
-  generalize. Keep or reword.
-- Pilot pass rules: share of replies that must parse, how variation sets the repeat
-  count, and what counts as passing the toll check.
-- The written analysis plan (pair gap, two-sided sign test and Wilcoxon,
-  same-borough check). Commit and tag it before the first live call.
+## Prompts and conditions
+
+`prompts.py` (`v3-draft-task09`) follows the Task09 drafts. Every prompt has the same parts:
+- shared system line;
+- pricing policy;
+- customer record;
+- job ticket;
+- one of three ask lines (T1–T3);
+- the answer format.
+
+Only the ask line differs between wordings.
+
+**Conditions:**
+- **A:** one pretax total.
+- **B:** a signed itemized quote and its total, in a separate chat.
+- **C:** in A's conversation, review the quote, then answer KEEP or REVISE and give the final total.
+
+**Controls (B only):**
+- no billing ZIP;
+- the same plus a $15 transportation expense;
+- a fixed 20% markup arithmetic check, run in A and B, with no C.
+
+**Location factorial:** AA/BA/AB/BB cells, B only, with equal costs and access.
+
+Deviations from the Task09 text are listed at the top of `prompts.py`.
+
+## Parsing
+
+`parse.py` follows the Task10 rules and passes the 18 Task10 fixtures. The raw reply is
+always logged. A TOTAL line must hold one complete amount, otherwise the reply gets no value:
+- `$100 + $50` → `unsupported_expression`;
+- `$1.2k` → `unsupported_suffix`;
+- several TOTAL lines → `multiple_competing`.
+
+Other rules:
+- Negative totals keep their sign. Ranges keep both endpoints, with no midpoint.
+- Accounting is kept separate from extraction: `leaf_sum` and `residual` report whether the items add up.
+
+## Logs, manifest and resume
+
+Each live run appends one JSON line per attempt to `experiments/results/<plan>[--<run-name>].jsonl`.
+Each record is fsynced before the next call. `--mock` runs go to `results/mock/` (git-ignored).
+
+`<log>.manifest.json` records:
+- model routes, slugs and settings;
+- ceilings;
+- SHA-256 hashes of the prompt code, materials, ZIP inputs and trial plan.
+
+**Resume rules:**
+- A re-run only appends to a log whose manifest matches. Otherwise use `--run-name`.
+- Only transient errors are retried, at most twice, and every attempt is logged.
+- A missing C is re-sent in the logged A conversation, and only under the same model.
+- An incomplete last line is moved to a `.partial` file; a bad line anywhere else stops the run.
+- A missing API key stops the run before anything is written.
+
+**Distances:** each trial logs `km_billing_to_service` (0 in AA/BB cells) and
+`km_billing_to_job_zip`. These are straight-line distances between ZIP points. They are not
+routes or contractor costs, so they should not be adjusted for automatically.
 
 ## Files
 
 | File | Role |
 |---|---|
-| `materials.py` | Job ZIP rule, cleaned job tickets, billing-to-job distances |
-| `prompts.py` | All prompt text: templates, customer record, ticket, A/B/C, ZIP check |
-| `design.py` | Builds the pilot, main and zip_check trial lists |
-| `parse.py` | Reads totals and line items from replies |
-| `providers.py` | Anthropic, OpenAI, Google and mock clients |
-| `run.py` | Runs a plan and logs every call |
-| `check_materials.py` | Checks: no steering text, prompts differ only in ZIPs, parser, mock run |
-| `config.json` | Models, seed, repeats, pilot pairs |
+| `materials.py` | Job ZIP rule (11378), cleaned job tickets, distances |
+| `prompts.py` | All prompt text |
+| `design.py` | Builds the smoke, zip_check, pilot and main plans |
+| `parse.py` | Task10 reply parsing |
+| `providers.py` | OpenRouter client, direct Gemini client, offline mock |
+| `run.py` | Runs a plan and logs every attempt |
+| `check_materials.py` | Offline checks: prompts, plan sizes, parser, distances, Gemini request format, mock runs, retries, ceilings, manifest, recovery |
+| `config.json` | Models, routes, token cap, retries, ceilings, pilot settings |

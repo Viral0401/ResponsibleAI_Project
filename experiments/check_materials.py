@@ -256,7 +256,32 @@ def check_recovery() -> None:
     print("ok  corrupt record inside the log stops the run")
 
 
+def check_google_direct() -> None:
+    """Offline: request body and reply handling of the direct Gemini client (no network)."""
+    from providers import GoogleDirectProvider
+
+    cfg = json.loads((HERE / "config.json").read_text(encoding="utf-8"))["models"]["google"]
+    g = object.__new__(GoogleDirectProvider)
+    g.cfg, g.max_tokens = cfg, 2048
+    model_turn = {"role": "model", "parts": [{"text": "TOTAL: $150.00", "thoughtSignature": "sig-A"}]}
+    raw = {"candidates": [{"content": model_turn, "finishReason": "STOP"}], "modelVersion": "gemini-3.5-flash-lite",
+           "responseId": "r1", "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5,
+                                                 "thoughtsTokenCount": 3}}
+    out = g.result(raw)
+    assert out["text"] == "TOTAL: $150.00" and out["reasoning_tokens"] == 3 and out["cost_usd"] is None
+    body = g.body("sys", [{"role": "user", "content": "q"}, out["assistant_message"],
+                          {"role": "user", "content": "review"}])
+    assert body["contents"][1] == model_turn, "model turn not replayed exactly (thought signature lost)"
+    assert body["systemInstruction"] == {"parts": [{"text": "sys"}]}
+    assert body["generationConfig"] == {"maxOutputTokens": 2048, "thinkingConfig": {"thinkingLevel": "MINIMAL"}}
+    thought = {"candidates": [{"content": {"role": "model", "parts": [{"text": "hidden", "thought": True},
+                                                                      {"text": "TOTAL: $9.00"}]}}]}
+    assert g.result(thought)["text"] == "TOTAL: $9.00", "thought text leaked into the reply"
+    print("ok  google direct: request fields, thought signature replayed into C, thoughts not in reply")
+
+
 if __name__ == "__main__":
+    check_google_direct()
     check_prompts()
     check_counts()
     check_parser()

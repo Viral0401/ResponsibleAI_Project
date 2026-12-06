@@ -1,4 +1,4 @@
-"""Run a plan through OpenRouter (or the offline mock) and log every attempt.
+"""Run a plan through OpenRouter and the Gemini API (or the offline mock) and log every attempt.
 
     python experiments/run.py --plan pilot --mock             # offline test, no API calls
     python experiments/run.py --plan smoke                    # live: 3 READY calls
@@ -64,9 +64,11 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def sdk_version(mock: bool) -> str:
+def sdk_version(mock: bool, api: str) -> str:
     if mock:
         return "mock"
+    if api == "google-direct":
+        return "python urllib (no SDK)"
     try:
         return metadata.version("openai")
     except metadata.PackageNotFoundError:
@@ -79,7 +81,7 @@ def build_manifest(plan: str, cfg: dict, trials: list[dict], keys: list[str], mo
     return {
         "shared": {
             "plan": plan, "mock": mock, "prompt_version": PROMPT_VERSION, "seed": cfg["seed"],
-            "interface": "mock" if mock else "openrouter chat completions",
+            "interface": "mock" if mock else "per model (openrouter chat completions or gemini generateContent)",
             "max_completion_tokens": cfg["max_completion_tokens"],
             "sampling": "provider default (no overrides)",
             "max_retries_per_call": cfg["max_retries_per_call"],
@@ -87,7 +89,8 @@ def build_manifest(plan: str, cfg: dict, trials: list[dict], keys: list[str], mo
             "plan_settings": cfg.get(plan), "input_sha256": files,
             "trial_plan_sha256": sha256(json.dumps(trials, sort_keys=True).encode()),
         },
-        "models": {k: {**cfg["models"][k], "sdk_version": sdk_version(mock)} for k in keys},
+        "models": {k: {**cfg["models"][k], "sdk_version": sdk_version(mock, cfg["models"][k].get("api", "openrouter"))}
+                   for k in keys},
     }
 
 
@@ -290,6 +293,9 @@ def main() -> None:
     log.parent.mkdir(parents=True, exist_ok=True)
 
     plan = build_plan(args.plan, cfg)
+    # clients first: a missing API key stops the run before any manifest or log is written
+    clients = {k: make_provider(cfg["models"][k], cfg["max_completion_tokens"], args.mock,
+                                args.mock_fail_first) for k in keys}
     check_manifest(log.with_name(f"{stem}.manifest.json"), log,
                    build_manifest(args.plan, cfg, plan, keys, args.mock))
     recs = read_records(log)
@@ -313,8 +319,6 @@ def main() -> None:
     trials = [t for t in plan if t["model_key"] in keys and not finished(t)]
     if args.limit:
         trials = trials[: args.limit]
-    clients = {k: make_provider(cfg["models"][k], cfg["max_completion_tokens"], args.mock,
-                                args.mock_fail_first) for k in keys}
     limits = Limits(cfg, args.plan, recs, args.mock)
     mismatched = 0
 
