@@ -3,7 +3,7 @@
 Status: draft v3 for team review. It follows the proposed Task09–12 design on `main`
 (`docs/FINAL_TEAM_DECISIONS.md`, `docs/PILOT_PROTOCOL.md`), with one exception: Google
 runs through the Gemini API free tier (see Models). Gemini has been run live: smoke,
-ZIP check, pilot and main (1,799 of 1,800 calls on 2026-12-06; see
+ZIP check, pilot and main (1,800 of 1,800 calls on 2026-12-06; see
 `results/main_run/GEMINI_MAIN_SUMMARY.md`). OpenAI and Claude through OpenRouter have not
 been run yet.
 

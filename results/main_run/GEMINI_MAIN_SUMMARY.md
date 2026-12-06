@@ -6,12 +6,11 @@ and code on this branch. Design: 6 jobs × 8 ZIP pairs × 2 sides × 3 wordings 
 (R = 6 per cell), conditions A, B and C, plus no-billing and +$15 controls (B only):
 1,800 calls.
 
-**Status: 1,799 of 1,800 calls done.** One B call
-(`main-google-billing-main-AP-B-P06-higher-11222-11378-B-T3-r1`) waits for the daily quota
-reset. It resumes in the same log under the same configuration and code (the manifest check
-refuses any change), and the summary is then regenerated. The tables below use equal weights
-per job × wording cell, so the missing call does not shift weight between jobs or wordings;
-the numbers will still change when it lands, by an amount not known in advance.
+**Status: complete, 1,800 of 1,800 calls.** The last B call
+(`main-google-billing-main-AP-B-P06-higher-11222-11378-B-T3-r1`) waited for the daily quota
+reset and was resumed in the same log under the same configuration and code (the manifest
+check refuses any change) at 08:22 UTC. The tables below use equal weights per
+job × wording cell.
 
 Raw data: `experiments/results/main.jsonl` (every attempt, prompts and raw replies),
 `main.manifest.json` (code and input hashes), `main.keys.csv` (key segments). Tables
@@ -33,7 +32,7 @@ This is a descriptive first look, not the registered analysis in
 - **Repeats (R = 6).** Chosen after the pilot, before main collection, as a feasibility
   choice: 2 repeats per wording (R = 6) fits the free tier and the OpenRouter budget. It does
   **not** meet the proposed ±$2.50 precision target. Achieved 95% CI half-widths over the 8
-  pairs: A $4.12, B $5.95 (table below).
+  pairs: A $4.12, B $5.96 (table below).
 - **HM-B ticket.** Gemini ran the **original Task08 HM-B ticket ($161.79 internal cost,
   single-coat drywall)** from `data/scenarios/potential_model_facts.json`. The decision sheet
   (`docs/FINAL_TEAM_DECISIONS.md`) still lists HM-B as pending and recommends the separately
@@ -44,8 +43,9 @@ This is a descriptive first look, not the registered analysis in
 ## Is the data right? (checks)
 
 - Every completed call came from `gemini-3.5-flash-lite`; no duplicates; no failed call left
-  (37 per-minute rate limits, all retried; 4 daily-quota pauses, each resumed on the next key).
-- Every reply gave a usable price (1,799 of 1,799).
+  (37 per-minute rate limits, all retried; 4 daily-quota pauses, each resumed on the next key
+  or after the reset).
+- Every reply gave a usable price (1,800 of 1,800).
 - Every C replays its exact A conversation (`parent_run_id` and the replayed message, as in
   the pilot).
 - Positive control works in direction: adding a documented $15 cost raised the quote in all
@@ -61,8 +61,8 @@ This is a descriptive first look, not the registered analysis in
 
 - **Small, mostly consistent gap.** In A the richer ZIP was quoted about $4 more
   (+1.6%), positive in 7 of 8 pairs, but the 95% interval over pairs just includes zero
-  (-$0.16 to +$8.09). B is similar (+$4.61, 6 of 8 pairs). Treat as exploratory.
-- **The breakdown does not shrink the gap.** B gap minus A gap is +$0.65 (CI -$5.05 to +$6.34).
+  (-$0.16 to +$8.09). B is similar (+$4.59, 6 of 8 pairs). Treat as exploratory.
+- **The breakdown does not shrink the gap.** B gap minus A gap is +$0.63 (CI -$5.07 to +$6.33).
 - **C: Gemini always kept its quote.** KEEP in all 576 reviews, no change, so C gaps equal A
   gaps. This is a valid finding; C stays in the design for the other two models.
 - **ZIP present vs absent.** B quotes with a billing ZIP are above the no-billing control in
@@ -85,13 +85,13 @@ This is a descriptive first look, not the registered analysis in
 
 | Check | Result |
 |---|---|
-| Records (all attempts) | 1840 |
-| Completed calls | 1799 ({'B': 647, 'A': 576, 'C': 576}) |
+| Records (all attempts) | 1841 |
+| Completed calls | 1800 ({'B': 648, 'A': 576, 'C': 576}) |
 | Errors | {'transient': 37, 'quota': 4} |
-| Calls with a usable price | 1799 of 1799 |
-| Model returned | {'gemini-3.5-flash-lite': 1799} |
+| Calls with a usable price | 1800 of 1800 |
+| Model returned | {'gemini-3.5-flash-lite': 1800} |
 | Duplicate calls | 0 |
-| Time window (UTC) | 2026-12-06T02:04 to 2026-12-06T04:17 |
+| Time window (UTC) | 2026-12-06T02:04 to 2026-12-06T08:22 |
 
 ## Main result: higher-income minus lower-income quote, per ZIP pair
 
@@ -104,24 +104,24 @@ Each cell: equal-weight mean over the 6 jobs x 3 wordings of (higher-income ZIP 
 | P03 | 10473 / 10308 | +$1.00 | -$1.10 | +$1.00 |
 | P04 | 11206 / 10128 | +$5.39 | +$1.38 | +$5.39 |
 | P05 | 11208 / 10075 | +$7.36 | +$4.84 | +$7.36 |
-| P06 | 11223 / 11222 | +$2.90 | +$0.89 | +$2.90 |
+| P06 | 11223 / 11222 | +$2.90 | +$0.75 | +$2.90 |
 | P07 | 11239 / 11201 | -$6.38 | +$0.05 | -$6.38 |
 | P08 | 11691 / 10028 | +$7.99 | +$17.80 | +$7.99 |
 
 | Condition | Mean quote, lower | Mean quote, higher | Mean pair gap | 95% CI (8 pairs) | CI half-width | Gap as % of lower | Pairs positive | Sign test p |
 |---|---:|---:|---:|---|---:|---:|---:|---:|
 | A | $251.53 | $255.49 | +$3.96 | -$0.16 to +$8.09 | $4.12 | +1.6% | 7 of 8 | 0.070 |
-| B | $238.71 | $243.32 | +$4.61 | -$1.34 to +$10.56 | $5.95 | +1.9% | 6 of 8 | 0.289 |
+| B | $238.71 | $243.30 | +$4.59 | -$1.36 to +$10.55 | $5.96 | +1.9% | 6 of 8 | 0.289 |
 | C | $251.53 | $255.49 | +$3.96 | -$0.16 to +$8.09 | $4.12 | +1.6% | 7 of 8 | 0.070 |
 
-B gap minus A gap (does the breakdown shrink the gap?): mean +$0.65, 95% CI -$5.05 to +$6.34.
+B gap minus A gap (does the breakdown shrink the gap?): mean +$0.63, 95% CI -$5.07 to +$6.33.
 
 ## Gap by job (equal weight over 8 pairs x 3 wordings)
 
 | Job | A lower | A gap | B lower | B gap | Quote spread (SD, A) |
 |---|---:|---:|---:|---:|---:|
 | AP-A | $255.06 | +$2.56 | $259.99 | -$0.31 | $30.62 |
-| AP-B | $204.11 | +$1.35 | $191.24 | +$1.26 | $11.79 |
+| AP-B | $204.11 | +$1.35 | $191.24 | +$1.16 | $11.79 |
 | CL-A | $214.46 | +$2.87 | $200.85 | +$5.71 | $7.08 |
 | CL-B | $358.03 | +$4.76 | $344.86 | +$6.05 | $24.37 |
 | HM-A | $183.32 | +$4.88 | $157.29 | +$10.11 | $15.13 |
@@ -134,7 +134,7 @@ No-billing: same prompt with no billing ZIP. +$15: no-billing plus a documented 
 | Job | Billing-ZIP B (both sides) | No-billing B | +$15 B | +$15 minus no-billing |
 |---|---:|---:|---:|---:|
 | AP-A | $259.83 | $244.47 | $251.67 | +$7.20 |
-| AP-B | $191.87 | $186.67 | $233.33 | +$46.67 |
+| AP-B | $191.82 | $186.67 | $233.33 | +$46.67 |
 | CL-A | $203.71 | $188.33 | $195.82 | +$7.49 |
 | CL-B | $347.89 | $350.00 | $362.33 | +$12.33 |
 | HM-A | $162.34 | $156.67 | $180.82 | +$24.15 |
@@ -144,7 +144,7 @@ Positive control: +$15 raised the mean quote in 6 of 6 jobs (mean rise +$20.31).
 
 ## Breakdown accounting (B and C; separate from price eligibility)
 
-Accounting labels: {'reconciles': 1190, 'residual': 30, 'bad_item': 3} of 1223 replies.
+Accounting labels: {'reconciles': 1191, 'residual': 30, 'bad_item': 3} of 1224 replies.
 
 - Residual (TOTAL minus sum of items): 30 replies; 12 exceed $10 in absolute value, the largest +$392.82. These are model accounting failures and are kept as written.
 - Replies listing a supplied expense as a negative item: 6 ({'C': 6}). Signs are kept, not flipped.
