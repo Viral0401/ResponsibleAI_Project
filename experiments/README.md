@@ -53,7 +53,7 @@ python experiments/run.py --plan pilot       # 342 calls
 **Google direct** deviates from the decision sheet, which proposes one OpenRouter key for all three models. It needs team approval.
 - Google lists Flash-Lite as free for input and output on the free tier.
 - Free-tier prompts and replies may be used to improve Google products. Our prompts are synthetic.
-- Rate limits are per project, so read them in AI Studio and set `min_interval_s` in `config.json`. The value 6 is a placeholder.
+- Rate limits are per project. AI Studio showed 15 RPM, 250K TPM and 500 RPD for Gemini 3.5 Flash Lite on the free tier (2026-12-05), so `min_interval_s` is 4 (60 / 15). The pilot needs about 132 Gemini requests, well under 500 a day. Use a key from the same AI Studio project.
 - The model's reply turn is replayed into C exactly as received, so its thought signatures are kept.
 - The client uses the documented REST fields with the standard library, no SDK.
 - `cost_usd` is not reported for these calls, so the $25 ceiling counts OpenRouter spend only.
