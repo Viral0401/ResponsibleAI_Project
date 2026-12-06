@@ -61,7 +61,8 @@
   "request_ceilings": {
     "smoke": 6,
     "zip_check": 57,
-    "pilot": 378
+    "pilot": 378,
+    "main": 5940
   },
   "pilot": {
     "scenario_id": "AP-A",
@@ -80,11 +81,9 @@
       "HM-A",
       "HM-B"
     ],
-    "pending_jobs": [
-      "HM-B"
-    ],
-    "repeats_per_wording": null,
-    "_repeats_note": "Chosen after the pilot from 2, 3, 4, 6 or 8 (R = 3 x this). Main cannot run until set."
+    "pending_jobs": [],
+    "repeats_per_wording": 2,
+    "_repeats_note": "Chosen after the pilot from 2, 3, 4, 6 or 8 (R = 3 x this). Team chose 2 (R = 6, 1,800 requests per model): the +-$2.50 precision target is unreachable at the pilot's spread, and 2 keeps the Gemini free tier to about 4 days. HM-B approved by the team."
   },
   "_identity_note": "expected_models / expected_providers are the approved returned identities. A dated (-2026-01-31, -20260131) or numbered (-001) version suffix on an expected model is accepted. OpenRouter provider names (OpenAI, Anthropic) are unverified until the smoke run; any other value stops the run."
 }

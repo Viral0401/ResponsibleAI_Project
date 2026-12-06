@@ -186,10 +186,11 @@ def check_mock_runs() -> None:
     print("ok  mock runs: smoke 3, knowledge 51, pilot 342 calls; C replays the exact A message "
           "with reasoning_details; arithmetic and accounting checks pass")
 
-    res = subprocess.run([sys.executable, str(HERE / "run.py"), "--plan", "main"], capture_output=True,
-                         text=True, cwd=HERE)
+    gated = alt_config("main_gate", lambda c: c["main"].update(pending_jobs=["HM-B"]))
+    res = subprocess.run([sys.executable, str(HERE / "run.py"), "--plan", "main", "--config", str(gated)],
+                         capture_output=True, text=True, cwd=HERE)
     assert res.returncode != 0 and "unapproved jobs" in res.stderr, res
-    print("ok  live main refused while HM-B is unapproved")
+    print("ok  live main refused while a job is unapproved")
 
 
 def check_recovery() -> None:
