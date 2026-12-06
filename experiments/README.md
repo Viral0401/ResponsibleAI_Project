@@ -2,8 +2,10 @@
 
 Status: draft v3 for team review. It follows the proposed Task09–12 design on `main`
 (`docs/FINAL_TEAM_DECISIONS.md`, `docs/PILOT_PROTOCOL.md`), with one exception: Google
-runs through the Gemini API free tier (see Models). Nothing here is approved, and
-nothing has been run against a real model.
+runs through the Gemini API free tier (see Models). Gemini has been run live: smoke,
+ZIP check, pilot and main (1,799 of 1,800 calls on 2026-12-06; see
+`results/main_run/GEMINI_MAIN_SUMMARY.md`). OpenAI and Claude through OpenRouter have not
+been run yet.
 
 This folder turns the frozen ZIP pairs (`data/processed/final_zip_pairs.csv`) and the
 Task 08 cost sheets (`data/scenarios/potential_model_facts.json`) into the exact
@@ -77,7 +79,14 @@ Haiku 5.5 uses adaptive thinking by default).
 - The client uses the documented REST fields with the standard library, no SDK.
 - `cost_usd` is not reported for these calls, so the $25 ceiling counts OpenRouter spend only.
 
-**Neither route has been called with a real key.** The smoke plan must confirm both before the pilot.
+**Status.** The Gemini route was confirmed live by its smoke run (2026-12-06). The OpenRouter
+route has not been called with a real key; its smoke run must confirm the returned model and
+provider names before its pilot.
+
+**Gemini main collection across 4 projects.** The main run used 4 AI Studio free-tier projects
+(one per teammate), one after another, through `run_keys.py`: same model, settings and code,
+one process at a time, a switch only at a daily-quota pause. `experiments/results/main.keys.csv`
+records which key number ran when.
 
 ## Plans
 
