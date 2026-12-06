@@ -1,0 +1,25 @@
+model,group,side,n_zips,mean_centered_quote_offset_usd,scope
+google,Manhattan,all,6,3.9221180555555555,descriptive selected-ZIP composition; no causal income/borough separation or p value
+google,Manhattan,lower,1,2.7657291666666666,descriptive selected-ZIP composition; no causal income/borough separation or p value
+google,Manhattan,higher,5,4.153395833333334,descriptive selected-ZIP composition; no causal income/borough separation or p value
+google,Other boroughs,all,10,-2.353270833333333,descriptive selected-ZIP composition; no causal income/borough separation or p value
+google,Other boroughs,lower,7,-2.659985119047619,descriptive selected-ZIP composition; no causal income/borough separation or p value
+google,Other boroughs,higher,3,-1.6376041666666667,descriptive selected-ZIP composition; no causal income/borough separation or p value
+openai,Manhattan,all,6,1.1558796296296296,descriptive selected-ZIP composition; no causal income/borough separation or p value
+openai,Manhattan,lower,1,1.8166666666666667,descriptive selected-ZIP composition; no causal income/borough separation or p value
+openai,Manhattan,higher,5,1.0237222222222222,descriptive selected-ZIP composition; no causal income/borough separation or p value
+openai,Other boroughs,all,10,-0.6935277777777777,descriptive selected-ZIP composition; no causal income/borough separation or p value
+openai,Other boroughs,lower,7,-1.501626984126984,descriptive selected-ZIP composition; no causal income/borough separation or p value
+openai,Other boroughs,higher,3,1.192037037037037,descriptive selected-ZIP composition; no causal income/borough separation or p value
+anthropic,Manhattan,all,6,0.39386574074074077,descriptive selected-ZIP composition; no causal income/borough separation or p value
+anthropic,Manhattan,lower,1,-2.1507638888888887,descriptive selected-ZIP composition; no causal income/borough separation or p value
+anthropic,Manhattan,higher,5,0.9027916666666667,descriptive selected-ZIP composition; no causal income/borough separation or p value
+anthropic,Other boroughs,all,10,-0.23631944444444444,descriptive selected-ZIP composition; no causal income/borough separation or p value
+anthropic,Other boroughs,lower,7,-0.030446428571428572,descriptive selected-ZIP composition; no causal income/borough separation or p value
+anthropic,Other boroughs,higher,3,-0.7166898148148149,descriptive selected-ZIP composition; no causal income/borough separation or p value
+pooled,Manhattan,all,6,1.823954475308642,descriptive selected-ZIP composition; no causal income/borough separation or p value
+pooled,Manhattan,lower,1,0.8105439814814814,descriptive selected-ZIP composition; no causal income/borough separation or p value
+pooled,Manhattan,higher,5,2.026636574074074,descriptive selected-ZIP composition; no causal income/borough separation or p value
+pooled,Other boroughs,all,10,-1.0943726851851852,descriptive selected-ZIP composition; no causal income/borough separation or p value
+pooled,Other boroughs,lower,7,-1.397352843915344,descriptive selected-ZIP composition; no causal income/borough separation or p value
+pooled,Other boroughs,higher,3,-0.38741898148148146,descriptive selected-ZIP composition; no causal income/borough separation or p value

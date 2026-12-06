@@ -153,6 +153,55 @@ class RealDataChecks(unittest.TestCase):
             groups.setdefault(key,[]).append(r.probability_validation)
         self.assertTrue(all(len(v)==2 and v[0]==v[1] for v in groups.values()))
 
+    def test_all_model_exclusions_independently(self):
+        df=self.df.query("call == 'A'")
+        mu=df.groupby(['model_key','pair_id','side']).q.mean().unstack('side')
+        d=mu.higher-mu.lower
+        output=pd.read_csv(a.OUT/'leave_one_model_out.csv')
+        self.assertEqual(set(output.omitted_model),set(a.MODELS))
+        self.assertEqual(len(output),3)
+        for r in output.itertuples():
+            kept=d.loc[[m for m in a.MODELS if m!=r.omitted_model]]
+            v=kept.groupby('pair_id').mean().reindex(a.PAIRS).to_numpy()
+            t=stats.ttest_1samp(v,0)
+            self.assertEqual(r.n,8)
+            self.assertAlmostEqual(r.estimate,v.mean())
+            self.assertAlmostEqual(r.p_raw,t.pvalue)
+            self.assertAlmostEqual(r.ci95_low,t.confidence_interval().low)
+            self.assertAlmostEqual(r.ci95_high,t.confidence_interval().high)
+
+    def test_zip_offsets_center_and_reconstruct_pair_contrasts(self):
+        df=self.df.query("call == 'A'")
+        byzip=df.groupby(['model_key','pair_id','side']).q.mean()
+        centered=byzip-byzip.groupby('model_key').transform('mean')
+        output=pd.read_csv(a.OUT/'individual_zip_offsets.csv',dtype={'zip_code':str})
+        self.assertEqual(len(output),64)
+        effects=pd.read_csv(a.OUT/'pair_effects.csv').query("condition == 'A'")
+        for m in a.MODELS+['pooled']:
+            rs=output[output.model==m]
+            self.assertEqual(len(rs),16)
+            self.assertAlmostEqual(rs.quote_offset_usd.sum(),0)
+            for row in rs.itertuples():
+                expected=centered.loc[m,row.pair_id,row.side] if m!='pooled' else centered.xs((row.pair_id,row.side),level=['pair_id','side']).mean()
+                self.assertAlmostEqual(row.quote_offset_usd,expected)
+            for p in a.PAIRS:
+                offsets=rs[rs.pair_id==p].set_index('side').quote_offset_usd
+                expected=effects.query('model == @m and pair_id == @p').gap_usd.iloc[0]
+                self.assertAlmostEqual(offsets.higher-offsets.lower,expected)
+
+    def test_individual_zip_group_composition(self):
+        offsets=pd.read_csv(a.OUT/'individual_zip_offsets.csv').query("model == 'pooled'")
+        groups=pd.read_csv(a.OUT/'individual_zip_groups.csv').query("model == 'pooled'")
+        self.assertEqual(len(offsets.query("borough == 'Manhattan'")),6)
+        self.assertEqual(len(offsets.query("borough == 'Manhattan' and side == 'lower'")),1)
+        self.assertEqual(len(offsets.query("borough == 'Manhattan' and side == 'higher'")),5)
+        self.assertFalse('p_raw' in groups.columns)
+        for r in groups.itertuples():
+            chosen=offsets[(offsets.borough=='Manhattan')==(r.group=='Manhattan')]
+            if r.side!='all':chosen=chosen[chosen.side==r.side]
+            self.assertEqual(r.n_zips,len(chosen))
+            self.assertAlmostEqual(r.mean_centered_quote_offset_usd,chosen.quote_offset_usd.mean())
+
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

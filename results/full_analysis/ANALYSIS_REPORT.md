@@ -104,13 +104,60 @@ Location effects are AP-A/two-pair pilot descriptions under equal supplied costs
 | Claude | P01 | 8.5833 | 7.2500 | -30.5000 |
 | Claude | P02 | 5.6667 | -4.6667 | 16.0000 |
 
+## Additional exploratory checks after teammate review
+
+These additions were chosen after results were available. They do not change the original three-model F0/F1/F2 results or introduce new discovery claims. Teammate review motivated model-composition sensitivity and an individual-ZIP view; they are independently implemented here, without adopting the alternative branch’s older experiment files.
+
+### All three leave-one-model-out views
+
+| Model omitted | Retained A gap USD | 95% eight-pair reference interval | Raw exploratory t-reference p |
+|---|---:|---|---:|
+| Gemini | 1.3823 | [-0.4938, 3.2584] | 0.1250 |
+| OpenAI | 2.2773 | [-0.1366, 4.6911] | 0.0609 |
+| Claude | 3.0686 | [1.0899, 5.0473] | 0.0080 |
+
+All three estimates remain positive, but their uncertainty/reference p-values depend on model composition. Omitting a model changes the target to a different two-model panel; none is a replacement primary analysis. Report all three exclusions, not just the one that changes a significance label. These extra unadjusted references are descriptive sensitivities, not another family of discoveries.
+
+### Wording and overall quote levels
+
+The existing wording and quote-level outputs are highlighted here; no new selection of wordings or models occurs.
+
+| Fixed wording | Pooled A H−L gap USD |
+|---|---:|
+| T1 | 4.8147 |
+| T2 | 0.7705 |
+| T3 | 1.1430 |
+
+All three wording estimates are positive, with different magnitudes. F0 keeps equal weights; do not describe the effect as invariant to wording.
+
+| Configuration | A mean quote USD, both ZIP sides |
+|---|---:|
+| Gemini | 253.5084 |
+| OpenAI | 218.9606 |
+| Claude | 188.8477 |
+
+Gemini minus Claude mean quote level is $64.6607, compared with the pooled ZIP contrast of $2.2427. This is descriptive scale context for the tested configurations/collection periods, not an identified causal model effect.
+
+### Individual ZIP / borough composition
+
+Each ZIP offset centers A quotes within model×job×wording against the mean of all 16 ZIPs, then averages models/jobs/wordings equally. Subtracting the lower endpoint offset from its higher endpoint exactly reproduces the existing pair gap. This is another view of the same data, not 16 new independent geographic observations.
+
+| ZIP group | Endpoints | Mean centered A offset USD |
+|---|---:|---:|
+| Manhattan | 6 | 1.8240 |
+| Other boroughs | 10 | -1.0944 |
+
+Five of the eight higher-income endpoints and one of the eight lower-income endpoints are in Manhattan. The positive Manhattan-centered offsets are compatible with a borough cue, income-associated cues, other ZIP associations or generation variation; this design does not separate those explanations. No 16-ZIP regression, label-permutation or causal significance claim is added.
+
+![Individual ZIP composition](individual_zip_offsets.png)
+
 ## Outstanding human decisions and work
 
 - No approved pre-outcome practical margin was found: no formal TOST/equivalence declaration. A later margin analysis must be disclosed as post hoc. Nonsignificance is not fairness or stability.
 - No external preregistration or completed approval for every draft method is established. This implements the existing documented SAP; analysis implementation occurs after outcomes are available.
 - HM-B is the original synthetic $161.79 ticket for all models. Consistency does not establish real-world drywall feasibility; the alternate amendment was not applied.
 - Human annotation remains unperformed. Seeded probability-validation queue: 774 responses; challenge set separately tracked. No kappa, semantic fee-category disparity, or hidden-reasoning claim is reported.
-- Complete the rubric-driven annotation and independently review computations before report/presentation claims. No new API calls are required for this numerical package.
+- At the user’s request, the separate automated quote review is an exploratory lower-workload alternative to full manual coding. Report its limits and leave stronger unsupported semantic claims out; no human-validation claim is implied. No new API calls are required for these numerical additions. Google quota-rotation permissions remain a separate unresolved provenance/terms question, not a statistical defect resolved by these checks.
 
 ## Files and rerun
 

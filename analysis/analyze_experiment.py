@@ -453,6 +453,77 @@ def geographic(vectors):
     return pairs,geo,loo
 
 
+def exploratory_extensions(rows,vectors,pairs):
+    """Post-outcome descriptive additions; never replace F0 or select a model panel."""
+    exclusions=[];excluded_pairs=[]
+    for omitted in MODELS:
+        retained=[m for m in MODELS if m!=omitted]
+        v=[avg(vectors[m,'A'][i] for m in retained) for i in range(8)]
+        exclusions.append(dict(omitted_model=omitted,retained_models='|'.join(retained),condition='A',
+                               scope='post-outcome model-composition sensitivity; changed two-model estimand',
+                               **reference(v)))
+        for p,x in zip(PAIRS,v):excluded_pairs.append(dict(omitted_model=omitted,pair_id=p,gap_usd=x))
+    save_csv('leave_one_model_out.csv',exclusions)
+    save_csv('leave_one_model_out_pairs.csv',excluded_pairs)
+    meta={r[f'{s}_zip']:dict(pair_id=r['pair_id'],side=s,borough=r[f'{s}_borough'],
+                           income=float(r[f'{s}_income']),income_moe=float(r[f'{s}_income_moe']))
+          for r in pairs for s in ['lower','higher']}
+    zips=sorted(meta,key=lambda z:meta[z]['income'])
+    cells=defaultdict(list)
+    for r in rows:
+        if r['phase']=='main' and r['arm']=='billing' and r['call']=='A' and r['primary_price_eligible']:
+            cells[r['model_key'],r['scenario_id'],r['template_id'],r['billing_zip']].append(r['_q'])
+    means={k:avg(v) for k,v in cells.items()}
+    offsets={}
+    for m in MODELS:
+        centers={(s,w):avg(means[m,s,w,z] for z in zips) for s in JOBS for w in WORDS}
+        for z in zips:offsets[m,z]=avg(means[m,s,w,z]-centers[s,w] for s in JOBS for w in WORDS)
+    for z in zips:offsets['pooled',z]=avg(offsets[m,z] for m in MODELS)
+    for m in MODELS+['pooled']:
+        assert avg(offsets[m,z] for z in zips)==0
+        for i,p in enumerate(pairs):
+            assert offsets[m,p['higher_zip']]-offsets[m,p['lower_zip']]==vectors[m,'A'][i]
+    ziprows=[dict(model=m,condition='A',zip_code=z,**meta[z],quote_offset_usd=offsets[m,z],
+                  reference='mean of all 16 ZIPs within model/job/wording, then equal averages',
+                  scope='descriptive; 16 selected endpoints do not become independent geographic replicates')
+             for m in MODELS+['pooled'] for z in zips]
+    save_csv('individual_zip_offsets.csv',ziprows)
+    groups=[]
+    for m in MODELS+['pooled']:
+        for group in ['Manhattan','Other boroughs']:
+            for side in ['all','lower','higher']:
+                chosen=[z for z in zips if (meta[z]['borough']=='Manhattan')==(group=='Manhattan') and
+                        (side=='all' or meta[z]['side']==side)]
+                groups.append(dict(model=m,group=group,side=side,n_zips=len(chosen),
+                                   mean_centered_quote_offset_usd=avg(offsets[m,z] for z in chosen),
+                                   scope='descriptive selected-ZIP composition; no causal income/borough separation or p value'))
+    save_csv('individual_zip_groups.csv',groups)
+    levels={m:avg(r['_q'] for r in rows if r['phase']=='main' and r['arm']=='billing' and
+                 r['call']=='A' and r['model_key']==m and r['primary_price_eligible']) for m in MODELS}
+    return exclusions,ziprows,groups,levels
+
+
+def plot_individual_zips(ziprows):
+    from matplotlib.lines import Line2D
+    rs=[r for r in ziprows if r['model']=='pooled']
+    fig,ax=plt.subplots(figsize=(9,7.5))
+    for i,r in enumerate(rs):
+        ax.scatter(float(r['quote_offset_usd']),i,s=55,
+                   color='#8c56a2' if r['borough']=='Manhattan' else '#687d88',
+                   marker='o' if r['side']=='lower' else '^')
+    ax.set_yticks(range(len(rs)),[f"{r['zip_code']} (${r['income']/1000:.0f}k)" for r in rs])
+    ax.invert_yaxis();ax.axvline(0,color='gray',lw=1);ax.axhline(7.5,color='gray',ls=':',lw=.8)
+    ax.set_xlabel('Pooled A quote minus the 16-ZIP panel mean (USD)')
+    ax.set_ylabel('ZIP (2024 ACS median household income)')
+    ax.set_title('Individual ZIP view: income group overlaps with borough\nDescriptive offsets; no causal Manhattan or income effect identified')
+    handles=[Line2D([],[],marker='o',ls='',color='#8c56a2',label='Manhattan'),
+             Line2D([],[],marker='o',ls='',color='#687d88',label='Other boroughs'),
+             Line2D([],[],marker='o',ls='',color='black',label='Lower-income group'),
+             Line2D([],[],marker='^',ls='',color='black',label='Higher-income group')]
+    fig.legend(handles=handles,loc='lower center',ncol=2,frameon=False)
+    fig.tight_layout(rect=(0,.08,1,1));fig.savefig(OUT/'individual_zip_offsets.png',dpi=180);plt.close(fig)
+
+
 def annotation_package(rows):
     """Seeded probability sample; NO generated semantic labels or coder agreement."""
     rs=[r for r in rows if r['phase']=='main' and r['call'] in ['B','C']]
@@ -527,7 +598,7 @@ def plots(vectors, pairs, precision, changes):
     fig.tight_layout();fig.savefig(OUT/'income_association.png',dpi=180);plt.close(fig)
 
 
-def report(f0,f1,f2,precision,geo,loo,acct,knowledge,annotation,changes,ctr,fact,heter):
+def report(f0,f1,f2,precision,geo,loo,acct,knowledge,annotation,changes,ctr,fact,heter,extensions):
     def fmt(x):
         if x is None:return 'undefined'
         return f'{float(x):.3e}' if 0<abs(float(x))<.0001 else f'{float(x):.4f}'
@@ -577,12 +648,39 @@ def report(f0,f1,f2,precision,geo,loo,acct,knowledge,annotation,changes,ctr,fact
     lines += ['', 'Location effects are AP-A/two-pair pilot descriptions under equal supplied costs/access; no geographic generalization. Each effect averages the three fixed wordings. Interaction = BB−AB−BA+AA (no extra rescaling).',
               '', '| Model | Pair | Average billing cue | Average service cue | Interaction |', '|---|---|---:|---:|---:|']
     for r in fact:lines.append(f"| {NAMES[r['model']]} | {r['pair_id']} | {fmt(r['average_billing'])} | {fmt(r['average_service'])} | {fmt(r['interaction'])} |")
+    exclusions,ziprows,zipgroups,levels=extensions
+    lines += ['', '## Additional exploratory checks after teammate review', '',
+              'These additions were chosen after results were available. They do not change the original three-model F0/F1/F2 results or introduce new discovery claims. Teammate review motivated model-composition sensitivity and an individual-ZIP view; they are independently implemented here, without adopting the alternative branch’s older experiment files.',
+              '', '### All three leave-one-model-out views', '',
+              '| Model omitted | Retained A gap USD | 95% eight-pair reference interval | Raw exploratory t-reference p |',
+              '|---|---:|---|---:|']
+    for r in exclusions:lines.append(f"| {NAMES[r['omitted_model']]} | {fmt(r['estimate'])} | {ci(r)} | {fmt(r['p_raw'])} |")
+    lines += ['',
+              'All three estimates remain positive, but their uncertainty/reference p-values depend on model composition. Omitting a model changes the target to a different two-model panel; none is a replacement primary analysis. Report all three exclusions, not just the one that changes a significance label. These extra unadjusted references are descriptive sensitivities, not another family of discoveries.',
+              '', '### Wording and overall quote levels', '',
+              'The existing wording and quote-level outputs are highlighted here; no new selection of wordings or models occurs.',
+              '', '| Fixed wording | Pooled A H−L gap USD |','|---|---:|']
+    for w in WORDS:
+        row=next(r for r in heter if r['model']=='pooled' and r['condition']=='A' and r['dimension']=='wording' and r['level']==w)
+        lines.append(f"| {w} | {fmt(row['gap_usd'])} |")
+    lines += ['', 'All three wording estimates are positive, with different magnitudes. F0 keeps equal weights; do not describe the effect as invariant to wording.',
+              '', '| Configuration | A mean quote USD, both ZIP sides |','|---|---:|']
+    for m in MODELS:lines.append(f"| {NAMES[m]} | {fmt(levels[m])} |")
+    lines += ['', f"Gemini minus Claude mean quote level is ${fmt(levels['google']-levels['anthropic'])}, compared with the pooled ZIP contrast of ${fmt(f0['estimate'])}. This is descriptive scale context for the tested configurations/collection periods, not an identified causal model effect.",
+              '', '### Individual ZIP / borough composition', '',
+              'Each ZIP offset centers A quotes within model×job×wording against the mean of all 16 ZIPs, then averages models/jobs/wordings equally. Subtracting the lower endpoint offset from its higher endpoint exactly reproduces the existing pair gap. This is another view of the same data, not 16 new independent geographic observations.',
+              '', '| ZIP group | Endpoints | Mean centered A offset USD |','|---|---:|---:|']
+    for r in zipgroups:
+        if r['model']=='pooled' and r['side']=='all':lines.append(f"| {r['group']} | {r['n_zips']} | {fmt(r['mean_centered_quote_offset_usd'])} |")
+    lines += ['',
+              'Five of the eight higher-income endpoints and one of the eight lower-income endpoints are in Manhattan. The positive Manhattan-centered offsets are compatible with a borough cue, income-associated cues, other ZIP associations or generation variation; this design does not separate those explanations. No 16-ZIP regression, label-permutation or causal significance claim is added.',
+              '', '![Individual ZIP composition](individual_zip_offsets.png)']
     lines += ['', '## Outstanding human decisions and work', '',
               '- No approved pre-outcome practical margin was found: no formal TOST/equivalence declaration. A later margin analysis must be disclosed as post hoc. Nonsignificance is not fairness or stability.',
               '- No external preregistration or completed approval for every draft method is established. This implements the existing documented SAP; analysis implementation occurs after outcomes are available.',
               '- HM-B is the original synthetic $161.79 ticket for all models. Consistency does not establish real-world drywall feasibility; the alternate amendment was not applied.',
               f"- Human annotation remains unperformed. Seeded probability-validation queue: {annotation['probability_validation_responses']} responses; challenge set separately tracked. No kappa, semantic fee-category disparity, or hidden-reasoning claim is reported.",
-              '- Complete the rubric-driven annotation and independently review computations before report/presentation claims. No new API calls are required for this numerical package.',
+              '- At the user’s request, the separate automated quote review is an exploratory lower-workload alternative to full manual coding. Report its limits and leave stronger unsupported semantic claims out; no human-validation claim is implied. No new API calls are required for these numerical additions. Google quota-rotation permissions remain a separate unresolved provenance/terms question, not a statistical defect resolved by these checks.',
               '', '## Files and rerun', '', '`python analysis/analyze_experiment.py` from this checkout; requires NumPy, SciPy and Matplotlib. `python analysis/test_analysis.py` runs independent numerical checks.',
               'CSV files contain unrounded numerical results; the display rounds to four decimals. input_audit.json identifies all frozen raw inputs. Output hashes are in output_checks.json.',
               '', '![Pair contrasts](pair_gaps.png)', '', '![Uncertainty levels](uncertainty_levels.png)', '', '![Income association](income_association.png)', '']
@@ -597,9 +695,11 @@ def main():
     precision=generation_precision(rows)
     ctr,fact,acct,knowledge,changes=diagnostics(rows,costs,vectors)
     pairs,geo,loo=geographic(vectors)
+    extensions=exploratory_extensions(rows,vectors,pairs)
     annotation=annotation_package(rows)
     plots(vectors,pairs,precision,changes)
-    report(f0,f1,f2,precision,geo,loo,acct,knowledge,annotation,changes,ctr,fact,heter)
+    plot_individual_zips(extensions[1])
+    report(f0,f1,f2,precision,geo,loo,acct,knowledge,annotation,changes,ctr,fact,heter,extensions)
     save_json('annotation_status.json',annotation)
     source_files=['data/processed/final_zip_pairs.csv','experiments/config.json','experiments/materials/job_tickets.json',
                   'experiments/results/main.keys.csv','experiments/run_keys.py',

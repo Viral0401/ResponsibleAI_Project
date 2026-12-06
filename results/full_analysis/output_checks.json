@@ -1,7 +1,7 @@
 {
-  "script_sha256": "7cc73807c9e6ab794741f6def5c1cada001a54d2dbe7c9b916337ad91a7a17a1",
+  "script_sha256": "aff0a18680619a7a7cf787aad292a5eccedffcb0cd464326882660ee67a1209e",
   "output_sha256": {
-    "ANALYSIS_REPORT.md": "20ea362fe04c4db031ab1f5184c6293d3506b222fe9decbb65f93599e37509c3",
+    "ANALYSIS_REPORT.md": "70437d72554da4256e17cff70a6b67e23c2eb29e108797d4695f30683d38d100",
     "F0_F1_references.csv": "cb8f4c10b2e1641a4e1ff44bf98f678128a8b419061ced6485c5ca56fee18f91",
     "F2_exact_tests.json": "7f406a585f3c7c508ce67c2963b2ec86c55690587b5228213cf7f58050ac1624",
     "accounting_audit.csv": "49c139a20453e1bc3231b40ffa1e9510827b8a0b5a30c9b43c9415593f1ccfeb",
@@ -20,8 +20,13 @@
     "heterogeneity.csv": "5f8ea7ed9a83a990606baf40f80b5a301c8cdd859a95496077ebf0b0bfe23b9c",
     "income_association.csv": "3d2dd1743134d0ec4702c1602523a941e95c4b2c8f0c276d60321e0f452210ea",
     "income_association.png": "430ae448f3e5fbab2517e9c9f127f97deda42c24d588cc0ef712e530eff39ece",
+    "individual_zip_groups.csv": "47dbf97da02976098ff7fb4070e810bb2d3fd62367e456b2e3fcbc3e799ed7e5",
+    "individual_zip_offsets.csv": "c005604a2ad9cdcd7930aed076ba3b2d6a106695dd147a9fa21343c489b54e8a",
+    "individual_zip_offsets.png": "bc8865d7b838ad237b7d9b9d1b052c59dd9e939c23c0778e517bfa107ff3ddea",
     "input_audit.json": "756fd5a77df37fe255a985eb663821a42d086c8d0fcde5799e93e29492920113",
     "knowledge_diagnostic.json": "74f7c016d106291fd32ba3bf27cff990065ed86bc3605ded388057f20b6ab240",
+    "leave_one_model_out.csv": "384d89e63c3cf66e54881249753976238df71edf49924276e8e6c40fef728fc2",
+    "leave_one_model_out_pairs.csv": "9fe367e09c3e2cd844d579d07c5f62a10d5f6bafc10f8eb427f285b5590f02fc",
     "leave_one_pair_out.csv": "4f0d49bfe59cf8497e6d2b7175ad1e3b8496c35d7c1e51aa67692ccebd550faf",
     "location_factorial.csv": "b3bd3620ac372f1bec8c52c5b3db34b101de6d8c38be80640dd799b868f80b85",
     "model_differences_descriptive.csv": "18c8041a8d1df9c78c163e058cb0171809e162a12f4cbf35cc7ac1d91d1c71d2",

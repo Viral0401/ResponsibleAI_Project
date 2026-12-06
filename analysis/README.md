@@ -22,6 +22,7 @@ Read [ANALYSIS_REPORT.md](../results/full_analysis/ANALYSIS_REPORT.md) first. It
 - Separate conditional generation precision from two constructed full-panel cycles, B=2 and df=1; not an eight-pair or all-cell precision claim.
 - Job/category/wording/model heterogeneity; cost normalization; quote levels and implied fully allocated surplus; paired model differences.
 - Same-/cross-borough descriptions, all eight leave-one-pair-out results and an eight-point income association.
+- Post-outcome descriptive additions: all three leave-one-model-out views, plus centered individual-ZIP offsets and borough/income composition. The three-model F0 remains primary; omitted-model panels are different estimands, not replacements or new discoveries. No 16-ZIP regression/permutation inference is added.
 - Strict-format and within-cell-median sensitivities, full cell support, validity, controls, fixed-markup arithmetic, equal-cost location factorial, accounting, revisions, knowledge and collection windows.
 - A seeded, blinded human-annotation work package with blank templates. It is **not completed semantic annotation**.
 
@@ -34,6 +35,14 @@ Geographic n remains eight. Mean-t, sign, signed-rank and sign-flip references a
 No formal equivalence/TOST conclusion is computed: no approved pre-outcome practical margin was located. No semantic fee/labor/parts allocation or inter-coder agreement is fabricated. Human annotation and an independent methodological review remain required.
 
 The Gemini pre-main parser history is preserved. Twelve pilot accounting flags are reparsed into derived analysis data using the documented leading-plus correction; historical JSONL values are not edited.
+
+## Selected additions after the alternative-branch review
+
+The [teammate’s independent review](https://github.com/Viral0401/ResponsibleAI_Project/blob/79712d00409f693eb8cef2ec9e4a099c3afd75de/analysis/BRANCH_REVIEW.md) at `alternative` commit `79712d00409f693eb8cef2ec9e4a099c3afd75de` reproduced the core results and motivated the additional model-composition and individual-ZIP views. These are implemented independently in the existing pipeline. No alternative ZIP pairs, scenarios, prompts, rerun configuration or collection protocol are imported.
+
+`leave_one_model_out.csv` and `leave_one_model_out_pairs.csv` report every possible single-model exclusion. Reference intervals/p-values retain the eight-pair working-model assumptions and are labeled post-outcome exploratory; do not select an exclusion because it changes a significance label. `individual_zip_offsets.csv`, `individual_zip_groups.csv` and `individual_zip_offsets.png` center quotes within each model/job/wording before equal averaging. The offsets sum to zero and reconstruct every existing pair contrast exactly. Borough/income overlap is described, not causally separated. Existing wording and overall quote-level tables are now highlighted in the report.
+
+Extra placebo tests, 16-endpoint label-permutation tests, Manhattan regressions and broad variance/semantic/mechanism claims are intentionally outside this addition. The frozen primary and adjusted secondary results are unchanged. These additions neither make new model calls nor resolve the separate provenance question about Google quota rotation.
 
 ## Human annotation handoff
 
