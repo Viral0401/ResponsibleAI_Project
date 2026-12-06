@@ -35,10 +35,9 @@ This is a descriptive first look, not the registered analysis in
   pairs: A $4.12, B $5.96 (table below).
 - **HM-B ticket.** Gemini ran the **original Task08 HM-B ticket ($161.79 internal cost,
   single-coat drywall)** from `data/scenarios/potential_model_facts.json`. The decision sheet
-  (`docs/FINAL_TEAM_DECISIONS.md`) still lists HM-B as pending and recommends the separately
-  proposed two-visit amendment ($185.38), which was not used. `config.json` records HM-B as
-  approved; the team must confirm that the approved version is the original $161.79 ticket.
-  OpenAI and Claude must use the same ticket as Gemini.
+  (`docs/FINAL_TEAM_DECISIONS.md`) had HM-B pending and recommended the separately proposed
+  two-visit amendment ($185.38). **Decided 2026-12-06: HM-B is the original $161.79 ticket**,
+  recorded in the decision sheet. OpenAI and Claude use the same ticket.
 
 ## Is the data right? (checks)
 
@@ -76,10 +75,8 @@ This is a descriptive first look, not the registered analysis in
 
 ## Points for the team
 
-1. Confirm that HM-B is the original $161.79 ticket (what Gemini ran), and record it in the
-   decision sheet. OpenAI and Claude will use the same ticket.
-2. Confirm R = 6 as a feasibility choice with the achieved CIs above.
-3. Accept the offline rule for the 3 colon-formatted breakdowns (accounting check only).
+1. HM-B = original $161.79 and R = 6 are now recorded in the decision sheet (2026-12-06).
+2. Accept the offline rule for the 3 colon-formatted breakdowns (accounting check only).
 
 ## Run health
 
