@@ -167,6 +167,10 @@ package to the set dry-run tested on 2026-12-05.
   requested wait over 5 minutes pauses the whole run, so matched blocks stay together across
   routes. The attempt is logged (`error_kind` `quota`) but does not count against the call.
   Run the same command again after the reset: the paused call and any pending C resume.
+- `run_keys.py` runs the same command with several Gemini keys (`GEMINI_API_KEY_1`,
+  `GEMINI_API_KEY_2`, ...). When one key's daily quota pauses the run, it restarts with the
+  next key; any other stop ends it. Keys are never logged; `<log>.keys.csv` records which key
+  number ran when. The run's code, manifest and log are unchanged.
 
 **Identity checks:** every reply's returned model and provider must match `expected_models`
 (exact, or with a dated or numbered version suffix) and `expected_providers` in `config.json`.
